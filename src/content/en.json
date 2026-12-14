@@ -2,7 +2,7 @@
   "meta": {
     "home": {
       "title": "Mohamad Abu Ahmad — Software Engineer, SQL, Data Integration & Backend Engineering",
-      "description": "Software engineer in Israel working in SQL, data integration and backend engineering, plus Flutter apps, Shopify apps and web products I build myself.",
+      "description": "Software engineer in Israel working in SQL, data integration and backend engineering. I also build Flutter apps on the App Store and Google Play, and Shopify stores.",
       "image": "/og.png",
       "imageAlt": "Mohamad Abu Ahmad — Software Engineer, SQL, Data Integration & Backend Engineering"
     },
@@ -40,7 +40,7 @@
       "I'm a software engineer with a B.Sc. in Software Engineering from ORT Braude College of Engineering. I work on database-driven backend systems, operational data integration and automation.",
       "At Sequoia Dietary Supplements I connect Shopify, ERP-related workflows and external services, and design the relational data models behind campaigns, rewards and shipment tracking.",
       "A lot of the job is keeping data correct: integrity safeguards, duplicate prevention, versioned migrations and automated tests. I work mostly in SQL, Python and TypeScript.",
-      "Outside work I build my own products: LoyalX Business, a digital loyalty platform published as an iOS app, Flutter apps for weddings, construction ordering and barbershop booking, and a Shopify app for bulk discount codes."
+      "I also build apps and sites end to end: LoyalX Business, a digital loyalty platform published as an iOS app; the Sequoia Lipo shopping app in Flutter, on the App Store and Google Play; and Shopify and web stores such as Mayar Beauty and Monasabetna."
     ],
     "facts": {
       "based": "Based in",
@@ -59,15 +59,16 @@
     "visit": "Visit loyalx.co",
     "groups": {
       "apps": "Mobile apps",
-      "products": "Web apps & products",
+      "web": "Websites & stores",
       "earlier": "Earlier projects"
     },
     "linkLabels": {
       "site": "Website",
-      "demo": "Live demo",
       "code": "Code on GitHub",
       "ios": "iOS code",
-      "android": "Android code"
+      "android": "Android code",
+      "appStore": "App Store",
+      "googlePlay": "Google Play"
     }
   },
   "contact": {

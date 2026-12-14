@@ -4,7 +4,8 @@
 // Keep `en`, `ar` and `he` in parallel (same fields, same order).
 // Experience, skills, education and the LoyalX / Python finance entries follow
 // Mohamad's CV (public/Mohamad-Abu-Ahmad-CV.pdf, December 2026). The other
-// projects come from each project's own README. Arabic and Hebrew are
+// projects (the ones Mohamad chose to show) come from each project's own
+// README and its live site or store listing. Arabic and Hebrew are
 // translations of those same facts.
 //
 // Do not add employers, dates, metrics, tools or project claims that the CV
@@ -16,7 +17,7 @@ const gh = (repo) => `https://github.com/mohamadabuahmad/${repo}`;
 
 // Project groups below the featured project, in page order. Their headings
 // live in src/content/<locale>.json under projects.groups.
-const GROUPS = ['apps', 'products', 'earlier'];
+const GROUPS = ['apps', 'web', 'earlier'];
 
 // Language-independent project fields. `links[].type` picks the link text
 // from projects.linkLabels in the content files.
@@ -30,25 +31,14 @@ const PROJECTS = [
     shots: [{ src: '/work/loyalx', width: 1600, height: 1006 }],
   },
   {
-    id: 'farhetna',
+    id: 'sequoia-app',
     group: 'apps',
-    name: 'Farhetna',
-    links: [{ type: 'demo', href: 'https://farhetna-seven.vercel.app' }],
-    stack: ['Flutter', 'Dart', 'Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Supabase'],
-  },
-  {
-    id: 'servix-build',
-    group: 'apps',
-    name: 'Servix Build',
-    links: [{ type: 'demo', href: 'https://servix-build.vercel.app' }],
-    stack: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL', 'Row-level security', 'Phone OTP'],
-  },
-  {
-    id: 'barber',
-    group: 'apps',
-    name: 'Barbershop Booking',
-    links: [],
-    stack: ['Flutter', 'Dart', 'he / ar / en', 'Unit & widget tests'],
+    name: 'Sequoia Lipo',
+    links: [
+      { type: 'appStore', href: 'https://apps.apple.com/il/app/sequoia-lipo/id6802645042' },
+      { type: 'googlePlay', href: 'https://play.google.com/store/apps/details?id=com.sequoialipo.app' },
+    ],
+    stack: ['Flutter', 'Dart', 'Riverpod', 'go_router', 'Shopify Storefront API', 'Shopify Cart API'],
   },
   {
     id: 'car-info',
@@ -61,46 +51,18 @@ const PROJECTS = [
     stack: ['Swift', 'Kotlin', 'REST APIs'],
   },
   {
-    id: 'bulkcode',
-    group: 'products',
-    name: 'BulkCode: Discount Codes',
-    links: [],
-    stack: ['TypeScript', 'React Router', 'Shopify Admin GraphQL', 'Polaris', 'PostgreSQL', 'Prisma'],
-  },
-  {
-    id: 'reel-director',
-    group: 'products',
-    name: 'AI Reel Director',
-    links: [],
-    stack: ['Python', 'FFmpeg', 'Claude API', 'PostgreSQL', 'Stripe'],
+    id: 'mayar-beauty',
+    group: 'web',
+    name: 'Mayar Beauty',
+    links: [{ type: 'site', href: 'https://mayarbeauty.co.il' }],
+    stack: ['Shopify', 'Liquid', 'JavaScript', 'CSS', 'ar / he / en'],
   },
   {
     id: 'monasabetna',
-    group: 'products',
+    group: 'web',
     name: 'Monasabetna',
     links: [{ type: 'site', href: 'https://monasabetna.com' }],
     stack: ['HTML', 'CSS', 'JavaScript', 'ar / he / en', 'Cloudflare Pages'],
-  },
-  {
-    id: 'better',
-    group: 'products',
-    name: 'better',
-    links: [],
-    stack: ['Next.js', 'React', 'TypeScript', 'Anthropic SDK', 'Vitest', 'Playwright'],
-  },
-  {
-    id: 'restaurant',
-    group: 'products',
-    name: 'Osteria Lumina',
-    links: [{ type: 'demo', href: 'https://servix-resturants.vercel.app' }],
-    stack: ['React', 'Vite', 'Node.js', 'Express', 'MongoDB', 'JWT'],
-  },
-  {
-    id: 'python-finance',
-    group: 'earlier',
-    name: 'Python Financial Data Processing',
-    links: [],
-    stack: ['Python', 'APIs'],
   },
   {
     id: 'networking',
@@ -115,27 +77,6 @@ const PROJECTS = [
     name: 'Go Nature',
     links: [{ type: 'code', href: gh('Go-Nature') }],
     stack: ['Java', 'JavaFX', 'JDBC', 'MySQL'],
-  },
-  {
-    id: 'old-boat',
-    group: 'earlier',
-    name: 'Old Boat AR/VR',
-    links: [{ type: 'code', href: gh('oldboatAR_VR') }],
-    stack: ['Unity', 'AR/VR', 'Android', 'iOS'],
-  },
-  {
-    id: 'whatsapp-bot',
-    group: 'earlier',
-    name: 'WhatsApp weather bot',
-    links: [{ type: 'code', href: gh('Automation_Whatsapp') }],
-    stack: ['Python', 'Twilio', 'OpenWeatherMap API', 'RapidAPI'],
-  },
-  {
-    id: 'telegram-bot',
-    group: 'earlier',
-    name: 'Unzip Telegram bot',
-    links: [{ type: 'code', href: gh('unzip_telegram_bot') }],
-    stack: ['Python', 'python-telegram-bot'],
   },
 ];
 
@@ -213,7 +154,7 @@ const en = {
     // Not a CV line: the tools the projects below were built with.
     {
       label: 'Apps (from my projects)',
-      items: ['Flutter', 'Dart', 'React', 'Next.js', 'Prisma', 'Swift', 'Kotlin'],
+      items: ['Flutter', 'Dart', 'Riverpod', 'Shopify (Liquid, Storefront API)', 'React', 'Swift', 'Kotlin', 'Java'],
     },
   ],
   projects: withText({
@@ -233,72 +174,29 @@ const en = {
       stack: ['iOS', 'SQL', 'Relational data models', 'API services'],
       shotAlts: ['The LoyalX website at loyalx.co: a digital stamp card next to the staff scanning screen'],
     },
-    farhetna: {
-      kind: 'Flutter app',
-      summary:
-        'A wedding marketplace built around multi-vendor date matching: pick the providers you want and see the dates when all of them are free. A Flutter app for couples and vendors, Arabic-first with Hebrew and English, on a Next.js API over PostgreSQL.',
-    },
-    'servix-build': {
-      kind: 'Flutter app · iOS, Android & web',
-      summary:
-        'A B2B marketplace for construction materials in Israel: a contractor posts an order for a site, nearby suppliers bid, and delivery is confirmed with a photo. One Flutter codebase for the mobile apps and the web dashboard, on Supabase with row-level security on all 21 tables.',
-    },
-    barber: {
-      kind: 'Flutter app',
-      summary:
-        'Appointment booking for a barbershop: clients pick a service and a time slot; the barber manages the calendar, services, working hours and time off. Hebrew-first and right-to-left, with Arabic and English; times are handled in Israel time and stored as UTC.',
+    'sequoia-app': {
+      kind: 'Flutter app · iOS & Android',
+      summary: 'The Sequoia Lipo shopping app for iOS and Android, built in Flutter on top of Shopify: home, catalog, categories from Shopify collections, search, product pages, cart and the Shopify checkout inside the app. Products are cached so the app opens instantly and can be browsed offline; Hebrew, right-to-left.',
     },
     'car-info': {
       kind: 'Native iOS & Android apps',
       summary: 'Look up a vehicle’s details from its licence plate number. Built twice: as a native iOS app in Swift and as an Android app.',
     },
-    bulkcode: {
-      kind: 'Shopify app',
-      summary:
-        'A Shopify app that generates, imports, manages and exports thousands of unique discount codes. Long jobs run on a PostgreSQL-backed worker; verified on a real development store, including 10,000-code generation, crash recovery and reinstall.',
+    'mayar-beauty': {
+      kind: 'Shopify store · mayarbeauty.co.il',
+      summary: 'The live online store for Mayar Beauty, on a custom Shopify theme I built: Arabic-first and right-to-left, with Hebrew and English.',
     },
-    'reel-director': {
-      kind: 'Mac app & hosted service',
-      summary:
-        'Turns phone clips and a song into a finished 1080×1920 Reel. Claude decides which moments to use and in what order; deterministic code makes every cut, crop and FFmpeg call, and a no-AI editor is always there as the fallback.',
-    },
-    monasabetna: {
+    'monasabetna': {
       kind: 'Website · monasabetna.com',
-      summary:
-        'An Arabic-first studio site for digital invitations, wedding websites and celebration pages, with full Hebrew and English editions. Plain HTML, CSS and JavaScript with no build step; the catalogs are data, so a new design is one new object.',
+      summary: 'An Arabic-first studio site for digital invitations, wedding websites and celebration pages, with full Hebrew and English editions. Plain HTML, CSS and JavaScript with no build step; the catalogs are data, so a new design is one new object.',
     },
-    better: {
-      kind: 'Web app · private MVP',
-      summary:
-        'A Hebrew site that explains dietary supplements in plain language: scan a label, search an ingredient or ask a question. Every content claim must cite an allowed source, and tests enforce it; the AI sits behind an adapter with a mock mode.',
-    },
-    restaurant: {
-      kind: 'Restaurant website',
-      summary: 'A restaurant site whose menu the owner edits from an admin dashboard. React front end, Express API with JWT sign-in, MongoDB.',
-    },
-    'python-finance': {
-      kind: 'Python application',
-      summary: 'Built an application to ingest financial market data via APIs, analyze data and automate rule-based decisions.',
-    },
-    networking: {
+    'networking': {
       kind: 'Social network',
       summary: 'A full-stack social network: sign-up, posts, likes, comments and follows, with real-time messages and notifications over WebSockets.',
     },
     'go-nature': {
       kind: 'Academic project',
       summary: 'A desktop app for booking and managing park visits, built as academic coursework. JavaFX clients work on live data in a MySQL database.',
-    },
-    'old-boat': {
-      kind: 'Unity app',
-      summary: 'An AR/VR app built in Unity for Android and iOS, delivered with a project book and a System Usability Scale evaluation.',
-    },
-    'whatsapp-bot': {
-      kind: 'Python bot',
-      summary: 'Sends a daily WhatsApp message to several people with a rain alert from OpenWeatherMap and a quote, through Twilio.',
-    },
-    'telegram-bot': {
-      kind: 'Python bot',
-      summary: 'Send it a .zip or .rar file in Telegram and it replies with the extracted files.',
     },
   }),
   education: [
@@ -384,72 +282,29 @@ const ar = {
       stack: ['iOS', 'SQL', 'نماذج بيانات علائقية', 'خدمات API'],
       shotAlts: ['موقع LoyalX على loyalx.co: بطاقة أختام رقمية بجانب شاشة المسح لدى الموظفين'],
     },
-    farhetna: {
-      kind: 'تطبيق Flutter',
-      summary:
-        'سوق لحجز خدمات الأعراس مبني على مطابقة المواعيد بين عدة مزوّدين: اختر المزوّدين الذين تريدهم وشاهد التواريخ المتاحة لهم جميعًا. تطبيق Flutter للأزواج والمزوّدين، بالعربية أولًا مع العبرية والإنجليزية، فوق واجهة Next.js وقاعدة PostgreSQL.',
-    },
-    'servix-build': {
-      kind: 'تطبيق Flutter · iOS وAndroid والويب',
-      summary:
-        'سوق B2B لمواد البناء في إسرائيل: يطلب المقاول مواد لموقع العمل، ويقدّم الموردون القريبون عروض أسعار، ويُؤكَّد التسليم بصورة. قاعدة Flutter واحدة لتطبيقات الجوال ولوحة الويب، على Supabase مع أمان على مستوى الصفوف في جميع الجداول الـ21.',
-    },
-    barber: {
-      kind: 'تطبيق Flutter',
-      summary:
-        'حجز مواعيد لصالون حلاقة: يختار الزبون الخدمة والموعد، ويدير الحلاق التقويم والخدمات وساعات العمل والإجازات. بالعبرية أولًا ومن اليمين إلى اليسار، مع العربية والإنجليزية؛ الأوقات بتوقيت إسرائيل وتُخزَّن بتوقيت UTC.',
+    'sequoia-app': {
+      kind: 'تطبيق Flutter · App Store وGoogle Play',
+      summary: 'تطبيق التسوّق Sequoia Lipo لـ iOS وAndroid، مبني بـ Flutter فوق Shopify: الصفحة الرئيسية والكتالوج والفئات من مجموعات Shopify والبحث وصفحات المنتجات والسلة والدفع عبر Shopify داخل التطبيق. المنتجات محفوظة مسبقًا فيفتح التطبيق فورًا ويمكن تصفّحه دون اتصال؛ بالعبرية ومن اليمين إلى اليسار.',
     },
     'car-info': {
       kind: 'تطبيقات iOS وAndroid أصلية',
       summary: 'عرض بيانات السيارة من رقم لوحة الترخيص. بُني مرتين: تطبيق iOS أصلي بلغة Swift وتطبيق Android.',
     },
-    bulkcode: {
-      kind: 'تطبيق Shopify',
-      summary:
-        'تطبيق Shopify ينشئ آلاف أكواد الخصم الفريدة ويستوردها ويديرها ويصدّرها. المهام الطويلة تعمل على عامل خلفي مبني على PostgreSQL؛ جرى التحقق منه على متجر تطوير حقيقي، بما في ذلك إنشاء 10,000 كود والتعافي من الأعطال وإعادة التثبيت.',
+    'mayar-beauty': {
+      kind: 'متجر Shopify · mayarbeauty.co.il',
+      summary: 'المتجر الإلكتروني لـ Mayar Beauty، على قالب Shopify خاص بنيته: بالعربية أولًا ومن اليمين إلى اليسار، مع العبرية والإنجليزية.',
     },
-    'reel-director': {
-      kind: 'تطبيق Mac وخدمة مستضافة',
-      summary:
-        'يحوّل مقاطع الهاتف وأغنية إلى Reel جاهز بمقاس \u20661080×1920\u2069. يقرّر Claude أي اللحظات تُستخدم وبأي ترتيب، ويتولّى كود حتمي كل قصّ واقتصاص واستدعاء FFmpeg، ويبقى محرّر بلا ذكاء اصطناعي متاحًا كبديل دائم.',
-    },
-    monasabetna: {
+    'monasabetna': {
       kind: 'موقع · monasabetna.com',
-      summary:
-        'موقع استوديو بالعربية أولًا للدعوات الرقمية ومواقع الأعراس وصفحات المناسبات، مع نسخ كاملة بالعبرية والإنجليزية. HTML وCSS وJavaScript بلا خطوة بناء؛ الكتالوجات بيانات، فالتصميم الجديد هو كائن جديد واحد.',
+      summary: 'موقع استوديو بالعربية أولًا للدعوات الرقمية ومواقع الأعراس وصفحات المناسبات، مع نسخ كاملة بالعبرية والإنجليزية. HTML وCSS وJavaScript بلا خطوة بناء؛ الكتالوجات بيانات، فالتصميم الجديد هو كائن جديد واحد.',
     },
-    better: {
-      kind: 'تطبيق ويب · نسخة أولية خاصة',
-      summary:
-        'موقع بالعبرية يشرح المكمّلات الغذائية بلغة بسيطة: امسح الملصق، أو ابحث عن مكوّن، أو اطرح سؤالًا. كل معلومة في المحتوى يجب أن تستند إلى مصدر معتمد والاختبارات تفرض ذلك؛ والذكاء الاصطناعي خلف محوّل مع وضع تجريبي.',
-    },
-    restaurant: {
-      kind: 'موقع مطعم',
-      summary: 'موقع مطعم يعدّل صاحبه قائمة الطعام من لوحة إدارة. واجهة React، وواجهة Express مع تسجيل دخول JWT، وMongoDB.',
-    },
-    'python-finance': {
-      kind: 'تطبيق Python',
-      summary: 'بناء تطبيق لاستيعاب بيانات الأسواق المالية عبر واجهات API وتحليلها وأتمتة قرارات قائمة على قواعد.',
-    },
-    networking: {
+    'networking': {
       kind: 'شبكة اجتماعية',
       summary: 'شبكة اجتماعية متكاملة: تسجيل ومنشورات وإعجابات وتعليقات ومتابعة، مع رسائل وإشعارات فورية عبر WebSockets.',
     },
     'go-nature': {
       kind: 'مشروع أكاديمي',
       summary: 'تطبيق سطح مكتب لحجز زيارات الحدائق وإدارتها، بُني ضمن مقرر أكاديمي. واجهات JavaFX تعمل على بيانات حيّة في قاعدة MySQL.',
-    },
-    'old-boat': {
-      kind: 'تطبيق Unity',
-      summary: 'تطبيق واقع معزّز وافتراضي بُني بـ Unity لـ Android وiOS، مع كتاب مشروع وتقييم بمقياس قابلية الاستخدام SUS.',
-    },
-    'whatsapp-bot': {
-      kind: 'بوت Python',
-      summary: 'يرسل يوميًا رسالة واتساب لعدة أشخاص فيها تنبيه مطر من OpenWeatherMap واقتباس، عبر Twilio.',
-    },
-    'telegram-bot': {
-      kind: 'بوت Python',
-      summary: 'أرسل له ملف ‎.zip أو ‎.rar في تيليغرام فيردّ بالملفات بعد فكّ ضغطها.',
     },
   }),
   education: [
@@ -535,72 +390,29 @@ const he = {
       stack: ['iOS', 'SQL', 'מודלים רלציוניים', 'שירותי API'],
       shotAlts: ['האתר של LoyalX בכתובת loyalx.co: כרטיס חותמות דיגיטלי לצד מסך הסריקה של הצוות'],
     },
-    farhetna: {
-      kind: 'אפליקציית Flutter',
-      summary:
-        'שוק לספקי חתונות שבנוי סביב התאמת תאריכים בין כמה ספקים: בוחרים את הספקים הרצויים ורואים את התאריכים שבהם כולם פנויים. אפליקציית Flutter לזוגות ולספקים, בערבית קודם כול עם עברית ואנגלית, מעל API ב-Next.js ו-PostgreSQL.',
-    },
-    'servix-build': {
-      kind: 'אפליקציית Flutter · iOS, Android ו-web',
-      summary:
-        'שוק B2B לחומרי בניין בישראל: קבלן מזמין חומרים לאתר, ספקים קרובים מגישים הצעות מחיר, והאספקה מאושרת בתמונה. בסיס קוד Flutter אחד לאפליקציות ולממשק הניהול בדפדפן, על Supabase עם הרשאות ברמת השורה בכל 21 הטבלאות.',
-    },
-    barber: {
-      kind: 'אפליקציית Flutter',
-      summary:
-        'הזמנת תורים למספרה: הלקוח בוחר שירות ושעה, והספר מנהל את היומן, השירותים, שעות העבודה והחופשות. עברית קודם כול ומימין לשמאל, עם ערבית ואנגלית; הזמנים לפי שעון ישראל ונשמרים ב-UTC.',
+    'sequoia-app': {
+      kind: 'אפליקציית Flutter · App Store ו-Google Play',
+      summary: 'אפליקציית הקניות של Sequoia Lipo ל-iOS ול-Android, שנבנתה ב-Flutter מעל Shopify: דף בית, קטלוג, קטגוריות מתוך קולקציות Shopify, חיפוש, דפי מוצר, עגלה ותשלום של Shopify בתוך האפליקציה. המוצרים נשמרים מראש, כך שהאפליקציה נפתחת מיד ואפשר לגלוש בה גם בלי חיבור; בעברית ומימין לשמאל.',
     },
     'car-info': {
       kind: 'אפליקציות iOS ו-Android נייטיב',
       summary: 'הצגת פרטי רכב לפי מספר הרישוי. נבנתה פעמיים: אפליקציית iOS נייטיב ב-Swift ואפליקציית Android.',
     },
-    bulkcode: {
-      kind: 'אפליקציית Shopify',
-      summary:
-        'אפליקציית Shopify שמייצרת, מייבאת, מנהלת ומייצאת אלפי קודי הנחה ייחודיים. משימות ארוכות רצות על worker מבוסס PostgreSQL; נבדקה בחנות פיתוח אמיתית, כולל יצירת 10,000 קודים, התאוששות מקריסה והתקנה מחדש.',
+    'mayar-beauty': {
+      kind: 'חנות Shopify · mayarbeauty.co.il',
+      summary: 'החנות המקוונת של Mayar Beauty, על תבנית Shopify ייעודית שבניתי: ערבית קודם כול ומימין לשמאל, עם עברית ואנגלית.',
     },
-    'reel-director': {
-      kind: 'אפליקציית Mac ושירות מתארח',
-      summary:
-        'הופך סרטונים מהטלפון ושיר ל-Reel מוכן בגודל \u20661080×1920\u2069. Claude מחליט באילו רגעים להשתמש ובאיזה סדר; קוד דטרמיניסטי מבצע כל חיתוך, חיתוך מסגרת וקריאת FFmpeg, ועורך בלי AI זמין תמיד כגיבוי.',
-    },
-    monasabetna: {
+    'monasabetna': {
       kind: 'אתר · monasabetna.com',
-      summary:
-        'אתר סטודיו בערבית קודם כול להזמנות דיגיטליות, אתרי חתונה ודפי אירועים, עם מהדורות מלאות בעברית ובאנגלית. HTML, CSS ו-JavaScript בלי שלב build; הקטלוגים הם נתונים, כך שעיצוב חדש הוא אובייקט חדש אחד.',
+      summary: 'אתר סטודיו בערבית קודם כול להזמנות דיגיטליות, אתרי חתונה ודפי אירועים, עם מהדורות מלאות בעברית ובאנגלית. HTML, CSS ו-JavaScript בלי שלב build; הקטלוגים הם נתונים, כך שעיצוב חדש הוא אובייקט חדש אחד.',
     },
-    better: {
-      kind: 'אפליקציית web · MVP פרטי',
-      summary:
-        'אתר בעברית שמסביר תוספי תזונה בשפה פשוטה: סורקים תווית, מחפשים רכיב או שואלים שאלה. כל טענה בתוכן חייבת לצטט מקור מאושר והבדיקות אוכפות זאת; ה-AI יושב מאחורי מתאם עם מצב הדמיה.',
-    },
-    restaurant: {
-      kind: 'אתר מסעדה',
-      summary: 'אתר מסעדה שבעליה עורכים את התפריט מלוח ניהול. צד לקוח ב-React, API ב-Express עם התחברות JWT, ו-MongoDB.',
-    },
-    'python-finance': {
-      kind: 'יישום Python',
-      summary: 'בניית יישום לקליטת נתוני שוק פיננסיים דרך API, ניתוחם ואוטומציה של החלטות מבוססות כללים.',
-    },
-    networking: {
+    'networking': {
       kind: 'רשת חברתית',
       summary: 'רשת חברתית פול־סטאק: הרשמה, פוסטים, לייקים, תגובות ומעקב, עם הודעות והתראות בזמן אמת דרך WebSockets.',
     },
     'go-nature': {
       kind: 'פרויקט אקדמי',
       summary: 'אפליקציית דסקטופ להזמנה ולניהול של ביקורים בפארקים, שנבנתה במסגרת קורס אקדמי. לקוחות JavaFX עובדים על נתונים חיים במסד MySQL.',
-    },
-    'old-boat': {
-      kind: 'אפליקציית Unity',
-      summary: 'אפליקציית AR/VR שנבנתה ב-Unity ל-Android ול-iOS, עם ספר פרויקט והערכת שמישות בסולם SUS.',
-    },
-    'whatsapp-bot': {
-      kind: 'בוט Python',
-      summary: 'שולח כל יום הודעת וואטסאפ לכמה אנשים עם התראת גשם מ-OpenWeatherMap וציטוט, דרך Twilio.',
-    },
-    'telegram-bot': {
-      kind: 'בוט Python',
-      summary: 'שולחים לו קובץ ‎.zip או ‎.rar בטלגרם והוא מחזיר את הקבצים אחרי חילוץ.',
     },
   }),
   education: [
