@@ -1,41 +1,74 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import AppRouter from './router';
 import { initGA, logPageView } from './analytics';
 
-const ThemeContext = createContext();
+const ThemeContext = createContext({ theme: 'light', toggleTheme: () => {} });
 
 export const useTheme = () => useContext(ThemeContext);
 
-const STORAGE_KEY = 'mohamaddev-theme';
+export const THEME_KEY = 'mohamaddev-theme';
 
-const readInitialTheme = () => {
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === 'light' || saved === 'dark') return saved;
-  } catch (error) {
-    // Private browsing or blocked storage: fall back to the system preference.
-  }
+// public/index.html sets data-theme before first paint (saved choice, else the system
+// preference), so there is no flash. This reads what it decided.
+const initialTheme = () => {
+  const preset = document.documentElement.dataset.theme;
+  if (preset === 'light' || preset === 'dark') return preset;
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 };
 
+const savedTheme = () => {
+  try {
+    return window.localStorage.getItem(THEME_KEY);
+  } catch (error) {
+    return null;
+  }
+};
+
 const App = () => {
-  const [theme, setTheme] = useState(readInitialTheme);
+  const [theme, setTheme] = useState(initialTheme);
 
   useEffect(() => {
-    document.body.classList.remove('light', 'dark');
-    document.body.classList.add(theme);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, theme);
-    } catch (error) {
-      // Not being able to remember the choice is not worth breaking the page over.
-    }
+    document.documentElement.dataset.theme = theme;
   }, [theme]);
 
-  const toggleTheme = () => setTheme((previous) => (previous === 'light' ? 'dark' : 'light'));
-
+  // Until the visitor picks a theme, follow the system setting as it changes.
   useEffect(() => {
-    initGA();
-    logPageView();
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e) => {
+      if (!savedTheme()) setTheme(e.matches ? 'dark' : 'light');
+    };
+    media.addEventListener?.('change', onChange);
+    return () => media.removeEventListener?.('change', onChange);
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((previous) => {
+      const next = previous === 'light' ? 'dark' : 'light';
+      try {
+        window.localStorage.setItem(THEME_KEY, next);
+      } catch (error) {
+        // Storage blocked: the toggle still works for this visit.
+      }
+      return next;
+    });
+  }, []);
+
+  // Analytics loads a large third-party script; start it once the page has loaded and the
+  // browser is idle, so it never competes with the first render.
+  useEffect(() => {
+    let cancelled = false;
+    const start = () => {
+      if (cancelled) return;
+      initGA();
+      logPageView();
+    };
+    const whenIdle = () => (window.requestIdleCallback ? window.requestIdleCallback(start, { timeout: 3000 }) : setTimeout(start, 1500));
+    if (document.readyState === 'complete') whenIdle();
+    else window.addEventListener('load', whenIdle, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener('load', whenIdle);
+    };
   }, []);
 
   return (

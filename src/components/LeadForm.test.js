@@ -1,26 +1,19 @@
 import React from 'react';
-import { MemoryRouter } from 'react-router-dom';
 import { render, screen, within, fireEvent, waitFor } from '@testing-library/react';
 import emailjs from 'emailjs-com';
 import ReactGA from 'react-ga4';
 import LeadForm, { validate, buildEmail } from './LeadForm';
 import { SiteProvider } from '../app/SiteContext';
-import en from '../content/en.json';
-import ar from '../content/ar.json';
-import he from '../content/he.json';
+import CONTENT from '../content';
 
 jest.mock('emailjs-com', () => ({ __esModule: true, default: { send: jest.fn() } }));
 
-const CONTENT = { en, ar, he };
-
 const renderForm = (locale = 'en') =>
   render(
-    <MemoryRouter>
-      <SiteProvider value={{ locale, page: 'contact', t: CONTENT[locale] }}>
-        <h2 id="lead-form-title">{CONTENT[locale].contact.formTitle}</h2>
-        <LeadForm headingId="lead-form-title" source="contact" />
-      </SiteProvider>
-    </MemoryRouter>
+    <SiteProvider value={{ locale, t: CONTENT[locale] }}>
+      <h2 id="form-title">{CONTENT[locale].contact.formTitle}</h2>
+      <LeadForm headingId="form-title" />
+    </SiteProvider>
   );
 
 const form = (locale = 'en') => screen.getByRole('form', { name: CONTENT[locale].contact.formTitle });
@@ -31,8 +24,8 @@ const fillValid = (locale = 'en') => {
   const f = within(form(locale));
   type(f.getByLabelText(t.name), 'Dana Levi');
   type(f.getByLabelText(t.email), 'dana@example.com');
-  fireEvent.click(f.getByLabelText(t.needs.webapp));
-  type(f.getByLabelText(t.messageLabel), 'Orders arrive by WhatsApp and we copy them into a spreadsheet.');
+  fireEvent.click(f.getByLabelText(t.topics.role));
+  type(f.getByLabelText(t.messageLabel), 'We are hiring a backend engineer for our data team.');
 };
 
 beforeEach(() => {
@@ -40,12 +33,23 @@ beforeEach(() => {
   ReactGA.event.mockClear();
 });
 
+test('every field has a label', () => {
+  renderForm();
+  const t = CONTENT.en.form;
+  const f = within(form());
+  [t.name, t.email, t.messageLabel, t.topics.role, t.topics.project, t.topics.other].forEach((label) =>
+    expect(f.getByLabelText(label)).toBeInTheDocument()
+  );
+  expect(f.getByLabelText(new RegExp(t.company))).toBeInTheDocument();
+  expect(f.queryByLabelText(/phone/i)).not.toBeInTheDocument();
+});
+
 test('blocks an empty submission and focuses the first field', () => {
   renderForm();
-  fireEvent.click(screen.getByRole('button', { name: en.form.submit }));
+  fireEvent.click(screen.getByRole('button', { name: CONTENT.en.form.submit }));
   expect(emailjs.send).not.toHaveBeenCalled();
-  expect(within(form()).getByLabelText(en.form.name)).toHaveFocus();
-  expect(within(form()).getByLabelText(en.form.email)).toHaveAttribute('aria-invalid', 'true');
+  expect(within(form()).getByLabelText(CONTENT.en.form.name)).toHaveFocus();
+  expect(within(form()).getByLabelText(CONTENT.en.form.email)).toHaveAttribute('aria-invalid', 'true');
 });
 
 test.each([
@@ -58,58 +62,59 @@ test.each([
   expect(screen.getByRole('alert')).toHaveTextContent(message);
 });
 
-test('sends the lead through EmailJS and confirms', async () => {
+test('sends the message through EmailJS and confirms', async () => {
   emailjs.send.mockResolvedValue({ status: 200 });
   renderForm();
   fillValid();
-  fireEvent.click(screen.getByRole('button', { name: en.form.submit }));
+  fireEvent.click(screen.getByRole('button', { name: CONTENT.en.form.submit }));
   expect(screen.getByRole('button', { name: /sending/i })).toBeDisabled();
   expect(await screen.findByRole('heading', { name: /thanks, dana/i })).toBeInTheDocument();
   const [, , params] = emailjs.send.mock.calls[0];
-  expect(params).toMatchObject({ name: 'Dana Levi', email: 'dana@example.com', service: 'Data integrity', language: 'English' });
-  expect(ReactGA.event).toHaveBeenCalledWith(expect.objectContaining({ action: 'lead_form_success' }));
+  expect(params).toMatchObject({ name: 'Dana Levi', email: 'dana@example.com', service: 'A role', language: 'English', phone: '' });
+  expect(ReactGA.event).toHaveBeenCalledWith(expect.objectContaining({ action: 'form_success' }));
 });
 
-test('an Arabic visitor still produces an English lead email, with the language noted', async () => {
+test('an Arabic visitor still produces an English email, with the language noted', async () => {
   emailjs.send.mockResolvedValue({ status: 200 });
   renderForm('ar');
   fillValid('ar');
-  fireEvent.click(screen.getByRole('button', { name: ar.form.submit }));
+  fireEvent.click(screen.getByRole('button', { name: CONTENT.ar.form.submit }));
   expect(await screen.findByRole('heading', { name: /وصلتني رسالتك/ })).toBeInTheDocument();
   const [, , params] = emailjs.send.mock.calls[0];
-  expect(params.service).toBe('Data integrity');
+  expect(params.service).toBe('A role');
   expect(params.language).toBe('العربية');
-  expect(params.message).toContain('mohamaddev.com/ar/contact');
+  expect(params.message).toContain('mohamaddev.com/ar');
 });
 
 test('keeps what was typed and offers email when sending fails', async () => {
   emailjs.send.mockRejectedValue({ status: 500 });
   renderForm();
   fillValid();
-  fireEvent.click(screen.getByRole('button', { name: en.form.submit }));
+  fireEvent.click(screen.getByRole('button', { name: CONTENT.en.form.submit }));
   expect(await screen.findByText(/couldn't be sent/i)).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: en.form.failureLink })).toHaveAttribute('href', expect.stringContaining('mailto:'));
-  expect(within(form()).getByLabelText(en.form.name)).toHaveValue('Dana Levi');
-  await waitFor(() => expect(screen.getByRole('button', { name: en.form.submit })).toBeEnabled());
+  expect(screen.getByRole('link', { name: CONTENT.en.form.failureLink })).toHaveAttribute('href', expect.stringContaining('mailto:'));
+  expect(within(form()).getByLabelText(CONTENT.en.form.name)).toHaveValue('Dana Levi');
+  await waitFor(() => expect(screen.getByRole('button', { name: CONTENT.en.form.submit })).toBeEnabled());
 });
 
 test('silently drops submissions that fill the honeypot', async () => {
   renderForm();
   fillValid();
   type(screen.getByLabelText('Website'), 'http://spam.example');
-  fireEvent.click(screen.getByRole('button', { name: en.form.submit }));
+  fireEvent.click(screen.getByRole('button', { name: CONTENT.en.form.submit }));
   expect(await screen.findByRole('heading', { name: /your message is in/i })).toBeInTheDocument();
   expect(emailjs.send).not.toHaveBeenCalled();
 });
 
 test('validate() and buildEmail()', () => {
-  const base = { name: 'Al', company: '', email: 'a@b.co', phone: '', needs: ['unsure'], budget: '', message: 'Need help with invoices.', website: '' };
+  const base = { name: 'Al', company: '', email: 'a@b.co', topic: 'other', message: 'Quick question.', website: '' };
   expect(validate(base)).toEqual({});
-  expect(validate({ ...base, phone: '12' })).toHaveProperty('phone');
   expect(validate({ ...base, email: 'nope' })).toHaveProperty('email');
-  expect(validate({ ...base, needs: [] })).toHaveProperty('needs');
-  const mail = buildEmail({ ...base, needs: ['ai', 'mobile'], budget: '2k-5k' }, 'he');
-  expect(mail.service).toBe('Backend services, Logistics data');
-  expect(mail.budget).toBe('$2,000 – $5,000');
+  expect(validate({ ...base, topic: '' })).toHaveProperty('topic');
+  expect(validate({ ...base, message: 'hi' })).toHaveProperty('message');
+  const mail = buildEmail({ ...base, topic: 'project', company: 'Acme' }, 'he');
+  expect(mail.service).toBe('A project');
+  expect(mail.company).toBe('Acme');
   expect(mail.language).toBe('עברית');
+  expect(mail.budget).toBe('');
 });

@@ -1,266 +1,111 @@
 {
   "meta": {
     "home": {
-      "title": "Mohamad Abu Ahmad — Software Engineer | Data Engineering & Backend Systems",
-      "description": "Software Engineer with a B.Sc. in Software Engineering and experience in database-driven backend systems, operational data integration and automation. Skilled in SQL, Python, relational data modeling and API integrations, with hands-on experience supporting order, customer, logistics and marketing workflows.",
-      "image": "/og-services.png"
-    },
-    "work": {
-      "title": "Selected work — Mohamad Abu Ahmad | MohamadDev",
-      "description": "Built a digital loyalty platform with customer, reward and transaction data, relational models, database migrations and API services.",
-      "image": "/og-services.png"
-    },
-    "about": {
-      "title": "Mohamad Abu Ahmad — Software Engineer | MohamadDev",
-      "description": "Software Engineer with a B.Sc. in Software Engineering and experience in database-driven backend systems, operational data integration and automation. Skilled in SQL, Python, relational data modeling and API integrations, with hands-on experience supporting order, customer, logistics and marketing workflows.",
-      "image": "/og-services.png"
-    },
-    "contact": {
-      "title": "Contact Mohamad Abu Ahmad | MohamadDev",
-      "description": "Backend and data engineering roles, or a defined project in that work. Email or the form both come straight to me.",
-      "image": "/og-services.png"
+      "title": "Mohamad Abu Ahmad — Software Engineer, Data Engineering & Backend Systems",
+      "description": "Software engineer in Israel building backend systems and data integrations: APIs, relational data models and automation for order, customer and logistics workflows.",
+      "image": "/og.png",
+      "imageAlt": "Mohamad Abu Ahmad — Software Engineer, Data Engineering & Backend Systems"
     },
     "notfound": {
-      "title": "Page Not Found | MohamadDev",
+      "title": "Page not found — Mohamad Abu Ahmad",
       "description": "This page doesn't exist."
     }
   },
+  "statement": "I build backend systems and data integrations — APIs, relational data models and automation for order, customer and logistics workflows.",
   "nav": {
-    "home": "MohamadDev — home",
-    "primary": "Main",
     "skip": "Skip to content",
-    "menu": "Open menu",
-    "close": "Close menu",
-    "theme": "Switch light or dark appearance",
+    "sections": "Sections",
     "language": "Language",
-    "cta": "Get in touch",
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme",
+    "photoAlt": "Portrait of Mohamad Abu Ahmad",
     "links": {
-      "home": "Home",
-      "services": "Services",
-      "work": "Work",
       "about": "About",
-      "contact": "Contact"
-    }
-  },
-  "footer": {
-    "tagline": "Database-driven backend systems, operational data integration and automation.",
-    "columns": {
-      "site": "Site",
-      "solutions": "Solutions",
-      "contact": "Contact"
-    },
-    "solutions": [
-      "Backend services",
-      "Integrations",
-      "Relational data",
-      "Data integrity",
-      "Logistics data"
-    ],
-    "cta": "Get in touch",
-    "rights": "All rights reserved.",
-    "social": {
-      "linkedin": "LinkedIn profile",
-      "github": "GitHub profile",
-      "instagram": "Instagram profile"
-    }
-  },
-  "cta": {
-    "title": "A role, or a project.",
-    "text": "Backend systems, data integration and automation — full-time, or a defined piece of work.",
-    "primary": "Get in touch",
-    "secondary": "See the services"
-  },
-  "home": {
-    "hero": {
-      "eyebrow": "Northern District, Israel",
-      "title": "Software Engineer | Data Engineering & Backend Systems",
-      "lede": "Software Engineer with a B.Sc. in Software Engineering and experience in database-driven backend systems, operational data integration and automation. Skilled in SQL, Python, relational data modeling and API integrations, with hands-on experience supporting order, customer, logistics and marketing workflows.",
-      "primary": "Get in touch",
-      "secondary": "Selected work",
-      "points": [
-        "One engineer, first call to launch",
-        "AI, web and mobile under one roof",
-        "Built in English, Arabic and Hebrew"
-      ],
-      "visualLabel": "Animated diagram: a business connected to AI, automation, web and mobile systems"
-    },
-    "work": {
-      "eyebrow": "Selected work",
-      "title": "Real products, shipped.",
-      "text": "Native mobile apps, a real-time web platform, an automation service and a multi-user internal system.",
-      "cta": "Selected work"
-    }
-  },
-  "work": {
-    "hero": {
-      "eyebrow": "Selected work",
-      "title": "Selected work",
-      "lede": "Software Engineer with a B.Sc. in Software Engineering and experience in database-driven backend systems, operational data integration and automation. Skilled in SQL, Python, relational data modeling and API integrations, with hands-on experience supporting order, customer, logistics and marketing workflows.",
-      "note": "Screenshots are from the real applications."
-    },
-    "labels": {
-      "challenge": "Challenge",
-      "solution": "Solution",
       "experience": "Experience",
-      "technology": "Technology",
-      "result": "Result",
-      "capabilities": "Capabilities",
-      "newTab": "(opens in a new tab)",
-      "viewCode": "View the code on GitHub",
-      "more": "See the project",
-      "shots": "Screenshots, scrollable"
-    },
-    "items": [
-      {
-        "id": "loyalx",
-        "name": "LoyalX Business",
-        "kind": "Published iOS app",
-        "year": "Published iOS app",
-        "challenge": "Built a digital loyalty platform with customer, reward and transaction data, relational models, database migrations and API services.",
-        "solution": "Built a digital loyalty platform with customer, reward and transaction data, relational models, database migrations and API services.",
-        "experience": "Built a digital loyalty platform with customer, reward and transaction data, relational models, database migrations and API services.",
-        "result": "Built a digital loyalty platform with customer, reward and transaction data, relational models, database migrations and API services.",
-        "technology": [],
-        "capabilities": [
-          "Featured"
-        ],
-        "links": [
-          {
-            "label": "loyalx.co",
-            "href": "https://loyalx.co"
-          }
-        ],
-        "shots": [
-          {
-            "src": "/work/loyalx",
-            "alt": "The LoyalX website at loyalx.co",
-            "device": "browser"
-          }
-        ]
-      },
-      {
-        "id": "python-finance",
-        "name": "Python Financial Data Processing",
-        "kind": "Selected project",
-        "year": "Selected project",
-        "challenge": "Built an application to ingest financial market data via APIs, analyze it and automate rule-based decisions.",
-        "solution": "Built an application to ingest financial market data via APIs, analyze it and automate rule-based decisions.",
-        "experience": "Built an application to ingest financial market data via APIs, analyze it and automate rule-based decisions.",
-        "result": "Built an application to ingest financial market data via APIs, analyze it and automate rule-based decisions.",
-        "technology": [],
-        "capabilities": [
-          "Selected project"
-        ],
-        "links": [],
-        "shots": []
-      }
-    ]
+      "projects": "Projects",
+      "skills": "Skills",
+      "contact": "Contact"
+    }
+  },
+  "links": {
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "cv": "Download CV",
+    "cvMeta": "PDF",
+    "newTab": "(opens in a new tab)"
   },
   "about": {
-    "hero": {
-      "eyebrow": "About",
-      "title": "Mohamad Abu Ahmad",
-      "lede": "Software Engineer with a B.Sc. in Software Engineering and experience in database-driven backend systems, operational data integration and automation. Skilled in SQL, Python, relational data modeling and API integrations, with hands-on experience supporting order, customer, logistics and marketing workflows.",
-      "photoAlt": "Mohamad Abu Ahmad"
-    },
-    "cv": "Download CV"
+    "body": [
+      "I'm a software engineer with a B.Sc. in Software Engineering from ORT Braude College of Engineering. I work on database-driven backend systems, operational data integration and automation.",
+      "At Sequoia Dietary Supplements I connect Shopify, ERP-related workflows and external services, and design the relational data models behind campaigns, rewards and shipment tracking.",
+      "A lot of the job is keeping data correct: integrity safeguards, duplicate prevention, versioned migrations and automated tests. I work mostly in SQL, Python and TypeScript.",
+      "I also built LoyalX Business, a digital loyalty platform published as an iOS app."
+    ],
+    "facts": {
+      "based": "Based in",
+      "education": "Education",
+      "languages": "Languages"
+    }
+  },
+  "experience": {
+    "cvLink": "Full history in the CV"
+  },
+  "projects": {
+    "featured": "Featured project",
+    "problem": "The problem",
+    "built": "What I built",
+    "stack": "Scope",
+    "visit": "Visit loyalx.co",
+    "other": "Other projects"
   },
   "contact": {
-    "hero": {
-      "eyebrow": "Start here",
-      "title": "A role or a project.",
-      "lede": "Backend and data engineering roles, or a defined project in that work. Email or the form both come straight to me."
-    },
-    "next": {
-      "title": "What happens next",
-      "items": [
-        "I read every message and reply by email.",
-        "For a role, the CV on this site is the detail.",
-        "For a project, we talk about the work before anything starts."
-      ]
-    },
-    "direct": {
-      "title": "Prefer to reach out directly?",
-      "email": "Email",
-      "phone": "Phone"
-    },
-    "formTitle": "Project details",
-    "faq": {
-      "title": "Before you write",
-      "items": [
-        {
-          "q": "Not sure what you need?",
-          "a": "That's the most common starting point. Describe what's slowing you down; working out the right solution is part of the job."
-        },
-        {
-          "q": "Already have a team or a product?",
-          "a": "Yes. I can take a defined part of a backend, data or integration project."
-        },
-        {
-          "q": "How fast do you reply?",
-          "a": "By email, personally. If the project isn't a fit I'll say so instead of leaving you waiting."
-        }
-      ]
-    }
+    "title": "Let's talk",
+    "lede": "I'm open to backend and data engineering roles, and to defined freelance projects in the same work. Email and the form both come straight to me.",
+    "formTitle": "Send a message"
+  },
+  "footer": {
+    "top": "Back to top"
   },
   "notfound": {
     "code": "404",
     "title": "This page doesn't exist.",
-    "text": "The link may be old, or the address may have a typo. Here's where to go instead.",
-    "links": {
-      "home": "Go to the homepage",
-      "services": "See the services",
-      "work": "See the work",
-      "contact": "Start a project"
-    }
+    "text": "The link may be old, or the address may have a typo.",
+    "home": "Go to the homepage"
   },
   "form": {
     "name": "Name",
     "company": "Business / company",
     "email": "Email",
-    "phone": "Phone",
     "optional": "optional",
-    "needsLegend": "What do you need help with?",
-    "needs": {
-      "ai": "Backend services",
-      "automation": "Integrations",
-      "web": "Relational data",
-      "webapp": "Data integrity",
-      "mobile": "Logistics data",
-      "unsure": "Not sure yet"
-    },
-    "budgetLabel": "Budget range",
-    "budgetNone": "Prefer not to say",
-    "budgets": {
-      "unsure": "Not sure yet",
-      "lt2k": "Under $2,000",
-      "2k-5k": "$2,000 – $5,000",
-      "5k-15k": "$5,000 – $15,000",
-      "15k+": "$15,000+"
-    },
-    "messageLabel": "Tell me what you're trying to solve",
-    "messageHint": "What happens today, what's frustrating about it, and what \"better\" would look like.",
-    "submit": "Discuss My Project",
     "sending": "Sending…",
-    "fine": "Your details are only used to reply to your message.",
-    "errors": {
-      "name": "Please enter your name.",
-      "email": "Please enter a valid email so I can reply.",
-      "phone": "That phone number looks incomplete.",
-      "needs": "Choose at least one — 'Not Sure Yet' is fine.",
-      "message": "A sentence or two about the problem is enough."
-    },
     "summary": {
       "one": "Please check 1 field before sending.",
       "other": "Please check {n} fields before sending."
     },
     "successTitle": "Thanks — your message is in.",
     "successTitleNamed": "Thanks, {first} — your message is in.",
-    "successBody": "I'll read it personally and reply by email{to}. If it's a fit, the next step is a short call about the problem.",
     "successTo": " to {email}",
     "another": "Send another message",
     "failure": "Your message couldn't be sent. Nothing you typed was lost — please try again, or {link}.",
     "failureLink": "email me directly",
-    "mailSubject": "Project inquiry"
+    "topicLegend": "What is it about?",
+    "topics": {
+      "role": "A role",
+      "project": "A project",
+      "other": "Something else"
+    },
+    "messageLabel": "Message",
+    "messageHint": "A few lines about the role or the work is enough.",
+    "submit": "Send message",
+    "fine": "Your details are only used to reply to you.",
+    "errors": {
+      "name": "Please enter your name.",
+      "email": "Please enter a valid email so I can reply.",
+      "topic": "Choose one — 'Something else' is fine.",
+      "message": "A sentence or two is enough."
+    },
+    "successBody": "I read every message personally and reply by email{to}.",
+    "mailSubject": "Hello from mohamaddev.com"
   }
 }

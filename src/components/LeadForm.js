@@ -1,77 +1,64 @@
 import React, { useEffect, useRef, useState } from 'react';
-import emailjs from 'emailjs-com';
-import { FiArrowRight, FiCheckCircle, FiAlertCircle, FiLoader } from 'react-icons/fi';
 import { trackEvent } from '../analytics';
-import { LOCALES, SITE, pathFor } from '../i18n/locales';
+import { LOCALES, SITE, homePath } from '../i18n/locales';
 import { fill, plural } from '../i18n/format';
 import { useSite } from '../app/SiteContext';
 
-export const NEED_IDS = ['ai', 'automation', 'web', 'webapp', 'mobile', 'unsure'];
-export const BUDGET_IDS = ['unsure', 'lt2k', '2k-5k', '5k-15k', '15k+'];
-const EMPTY = { name: '', company: '', email: '', phone: '', needs: [], budget: '', message: '', website: '' };
+export const TOPIC_IDS = ['role', 'project', 'other'];
+const EMPTY = { name: '', company: '', email: '', topic: '', message: '', website: '' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_RE = /^\+?[\d\s().-]{7,20}$/;
-const FIELD_ORDER = ['name', 'email', 'phone', 'needs', 'message'];
+const FIELD_ORDER = ['name', 'email', 'topic', 'message'];
 
 // Returns error keys; the visible messages come from the active locale.
 export const validate = (v) => {
   const errors = {};
   if (v.name.trim().length < 2) errors.name = true;
   if (!EMAIL_RE.test(v.email.trim())) errors.email = true;
-  if (v.phone.trim() && !PHONE_RE.test(v.phone.trim())) errors.phone = true;
-  if (v.needs.length === 0) errors.needs = true;
-  if (v.message.trim().length < 15) errors.message = true;
+  if (!TOPIC_IDS.includes(v.topic)) errors.topic = true;
+  if (v.message.trim().length < 10) errors.message = true;
   return errors;
 };
 
-// The lead email is for Mohamad, so it is always written in English, whatever language
-// the visitor used — with that language noted.
-const EMAIL_LABELS = {
-  needs: {
-    ai: 'Backend services',
-    automation: 'Integrations',
-    web: 'Relational data',
-    webapp: 'Data integrity',
-    mobile: 'Logistics data',
-    unsure: 'Not sure yet',
-  },
-  budgets: {
-    unsure: 'Not sure yet',
-    lt2k: 'Under $2,000',
-    '2k-5k': '$2,000 – $5,000',
-    '5k-15k': '$5,000 – $15,000',
-    '15k+': '$15,000+',
-  },
+// The email is for Mohamad, so it is always written in English, whatever language the
+// visitor used — with that language noted. The keys match the existing EmailJS template;
+// `phone` and `budget` are no longer asked for and are sent empty.
+const TOPIC_LABELS = { role: 'A role', project: 'A project', other: 'Something else' };
+
+export const buildEmail = (v, locale = 'en') => {
+  const topic = TOPIC_LABELS[v.topic] || '';
+  return {
+    name: v.name.trim(),
+    email: v.email.trim(),
+    reply_to: v.email.trim(),
+    phone: '',
+    company: v.company.trim(),
+    service: topic,
+    budget: '',
+    language: LOCALES[locale].name,
+    message: [
+      `New message — mohamaddev.com${homePath(locale) === '/' ? '' : homePath(locale)}`,
+      '',
+      `About: ${topic}`,
+      `Company: ${v.company.trim() || '—'}`,
+      `Language: ${LOCALES[locale].name}`,
+      '',
+      v.message.trim(),
+    ].join('\n'),
+  };
 };
 
-const needLabels = (ids) => NEED_IDS.filter((id) => ids.includes(id)).map((id) => EMAIL_LABELS.needs[id]).join(', ');
+const send = async (params) => {
+  // Loaded on submit only: most visitors never send the form.
+  const { default: emailjs } = await import(/* webpackChunkName: "emailjs" */ 'emailjs-com');
+  return emailjs.send(
+    process.env.REACT_APP_EMAILJS_SERVICE_ID,
+    process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
+    params,
+    process.env.REACT_APP_EMAILJS_USER_ID
+  );
+};
 
-export const buildEmail = (v, locale = 'en', sourcePath = pathFor('contact', locale)) => ({
-  name: v.name.trim(),
-  email: v.email.trim(),
-  reply_to: v.email.trim(),
-  phone: v.phone.trim(),
-  company: v.company.trim(),
-  service: needLabels(v.needs),
-  budget: v.budget ? EMAIL_LABELS.budgets[v.budget] : '',
-  language: LOCALES[locale].name,
-  message: [
-    `New project inquiry — mohamaddev.com${sourcePath}`,
-    '',
-    `Needs: ${needLabels(v.needs)}`,
-    `Company: ${v.company.trim() || '—'}`,
-    `Phone: ${v.phone.trim() || '—'}`,
-    `Budget: ${v.budget ? EMAIL_LABELS.budgets[v.budget] : '—'}`,
-    `Language: ${LOCALES[locale].name}`,
-    '',
-    'The problem:',
-    v.message.trim(),
-  ].join('\n'),
-});
-
-// Lead form. `preset` ({ need, note, nonce }) comes from CTAs elsewhere on the page and
-// pre-selects what the visitor clicked, so they never have to repeat it.
-const LeadForm = ({ preset, headingId = 'lead-form-title', source = 'contact' }) => {
+const LeadForm = ({ headingId }) => {
   const { t, locale } = useSite();
   const f = t.form;
   const [values, setValues] = useState(EMPTY);
@@ -83,34 +70,26 @@ const LeadForm = ({ preset, headingId = 'lead-form-title', source = 'contact' })
   const resultRef = useRef(null);
 
   useEffect(() => {
-    if (!preset) return;
-    setValues((v) => ({
-      ...v,
-      needs: preset.need && !v.needs.includes(preset.need) ? [...v.needs, preset.need] : v.needs,
-      message: preset.note && !v.message.trim() ? `${preset.note} ` : v.message,
-    }));
-  }, [preset]);
-
-  useEffect(() => {
     if (status === 'success' || status === 'error') resultRef.current?.focus();
   }, [status]);
 
   const errors = validate(values);
   const show = (name) => touched[name] && errors[name];
-  const error = (name) => show(name) && <p id={`${name}-error`} className="ds-field__error">{f.errors[name]}</p>;
+  const error = (name) =>
+    show(name) && (
+      <p id={`${name}-error`} className="field__error">
+        {f.errors[name]}
+      </p>
+    );
   const describedBy = (name, hint) => [hint, show(name) ? `${name}-error` : null].filter(Boolean).join(' ') || undefined;
 
   const set = (name) => (e) => setValues((v) => ({ ...v, [name]: e.target.value }));
   const blur = (name) => () => setTouched((tch) => ({ ...tch, [name]: true }));
-  const toggleNeed = (id) => {
-    setValues((v) => ({ ...v, needs: v.needs.includes(id) ? v.needs.filter((n) => n !== id) : [...v.needs, id] }));
-    setTouched((tch) => ({ ...tch, needs: true }));
-  };
 
   const onFocusCapture = () => {
     if (started.current) return;
     started.current = true;
-    trackEvent('Lead', 'lead_form_start', `${locale}:${preset?.source || 'direct'}`);
+    trackEvent('Contact', 'form_start', locale);
   };
 
   const onSubmit = async (e) => {
@@ -118,7 +97,7 @@ const LeadForm = ({ preset, headingId = 'lead-form-title', source = 'contact' })
     if (status === 'sending') return;
     const found = Object.keys(errors);
     if (found.length) {
-      setTouched({ name: true, email: true, phone: true, needs: true, message: true });
+      setTouched({ name: true, email: true, topic: true, message: true });
       setSummary(plural(f.summary, found.length, locale));
       fields.current[FIELD_ORDER.find((k) => errors[k])]?.focus();
       return;
@@ -130,18 +109,13 @@ const LeadForm = ({ preset, headingId = 'lead-form-title', source = 'contact' })
       return;
     }
     setStatus('sending');
-    trackEvent('Lead', 'lead_form_submit', `${locale}:${needLabels(values.needs)}`);
+    trackEvent('Contact', 'form_submit', `${locale}:${values.topic}`);
     try {
-      await emailjs.send(
-        process.env.REACT_APP_EMAILJS_SERVICE_ID,
-        process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
-        buildEmail(values, locale, pathFor(source, locale)),
-        process.env.REACT_APP_EMAILJS_USER_ID
-      );
-      trackEvent('Lead', 'lead_form_success', `${locale}:${needLabels(values.needs)}`);
+      await send(buildEmail(values, locale));
+      trackEvent('Contact', 'form_success', `${locale}:${values.topic}`);
       setStatus('success');
     } catch (err) {
-      trackEvent('Lead', 'lead_form_error', `${locale}:${err?.status || 'unknown'}`);
+      trackEvent('Contact', 'form_error', `${locale}:${err?.status || 'unknown'}`);
       setStatus('error');
     }
   };
@@ -156,17 +130,12 @@ const LeadForm = ({ preset, headingId = 'lead-form-title', source = 'contact' })
     const first = values.name.trim().split(/\s+/)[0];
     const email = values.email.trim();
     return (
-      <div className="ds-form ds-form--done" role="status">
-        <FiCheckCircle className="ds-form__done-icon" aria-hidden="true" />
-        <h3 className="ds-form__title" tabIndex={-1} ref={resultRef}>
+      <div className="form form--done" role="status">
+        <h3 className="form__done-title" tabIndex={-1} ref={resultRef}>
           {first ? fill(f.successTitleNamed, { first: <bdi>{first}</bdi> }) : f.successTitle}
         </h3>
-        <p>
-          {fill(f.successBody, {
-            to: email ? fill(f.successTo, { email: <bdi dir="ltr">{email}</bdi> }) : '',
-          })}
-        </p>
-        <button type="button" className="ds-link" onClick={reset}>
+        <p>{fill(f.successBody, { to: email ? fill(f.successTo, { email: <bdi dir="ltr">{email}</bdi> }) : '' })}</p>
+        <button type="button" className="text-link" onClick={reset}>
           {f.another}
         </button>
       </div>
@@ -174,15 +143,14 @@ const LeadForm = ({ preset, headingId = 'lead-form-title', source = 'contact' })
   }
 
   const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(f.mailSubject)}&body=${encodeURIComponent(values.message)}`;
-  const optional = <span className="ds-field__opt">{f.optional}</span>;
 
   return (
-    <form className="ds-form" aria-labelledby={headingId} onSubmit={onSubmit} onFocusCapture={onFocusCapture} noValidate>
-      <div className="ds-form__grid">
-        <div className="ds-field">
-          <label htmlFor="lf-name">{f.name}</label>
+    <form className="form" aria-labelledby={headingId} onSubmit={onSubmit} onFocusCapture={onFocusCapture} noValidate>
+      <div className="form__grid">
+        <div className="field">
+          <label htmlFor="cf-name">{f.name}</label>
           <input
-            id="lf-name"
+            id="cf-name"
             ref={(el) => (fields.current.name = el)}
             name="name"
             autoComplete="name"
@@ -196,15 +164,10 @@ const LeadForm = ({ preset, headingId = 'lead-form-title', source = 'contact' })
           {error('name')}
         </div>
 
-        <div className="ds-field">
-          <label htmlFor="lf-company">{f.company} {optional}</label>
-          <input id="lf-company" name="company" autoComplete="organization" value={values.company} onChange={set('company')} />
-        </div>
-
-        <div className="ds-field">
-          <label htmlFor="lf-email">{f.email}</label>
+        <div className="field">
+          <label htmlFor="cf-email">{f.email}</label>
           <input
-            id="lf-email"
+            id="cf-email"
             ref={(el) => (fields.current.email = el)}
             type="email"
             name="email"
@@ -220,61 +183,42 @@ const LeadForm = ({ preset, headingId = 'lead-form-title', source = 'contact' })
           />
           {error('email')}
         </div>
-
-        <div className="ds-field">
-          <label htmlFor="lf-phone">{f.phone} {optional}</label>
-          <input
-            id="lf-phone"
-            ref={(el) => (fields.current.phone = el)}
-            type="tel"
-            name="phone"
-            dir="ltr"
-            autoComplete="tel"
-            value={values.phone}
-            onChange={set('phone')}
-            onBlur={blur('phone')}
-            aria-invalid={!!show('phone')}
-            aria-describedby={describedBy('phone')}
-          />
-          {error('phone')}
-        </div>
       </div>
 
-      <fieldset className="ds-field ds-needs" aria-describedby={show('needs') ? 'needs-error' : undefined}>
-        <legend>{f.needsLegend}</legend>
-        <div className="ds-needs__options">
-          {NEED_IDS.map((id, i) => (
-            <label key={id} className="ds-need">
+      <div className="field">
+        <label htmlFor="cf-company">
+          {f.company} <span className="field__opt">({f.optional})</span>
+        </label>
+        <input id="cf-company" name="company" autoComplete="organization" value={values.company} onChange={set('company')} />
+      </div>
+
+      <fieldset className="field" aria-describedby={show('topic') ? 'topic-error' : undefined}>
+        <legend>{f.topicLegend}</legend>
+        <div className="choices">
+          {TOPIC_IDS.map((id, i) => (
+            <label key={id} className="choice">
               <input
-                type="checkbox"
-                name="needs"
+                type="radio"
+                name="topic"
                 value={id}
-                ref={i === 0 ? (el) => (fields.current.needs = el) : undefined}
-                checked={values.needs.includes(id)}
-                onChange={() => toggleNeed(id)}
+                ref={i === 0 ? (el) => (fields.current.topic = el) : undefined}
+                checked={values.topic === id}
+                onChange={(e) => {
+                  set('topic')(e);
+                  setTouched((tch) => ({ ...tch, topic: true }));
+                }}
               />
-              <span>{f.needs[id]}</span>
+              <span>{f.topics[id]}</span>
             </label>
           ))}
         </div>
-        {error('needs')}
+        {error('topic')}
       </fieldset>
 
-      <div className="ds-field">
-        <label htmlFor="lf-budget">{f.budgetLabel} {optional}</label>
-        <select id="lf-budget" name="budget" value={values.budget} onChange={set('budget')}>
-          <option value="">{f.budgetNone}</option>
-          {BUDGET_IDS.map((id) => (
-            <option key={id} value={id}>{f.budgets[id]}</option>
-          ))}
-        </select>
-      </div>
-
-      <div className="ds-field">
-        <label htmlFor="lf-message">{f.messageLabel}</label>
-        <p id="message-hint" className="ds-field__hint">{f.messageHint}</p>
+      <div className="field">
+        <label htmlFor="cf-message">{f.messageLabel}</label>
         <textarea
-          id="lf-message"
+          id="cf-message"
           ref={(el) => (fields.current.message = el)}
           name="message"
           rows={5}
@@ -285,36 +229,34 @@ const LeadForm = ({ preset, headingId = 'lead-form-title', source = 'contact' })
           aria-describedby={describedBy('message', 'message-hint')}
           required
         />
+        <p id="message-hint" className="field__hint">
+          {f.messageHint}
+        </p>
         {error('message')}
       </div>
 
       {/* Honeypot: hidden from people and assistive tech, bots tend to fill it in. */}
-      <div className="ds-hp" aria-hidden="true">
-        <label htmlFor="lf-website">Website</label>
-        <input id="lf-website" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={set('website')} />
+      <div className="hp" aria-hidden="true">
+        <label htmlFor="cf-website">Website</label>
+        <input id="cf-website" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={set('website')} />
       </div>
 
-      <p className="ds-form__summary" role="alert">{summary}</p>
+      <p className="form__summary" role="alert">
+        {summary}
+      </p>
 
       {status === 'error' && (
-        <div className="ds-form__error" tabIndex={-1} ref={resultRef}>
-          <FiAlertCircle aria-hidden="true" />
-          <p>{fill(f.failure, { link: <a href={mailto}>{f.failureLink}</a> })}</p>
-        </div>
+        <p className="form__error" tabIndex={-1} ref={resultRef}>
+          {fill(f.failure, { link: <a href={mailto}>{f.failureLink}</a> })}
+        </p>
       )}
 
-      <button type="submit" className="ds-btn ds-btn--primary ds-btn--block" disabled={status === 'sending'}>
-        {status === 'sending' ? (
-          <>
-            <FiLoader className="ds-spin" aria-hidden="true" /> {f.sending}
-          </>
-        ) : (
-          <>
-            {f.submit} <FiArrowRight className="ds-arrow" aria-hidden="true" />
-          </>
-        )}
-      </button>
-      <p className="ds-form__fine">{f.fine}</p>
+      <div className="form__foot">
+        <button type="submit" className="button button--primary" disabled={status === 'sending'}>
+          {status === 'sending' ? f.sending : f.submit}
+        </button>
+        <p className="form__fine">{f.fine}</p>
+      </div>
     </form>
   );
 };

@@ -1,39 +1,33 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { LOCALES, LOCALE_ORDER, pageFromPath } from '../i18n/locales';
+import { Link } from 'react-router-dom';
+import { LOCALES, LOCALE_ORDER } from '../i18n/locales';
 import { trackEvent } from '../analytics';
 import { useSite } from '../app/SiteContext';
 
-// Keeps the visitor on the same page when they change language: /work → /ar/work.
-// Unknown paths (404) fall back to that language's home page.
-const LanguageSwitcher = ({ variant = 'inline', onNavigate }) => {
-  const { locale, t, path } = useSite();
-  const { pathname } = useLocation();
-  const page = pageFromPath(pathname) || 'home';
-
-  // Only the header switcher is a navigation landmark; the footer and mobile-menu copies are
-  // labelled groups, so screen-reader users don't get three identical "Language" landmarks.
-  const Tag = variant === 'nav' ? 'nav' : 'div';
-  const landmarkProps = variant === 'nav' ? { 'aria-label': t.nav.language } : { role: 'group', 'aria-label': t.nav.language };
+// EN · ع · ע — each language's home page.
+const LanguageSwitcher = () => {
+  const { locale, t, home } = useSite();
 
   return (
-    <Tag className={`ds-lang ds-lang--${variant}`} {...landmarkProps}>
-      {LOCALE_ORDER.map((code) => (
-        <Link
-          key={code}
-          to={path(page, code)}
-          lang={code}
-          hrefLang={code}
-          aria-current={code === locale ? 'true' : undefined}
-          onClick={() => {
-            if (code !== locale) trackEvent('Site', 'language_switch', `${locale}->${code}:${page}`);
-            if (onNavigate) onNavigate();
-          }}
-        >
-          {LOCALES[code].name}
-        </Link>
-      ))}
-    </Tag>
+    <nav className="lang" aria-label={t.nav.language}>
+      <ul>
+        {LOCALE_ORDER.map((code) => (
+          <li key={code}>
+            <Link
+              to={home(code)}
+              lang={code}
+              hrefLang={code}
+              aria-current={code === locale ? 'true' : undefined}
+              onClick={() => code !== locale && trackEvent('Site', 'language_switch', `${locale}->${code}`)}
+            >
+              {/* Short form on screen, full name for assistive tech. */}
+              <span aria-hidden="true">{LOCALES[code].short}</span>
+              <span className="sr-only">{LOCALES[code].name}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 };
 

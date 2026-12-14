@@ -19,7 +19,7 @@ Object.defineProperty(window, 'matchMedia', {
   }),
 });
 
-// jsdom also lacks IntersectionObserver, which framer-motion uses for in-view animations.
+// jsdom also lacks IntersectionObserver, which the sidebar scroll-spy uses.
 window.IntersectionObserver = class {
   observe() {}
   unobserve() {}
