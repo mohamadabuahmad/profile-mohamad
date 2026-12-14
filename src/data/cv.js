@@ -38,6 +38,11 @@ const en = {
       role: 'Full Stack & Mobile Developer — Backend, Data Integration & Automation',
       org: 'Sequoia Dietary Supplements Ltd.',
       period: 'June 2026 – Present',
+      current: true,
+      // Which bullets the site shows (by index). The CV keeps all of them.
+      highlights: [0, 1, 3, 5],
+      // Taken from the bullets below — no tools that the CV doesn't mention.
+      tags: ['Shopify', 'REST APIs', 'Webhooks', 'SQL', 'Relational data modeling', 'Migrations', 'Automated testing'],
       bullets: [
         'Develop API and webhook integrations connecting Shopify, ERP-related workflows and external services to synchronize order, customer and fulfillment data.',
         'Design relational data models and SQL-based workflows for campaign eligibility, reward inventory, redemption tracking and audit logs across sales channels.',
@@ -51,12 +56,14 @@ const en = {
       role: 'Python Workshop Instructor',
       org: '',
       period: '2022–2023',
+      tags: ['Python'],
       bullets: ['Taught programming fundamentals and practical problem-solving.'],
     },
     {
       role: 'Full Stack Developer',
       org: 'R.H Company',
       period: '2020 – 2021',
+      tags: ['Node.js', 'Express', 'REST APIs', 'MySQL', 'Git', 'Docker'],
       bullets: [
         'Developed Node.js and Express backend services, REST APIs and MySQL database-driven applications, including SQL queries and data management.',
         'Implemented authentication and backend business logic; collaborated using Git, Docker and Agile development workflows.',
@@ -84,12 +91,23 @@ const en = {
       url: 'https://loyalx.co',
       summary:
         'Built a digital loyalty platform with customer, reward and transaction data, relational models, database migrations and API services.',
+      // Problem statement is LoyalX's own public description (loyalx.co).
+      problem:
+        'Paper punch cards get left at home. LoyalX turns a local business’s punch card into a digital stamp or points card that customers keep in Apple Wallet or Google Wallet; staff add a stamp with one scan, from any phone.',
+      built: [
+        'Customer, reward and transaction data in a relational model',
+        'Database migrations for that schema',
+        'The API services behind the app',
+        'Published as an iOS app',
+      ],
+      // Only what the CV states. Replace with the real tools when available.
+      stack: ['iOS', 'Relational database', 'Migrations', 'API services'],
       shots: [
         {
           src: '/work/loyalx',
-          alt: 'The LoyalX website at loyalx.co',
-          width: 1400,
-          height: 880,
+          alt: 'The LoyalX website at loyalx.co: a digital stamp card next to the staff scanning screen',
+          width: 1600,
+          height: 1006,
         },
       ],
     },
@@ -101,6 +119,7 @@ const en = {
       url: '',
       summary:
         'Built an application to ingest financial market data via APIs, analyze it and automate rule-based decisions.',
+      stack: ['Python', 'APIs'],
       shots: [],
     },
   ],
@@ -181,6 +200,9 @@ const ar = {
       role: 'مطوّر تطبيقات متكاملة وجوال — الواجهة الخلفية ودمج البيانات والأتمتة',
       org: 'Sequoia Dietary Supplements Ltd.',
       period: 'يونيو 2026 – حتى الآن',
+      current: true,
+      highlights: en.experience[0].highlights,
+      tags: en.experience[0].tags,
       bullets: [
         'تطوير تكاملات API وwebhooks تربط Shopify وسير العمل المرتبط بـ ERP والخدمات الخارجية لمزامنة بيانات الطلبات والعملاء والتنفيذ.',
         'تصميم نماذج بيانات علائقية وسير عمل قائم على SQL لأهلية الحملات ومخزون المكافآت وتتبع الاستبدال وسجلات التدقيق عبر قنوات البيع.',
@@ -194,12 +216,14 @@ const ar = {
       role: 'مدرّب ورشة Python',
       org: '',
       period: '2022–2023',
+      tags: en.experience[1].tags,
       bullets: ['تدريس أساسيات البرمجة وحل المشكلات العملي.'],
     },
     {
       role: 'مطوّر تطبيقات متكاملة',
       org: 'R.H Company',
       period: '2020 – 2021',
+      tags: en.experience[2].tags,
       bullets: [
         'تطوير خدمات خلفية بـ Node.js وExpress وواجهات REST وتطبيقات تعتمد على MySQL، بما في ذلك استعلامات SQL وإدارة البيانات.',
         'تنفيذ المصادقة ومنطق العمل في الواجهة الخلفية؛ والتعاون باستخدام Git وDocker وسير عمل Agile.',
@@ -218,6 +242,15 @@ const ar = {
       kind: 'تطبيق iOS منشور',
       summary:
         'بناء منصة ولاء رقمية تتضمن بيانات العملاء والمكافآت والمعاملات، ونماذج علائقية، وترحيلات لقواعد البيانات، وخدمات API.',
+      problem:
+        'بطاقات الختم الورقية تُنسى في البيت. يحوّل LoyalX بطاقة الختم الخاصة بالمصلحة المحلية إلى بطاقة أختام أو نقاط رقمية يحتفظ بها الزبائن في Apple Wallet أو Google Wallet، ويضيف الموظفون الختم بمسحة واحدة من أي هاتف.',
+      built: [
+        'بيانات العملاء والمكافآت والمعاملات في نموذج علائقي',
+        'ترحيلات قاعدة البيانات لهذا المخطط',
+        'خدمات API التي يعمل عليها التطبيق',
+        'منشور كتطبيق iOS',
+      ],
+      stack: ['iOS', 'قاعدة بيانات علائقية', 'ترحيلات', 'خدمات API'],
     },
     {
       ...en.projects[1],
@@ -300,6 +333,9 @@ const he = {
       role: 'מפתח פול־סטאק ומובייל — צד שרת, שילוב נתונים ואוטומציה',
       org: 'Sequoia Dietary Supplements Ltd.',
       period: 'יוני 2026 – היום',
+      current: true,
+      highlights: en.experience[0].highlights,
+      tags: en.experience[0].tags,
       bullets: [
         'פיתוח אינטגרציות API ו-webhooks שמחברות את Shopify, תהליכים הקשורים ל-ERP ושירותים חיצוניים כדי לסנכרן נתוני הזמנות, לקוחות ואספקה.',
         'תכנון מודלים רלציוניים ותהליכי SQL לזכאות לקמפיינים, מלאי תגמולים, מעקב מימושים ויומני ביקורת בערוצי המכירה.',
@@ -313,12 +349,14 @@ const he = {
       role: 'מדריך סדנת Python',
       org: '',
       period: '2022–2023',
+      tags: en.experience[1].tags,
       bullets: ['לימוד יסודות תכנות ופתרון בעיות מעשי.'],
     },
     {
       role: 'מפתח פול־סטאק',
       org: 'R.H Company',
       period: '2020 – 2021',
+      tags: en.experience[2].tags,
       bullets: [
         'פיתוח שירותי צד שרת ב-Node.js וב-Express, ממשקי REST ויישומים מונחי MySQL, כולל שאילתות SQL וניהול נתונים.',
         'מימוש אימות ולוגיקה עסקית בצד השרת; עבודה עם Git, Docker ותהליכי Agile.',
@@ -337,6 +375,15 @@ const he = {
       kind: 'אפליקציית iOS שפורסמה',
       summary:
         'בניית פלטפורמת נאמנות דיגיטלית עם נתוני לקוחות, תגמולים ועסקאות, מודלים רלציוניים, מיגרציות למסד הנתונים ושירותי API.',
+      problem:
+        'כרטיסיות ניקוב מנייר נשארות בבית. LoyalX הופכת את כרטיסיית הניקוב של עסק מקומי לכרטיס חותמות או נקודות דיגיטלי שהלקוחות שומרים ב-Apple Wallet או ב-Google Wallet, והצוות מוסיף חותמת בסריקה אחת מכל טלפון.',
+      built: [
+        'נתוני לקוחות, תגמולים ועסקאות במודל רלציוני',
+        'מיגרציות למסד הנתונים של המודל הזה',
+        'שירותי ה-API שמאחורי האפליקציה',
+        'פורסמה כאפליקציית iOS',
+      ],
+      stack: ['iOS', 'מסד נתונים רלציוני', 'מיגרציות', 'שירותי API'],
     },
     {
       ...en.projects[1],
