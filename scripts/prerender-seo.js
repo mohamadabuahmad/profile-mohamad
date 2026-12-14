@@ -34,6 +34,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 const shell = fs.readFileSync(path.join(build, 'index.html'), 'utf8');
 const manifest = require(path.join(build, 'asset-manifest.json')).files;
 const content = Object.fromEntries(ORDER.map((l) => [l, require(path.join(root, `src/content/${l}.json`))]));
+const cv = require(path.join(root, 'src/data/cv.js'));
 const services = Object.fromEntries(ORDER.map((l) => [l, require(path.join(root, `src/pages/services/locales/${l}.json`))]));
 
 const urlFor = (page, locale) => `${SITE_URL}${`${LOCALES[locale].prefix}/${PAGES[page]}`.replace(/\/$/, '')}` || SITE_URL;
@@ -43,15 +44,15 @@ const person = (locale) => ({
   '@id': `${SITE_URL}/#mohamad`,
   name: 'Mohamad Abu Ahmad',
   brand: { '@type': 'Brand', name: 'MohamadDev' },
-  jobTitle: 'Software Engineer',
+  jobTitle: 'Software Engineer | Data Engineering & Backend Systems',
   url: SITE_URL,
   email: `mailto:${EMAIL}`,
   telephone: PHONE,
   image: `${SITE_URL}/profile_pic.jpg`,
   sameAs: SAME_AS,
   knowsLanguage: ORDER,
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'ORT Braude College' },
-  knowsAbout: ['Artificial intelligence', 'Business automation', 'Web development', 'Mobile app development', 'System integration'],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'ORT Braude College of Engineering' },
+  knowsAbout: ['Data engineering', 'Backend systems', 'SQL', 'Python', 'API integrations', 'Relational data modeling'],
   inLanguage: locale,
 });
 
@@ -98,15 +99,16 @@ const graphFor = (page, locale) => {
   const nodes = [person(locale), website(locale), webPage(page, locale, meta)];
 
   if (page === 'home') {
+    const facts = cv[locale];
     nodes.push({
       '@type': 'ItemList',
-      name: site.home.capabilities.title,
-      itemListElement: site.home.capabilities.items.map((item, i) => ({
+      name: facts.labels.focus,
+      itemListElement: facts.focus.map((item, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        name: item.name,
+        name: item.label,
         description: item.text,
-        url: `${urlFor('services', locale)}#solution-${item.id}`,
+        url: `${urlFor('services', locale)}#focus`,
       })),
     });
   }
@@ -114,14 +116,14 @@ const graphFor = (page, locale) => {
   if (page === 'services') {
     const t = services[locale];
     nodes.push(
-      ...t.solutions.map((s) => ({
+      ...cv[locale].focus.map((s) => ({
         '@type': 'Service',
         name: s.label,
         serviceType: s.label,
-        description: s.body,
+        description: s.text,
         provider: { '@id': `${SITE_URL}/#mohamad` },
         availableLanguage: ORDER,
-        url: `${urlFor('services', locale)}#solution-${s.id}`,
+        url: `${urlFor('services', locale)}#focus`,
       })),
       {
         '@type': 'FAQPage',
@@ -140,16 +142,16 @@ const graphFor = (page, locale) => {
     nodes.push({
       '@type': 'ItemList',
       name: site.work.hero.title,
-      itemListElement: site.work.items.map((item, i) => ({
+      itemListElement: cv[locale].projects.map((item, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         item: {
           '@type': 'CreativeWork',
           name: item.name,
-          description: item.challenge,
+          description: item.summary,
           creator: { '@id': `${SITE_URL}/#mohamad` },
-          url: item.links[0]?.href,
-          keywords: item.technology.join(', '),
+          url: item.url || urlFor('work', locale),
+          keywords: item.kind,
         },
       })),
     });
@@ -194,12 +196,14 @@ const render = (page, locale) => {
   replace(/(<meta name="twitter:image" content=")[^"]*(")/, image, 'twitter:image');
 
   // Preload exactly the chunks this page and language need.
-  const chunkKeys = [`page-${page}.js`, `page-${page}.css`, `content-${locale}.js`];
-  if (page === 'services') chunkKeys.push(`services-${locale}.js`);
+  // Page CSS is optional: the services page shares the main editorial stylesheet.
+  const required = [`page-${page}.js`, `content-${locale}.js`];
+  if (page === 'services') required.push(`services-${locale}.js`);
+  const chunkKeys = manifest[`page-${page}.css`] ? [...required, `page-${page}.css`] : required;
   const preloads = chunkKeys
     .filter((key) => manifest[key])
     .map((key) => `<link rel="preload" as="${key.endsWith('.css') ? 'style' : 'script'}" href="${manifest[key]}"/>`);
-  if (preloads.length < chunkKeys.length) console.warn(`prerender-seo: missing chunks for ${page}/${locale}`);
+  if (preloads.length < required.length) console.warn(`prerender-seo: missing chunks for ${page}/${locale}`);
 
   // The Arabic/Hebrew face is on the critical path for those pages: appended to
   // the end of <head> it only starts fetching after the app CSS and every chunk

@@ -7,6 +7,7 @@ import he from '../content/he.json';
 import servicesEn from '../pages/services/locales/en.json';
 import servicesAr from '../pages/services/locales/ar.json';
 import servicesHe from '../pages/services/locales/he.json';
+import cvData from '../data/cv';
 
 jest.mock('emailjs-com', () => ({ __esModule: true, default: { send: jest.fn() } }));
 
@@ -60,6 +61,13 @@ describe('content files', () => {
     [t.home.hero.title, t.work.hero.title, t.about.hero.title, t.contact.hero.title].forEach((title) =>
       expect(title).not.toMatch(/\b(the|and|your|business|technology)\b/i)
     );
+  });
+
+  test('homepage and about headings stay tied to the CV file', () => {
+    expect(en.home.hero.title).toBe(cvData.en.headline);
+    expect(en.about.hero.title).toBe(cvData.en.name);
+    expect(ar.home.hero.title).toBe(cvData.ar.headline);
+    expect(he.about.hero.title).toBe(cvData.he.name);
   });
 
   test('every work screenshot referenced by the content exists on disk', () => {

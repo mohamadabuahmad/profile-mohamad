@@ -28,12 +28,12 @@ export const validate = (v) => {
 // the visitor used — with that language noted.
 const EMAIL_LABELS = {
   needs: {
-    ai: 'AI Solution',
-    automation: 'Automation / Integration',
-    web: 'Website / E-Commerce',
-    webapp: 'Web Application',
-    mobile: 'Mobile Application',
-    unsure: 'Not Sure Yet',
+    ai: 'Backend services',
+    automation: 'Integrations',
+    web: 'Relational data',
+    webapp: 'Data integrity',
+    mobile: 'Logistics data',
+    unsure: 'Not sure yet',
   },
   budgets: {
     unsure: 'Not sure yet',

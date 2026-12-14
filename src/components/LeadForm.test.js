@@ -66,7 +66,7 @@ test('sends the lead through EmailJS and confirms', async () => {
   expect(screen.getByRole('button', { name: /sending/i })).toBeDisabled();
   expect(await screen.findByRole('heading', { name: /thanks, dana/i })).toBeInTheDocument();
   const [, , params] = emailjs.send.mock.calls[0];
-  expect(params).toMatchObject({ name: 'Dana Levi', email: 'dana@example.com', service: 'Web Application', language: 'English' });
+  expect(params).toMatchObject({ name: 'Dana Levi', email: 'dana@example.com', service: 'Data integrity', language: 'English' });
   expect(ReactGA.event).toHaveBeenCalledWith(expect.objectContaining({ action: 'lead_form_success' }));
 });
 
@@ -77,7 +77,7 @@ test('an Arabic visitor still produces an English lead email, with the language 
   fireEvent.click(screen.getByRole('button', { name: ar.form.submit }));
   expect(await screen.findByRole('heading', { name: /وصلتني رسالتك/ })).toBeInTheDocument();
   const [, , params] = emailjs.send.mock.calls[0];
-  expect(params.service).toBe('Web Application');
+  expect(params.service).toBe('Data integrity');
   expect(params.language).toBe('العربية');
   expect(params.message).toContain('mohamaddev.com/ar/contact');
 });
@@ -109,7 +109,7 @@ test('validate() and buildEmail()', () => {
   expect(validate({ ...base, email: 'nope' })).toHaveProperty('email');
   expect(validate({ ...base, needs: [] })).toHaveProperty('needs');
   const mail = buildEmail({ ...base, needs: ['ai', 'mobile'], budget: '2k-5k' }, 'he');
-  expect(mail.service).toBe('AI Solution, Mobile Application');
+  expect(mail.service).toBe('Backend services, Logistics data');
   expect(mail.budget).toBe('$2,000 – $5,000');
   expect(mail.language).toBe('עברית');
 });

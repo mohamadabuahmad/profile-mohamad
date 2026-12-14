@@ -34,31 +34,22 @@ It lives in `src/components/brand/Logo.js` as a single component that paints wit
 
 ## How the mark is coloured on this website
 
-The identity presentation shows the mark in ink on warm white. The website does
-not use that palette, so the mark takes the site's own brand colours instead:
+The site is set in ink on warm paper (and the reverse in dark mode), with one
+oxide accent. The mark is not placed in a gradient tile.
 
 | Context | Treatment |
 |---|---|
-| Navbar | White mark inside the site's 34px brand tile (`--accent-grad`, 10px radius) |
-| Footer | White mark inside the same tile at 40px, 12px radius |
+| Navbar and footer | Bare mark in the current ink colour, beside the wordmark |
 | Loading | Bare mark in `--accent` |
-| Favicon / app icons | White mark knocked out of the gradient tile |
+| Favicon / app icons | Paper mark knocked out of an ink square |
 | Anywhere bare | Inherits `currentColor`, so it is correct in both themes |
-
-The tile is the previous design's existing brand device — the mark simply
-replaced the letter "M" that used to sit inside it, which is why the new symbol
-reads as though it was always part of this site.
-
-The mark occupies roughly two thirds of its tile, which is the identity's
-25-unit clear space expressed as a ratio.
 
 ## Wordmark
 
 The wordmark uses the **website's** typography, not the presentation's:
 
-- Space Grotesk 700, matching every other heading on the site
-- "Mohamad" in `--ds-ink`, "Dev" in `--accent` — the same accent treatment the
-  previous wordmark used for its full stop
+- IBM Plex Sans 500, with Newsreader reserved for headings
+- "Mohamad" in the ink colour, "Dev" in the single accent
 - `dir="ltr"` so it stays a locked Latin unit on Arabic and Hebrew pages
 
 ## Where it appears

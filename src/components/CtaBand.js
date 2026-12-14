@@ -11,8 +11,10 @@ const CtaBand = ({ source }) => {
   return (
     <section className="ds-section ds-cta" aria-labelledby="cta-title">
       <div className="ds-wrap ds-cta__inner" data-reveal>
-        <h2 id="cta-title">{t.cta.title}</h2>
-        <p>{t.cta.text}</p>
+        <div>
+          <h2 id="cta-title">{t.cta.title}</h2>
+          <p>{t.cta.text}</p>
+        </div>
         <div className="ds-actions">
           <Link
             to={path('contact')}

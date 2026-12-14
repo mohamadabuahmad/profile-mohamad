@@ -1,520 +1,90 @@
 {
   "meta": {
-    "title": "AI, Automation & Custom Software for Businesses | MohamadDev",
-    "description": "AI assistants, business automation and integrations, websites and Shopify stores, custom web apps and mobile apps — designed and built around your business problem.",
+    "title": "Backend, data and integration work | MohamadDev",
+    "description": "Software Engineer with a B.Sc. in Software Engineering and experience in database-driven backend systems, operational data integration and automation. Skilled in SQL, Python, relational data modeling and API integrations, with hands-on experience supporting order, customer, logistics and marketing workflows.",
     "ogImage": "/og-services.png",
-    "ogImageAlt": "MohamadDev — AI and digital solutions built around your business",
+    "ogImageAlt": "Mohamad Abu Ahmad — Software Engineer | Data Engineering & Backend Systems",
     "ogLocale": "en_US"
   },
   "hero": {
-    "eyebrow": "Services · AI, automation & custom software",
-    "title": "AI and digital solutions, built around your business.",
-    "lede": "Tell me the problem. I'll design and build the technology behind the solution — AI assistants, automations, websites, web platforms and mobile apps, connected to the tools you already use.",
-    "cta": "Let's Build Your Solution",
-    "ctaSecondary": "Explore Solutions",
+    "eyebrow": "Freelance and roles",
+    "title": "Backend, data and integration work.",
+    "lede": "The same engineering as the CV, for a full-time role or a defined project.",
+    "cta": "Get in touch",
+    "ctaSecondary": "See the work",
     "points": [
-      "You talk directly to the engineer building it",
-      "Start with a problem — no technical brief needed",
-      "AI, automation, web and mobile under one roof"
+      "Northern District, Israel",
+      "Software Engineer | Data Engineering & Backend Systems",
+      "Arabic · Hebrew · English"
     ]
-  },
-  "map": {
-    "label": "Diagram: your business connected to AI, automation, integrations, websites, web platforms and mobile apps",
-    "center": {
-      "title": "Your business",
-      "sub": "workflows · data · customers"
-    },
-    "nodes": {
-      "ai": {
-        "title": "AI assistant",
-        "sub": "answers, drafts, sorts"
-      },
-      "automation": {
-        "title": "Automation",
-        "sub": "routine work, handled"
-      },
-      "integrations": {
-        "title": "Integrations",
-        "sub": "CRM · Shopify · APIs"
-      },
-      "web": {
-        "title": "Website & store",
-        "sub": "trust, sales, bookings"
-      },
-      "webapp": {
-        "title": "Web platform",
-        "sub": "dashboards & portals"
-      },
-      "mobile": {
-        "title": "Mobile app",
-        "sub": "iOS & Android"
-      }
-    }
-  },
-  "problems": {
-    "eyebrow": "Sound familiar?",
-    "title": "Your business shouldn't have to work around its software.",
-    "intro": "Most projects I take on start with a sentence like one of these.",
-    "items": [
-      {
-        "quote": "Too much of our work is still manual.",
-        "fix": "Automate the repetitive steps",
-        "target": "automation"
-      },
-      {
-        "quote": "Our tools don't talk to each other.",
-        "fix": "Connect them so data moves on its own",
-        "target": "automation"
-      },
-      {
-        "quote": "People repeat the same tasks every day.",
-        "fix": "Enter it once, sync it everywhere",
-        "target": "automation"
-      },
-      {
-        "quote": "We have data, but we can't really use it.",
-        "fix": "Turn it into live dashboards and reports",
-        "target": "webapp"
-      },
-      {
-        "quote": "We want AI, but don't know where to start.",
-        "fix": "Find the work AI can genuinely take on",
-        "target": "ai"
-      },
-      {
-        "quote": "Our website exists, but it doesn't bring in business.",
-        "fix": "Rebuild it around the customer's next step",
-        "target": "web"
-      },
-      {
-        "quote": "Generic software doesn't match how we work.",
-        "fix": "Build a tool around your workflow",
-        "target": "webapp"
-      },
-      {
-        "quote": "We have a product idea and need it built properly.",
-        "fix": "Turn the idea into a working product",
-        "target": "mobile"
-      }
-    ],
-    "answerTitle": "That's where I come in.",
-    "answer": "I start by understanding how your business runs today. Then I design and build the smallest piece of technology that makes a real difference — and connect it to what you already use."
-  },
-  "solutionsIntro": {
-    "eyebrow": "What I build",
-    "title": "Five ways I can help your business.",
-    "intro": "Most projects fit one of these — many combine two. Not sure which is yours? That's normal. Start with the problem.",
-    "tocLabel": "Services on this page",
-    "problemsLabel": "Problems it solves",
-    "examplesLabel": "What it can look like",
-    "demoLink": "See an example"
   },
   "solutions": [
     {
       "id": "ai",
-      "label": "AI Solutions",
-      "title": "Put AI to work inside your actual business.",
-      "body": "Not a chatbot bolted onto your homepage. AI that knows your documents, products and processes — and does useful work with them: answering questions, drafting replies, sorting requests and finding information in seconds.",
+      "label": "Backend services",
+      "title": "Backend services",
+      "body": "Developed Node.js and Express backend services, REST APIs and MySQL database-driven applications, including SQL queries and data management.",
       "problems": [
-        "Staff spend hours searching documents, emails and old chats for answers.",
-        "Customers ask the same questions all day.",
-        "You have plenty of data but no quick way to ask it anything."
+        "Developed Node.js and Express backend services, REST APIs and MySQL database-driven applications, including SQL queries and data management."
       ],
       "examples": [
-        "Company knowledge assistant",
-        "Customer-support AI",
-        "Document reading & data extraction",
-        "AI-powered search",
-        "Reply & content drafting",
-        "AI features in your existing product"
+        "Backend services"
       ],
-      "cta": "Discuss an AI solution"
+      "cta": "Discuss backend services"
     },
     {
       "id": "automation",
-      "label": "AI Automation & Integrations",
-      "title": "Let the repetitive work run itself.",
-      "body": "I map how work moves through your business today — the copying, checking, chasing and reminding — then connect your tools and let automation and AI handle the steps that don't need a person.",
+      "label": "Integrations",
+      "title": "Integrations",
+      "body": "Develop API and webhook integrations connecting Shopify, ERP-related workflows and external services to synchronize order, customer and fulfillment data.",
       "problems": [
-        "The same data is typed into several systems.",
-        "Follow-ups depend on someone remembering.",
-        "Your CRM, shop, inbox and spreadsheets don't share information."
+        "Develop API and webhook integrations connecting Shopify, ERP-related workflows and external services to synchronize order, customer and fulfillment data."
       ],
       "examples": [
-        "Workflow automation",
-        "CRM & email automation",
-        "Automated lead follow-up",
-        "Shopify & e-commerce integrations",
-        "API & system integrations",
-        "Accounting system integrations",
-        "AI agents for routine tasks",
-        "Manager & team alerts",
-        "Data sync between tools"
+        "Integrations"
       ],
-      "cta": "Discuss an automation"
+      "cta": "Discuss integrations"
     },
     {
       "id": "web",
-      "label": "Websites & E-Commerce",
-      "title": "A website that earns its place in your business.",
-      "body": "Your website is often the first conversation a customer has with you. I build sites and online stores that make the offer clear, earn trust quickly and make the next step — buying, booking or getting in touch — easy.",
+      "label": "Relational data",
+      "title": "Relational data",
+      "body": "Design relational data models and SQL-based workflows for campaign eligibility, reward inventory, redemption tracking and audit logs across sales channels.",
       "problems": [
-        "Visitors arrive but don't contact you or buy.",
-        "The site is slow, dated or hard to update.",
-        "Your store needs features your platform doesn't offer out of the box."
+        "Design relational data models and SQL-based workflows for campaign eligibility, reward inventory, redemption tracking and audit logs across sales channels."
       ],
       "examples": [
-        "Company & marketing websites",
-        "Landing pages",
-        "Shopify stores & custom features",
-        "Conversion-focused redesigns",
-        "Multilingual sites, incl. Arabic & Hebrew",
-        "Speed & performance work"
+        "Relational data"
       ],
-      "cta": "Discuss a website or store"
+      "cta": "Discuss data models"
     },
     {
       "id": "webapp",
-      "label": "Custom Web Applications",
-      "title": "When generic software doesn't fit your workflow, build software that does.",
-      "body": "Generic tools make your team work their way. A custom web application works yours — one place for orders, bookings, stock, customers or internal operations, with exactly the screens and rules your business needs.",
+      "label": "Data integrity",
+      "title": "Data integrity",
+      "body": "Implement data integrity safeguards, duplicate prevention, transactional business rules and automated unit and database integration tests.",
       "problems": [
-        "You pay for several tools and still need spreadsheets to fill the gaps.",
-        "Important processes live in one person's head or inbox.",
-        "Customers or partners need their own secure access."
+        "Implement data integrity safeguards, duplicate prevention, transactional business rules and automated unit and database integration tests."
       ],
       "examples": [
-        "Admin dashboards",
-        "Booking systems",
-        "Inventory & operations tools",
-        "Customer & partner portals",
-        "Marketplaces",
-        "SaaS products",
-        "Internal company tools"
+        "Data integrity"
       ],
-      "cta": "Discuss a web application"
+      "cta": "Discuss data integrity"
     },
     {
       "id": "mobile",
-      "label": "Mobile Applications",
-      "title": "Put your service in your customers' pocket.",
-      "body": "An app makes sense when people use your service often, on the move, or need their phone for it — notifications, camera, location. I build iOS and Android apps connected to your existing systems, so the app and the business stay in sync.",
+      "label": "Logistics data",
+      "title": "Logistics data",
+      "body": "Build logistics integration services with carrier adapters, standardized shipment statuses, input validation and secure tracking lookups.",
       "problems": [
-        "Customers book, order or check status by phone call or message.",
-        "Field staff work from paper or WhatsApp.",
-        "You have an app idea and need it designed, built and launched."
+        "Build logistics integration services with carrier adapters, standardized shipment statuses, input validation and secure tracking lookups."
       ],
       "examples": [
-        "Customer apps",
-        "Booking & ordering apps",
-        "Employee & field apps",
-        "Marketplace apps",
-        "iOS & Android",
-        "Apps connected to your systems"
+        "Logistics data"
       ],
-      "cta": "Discuss a mobile app"
+      "cta": "Discuss logistics data"
     }
   ],
-  "visuals": {
-    "ai": {
-      "bar": "Company assistant",
-      "question": "Can a customer return an item after 30 days?",
-      "answer": "Only for store credit — unless the item is faulty. Faulty items can be returned within 12 months.",
-      "source": "Returns policy · section 4",
-      "caption": "Example: an assistant that answers from your own documents"
-    },
-    "automation": {
-      "sources": [
-        "Shopify order",
-        "Email",
-        "WhatsApp"
-      ],
-      "hubTitle": "Automation + AI",
-      "hubVerbs": [
-        "reads",
-        "decides",
-        "acts"
-      ],
-      "actions": [
-        "CRM updated",
-        "Calendar booked",
-        "Team notified"
-      ],
-      "caption": "Example: tools connected through one automation layer"
-    },
-    "web": {
-      "url": "yourbusiness.com",
-      "button": "Book a visit",
-      "legend": [
-        "Clear offer",
-        "Proof",
-        "One obvious next step"
-      ],
-      "caption": "What a converting page gets right: a clear offer, proof, one next step"
-    },
-    "webapp": {
-      "tiles": [
-        "Orders",
-        "Bookings",
-        "Low stock"
-      ],
-      "rows": [
-        {
-          "name": "Order",
-          "status": "New",
-          "tone": "new"
-        },
-        {
-          "name": "Booking",
-          "status": "In progress",
-          "tone": "progress"
-        },
-        {
-          "name": "Delivery",
-          "status": "Done",
-          "tone": "done"
-        },
-        {
-          "name": "Invoice",
-          "status": "Done",
-          "tone": "done"
-        }
-      ],
-      "caption": "Example: one dashboard for the work that lives in spreadsheets today"
-    },
-    "mobile": {
-      "toast": "Reminder: your visit is tomorrow at 11:00",
-      "title": "My bookings",
-      "cards": [
-        {
-          "day": "Tue",
-          "time": "09:30",
-          "label": "Consultation"
-        },
-        {
-          "day": "Wed",
-          "time": "11:00",
-          "label": "Follow-up"
-        },
-        {
-          "day": "Fri",
-          "time": "14:15",
-          "label": "Check-in"
-        }
-      ],
-      "button": "Book again",
-      "caption": "Example: a booking app connected to the business calendar"
-    }
-  },
-  "demo": {
-    "eyebrow": "Automation, explained",
-    "title": "What changes when a workflow is automated?",
-    "intro": "Pick an example. On one side, how the work often happens today. On the other, the same work with automation and AI handling the routine steps.",
-    "tabsLabel": "Example workflows",
-    "beforeTag": "Today",
-    "beforeTitle": "Done by hand",
-    "afterTag": "Automated",
-    "afterTitle": "Handled by the system",
-    "wait": "waits for someone",
-    "who": {
-      "auto": "Automatic",
-      "ai": "AI",
-      "team": "Your team"
-    },
-    "summary": "Your team steps in where judgment is needed — not to copy data between tools.",
-    "note": "Illustrative examples — a real workflow is designed around your tools and rules.",
-    "scenarios": [
-      {
-        "id": "lead",
-        "label": "New lead",
-        "before": [
-          "A lead comes in through a form or WhatsApp",
-          "Someone reads the message",
-          "The details are copied by hand",
-          "The CRM is updated manually",
-          "An email is written and sent",
-          "A follow-up task is created",
-          "Follow-up happens — if someone remembers"
-        ],
-        "after": [
-          {
-            "text": "The lead arrives on any channel",
-            "who": "auto"
-          },
-          {
-            "text": "AI understands the request",
-            "who": "ai"
-          },
-          {
-            "text": "The CRM updates automatically",
-            "who": "auto"
-          },
-          {
-            "text": "The lead is classified by priority",
-            "who": "ai"
-          },
-          {
-            "text": "A tailored reply is drafted",
-            "who": "ai"
-          },
-          {
-            "text": "A follow-up task is created",
-            "who": "auto"
-          },
-          {
-            "text": "The right person is notified",
-            "who": "team"
-          }
-        ]
-      },
-      {
-        "id": "order",
-        "label": "Online order",
-        "before": [
-          "An order comes into the online store",
-          "Someone copies it into a spreadsheet",
-          "Stock is checked manually",
-          "The warehouse or supplier is emailed",
-          "The customer is updated by hand",
-          "Accounting is updated later, in a batch"
-        ],
-        "after": [
-          {
-            "text": "The order comes into the store",
-            "who": "auto"
-          },
-          {
-            "text": "Stock is checked and reserved",
-            "who": "auto"
-          },
-          {
-            "text": "The warehouse gets a fulfilment request",
-            "who": "auto"
-          },
-          {
-            "text": "An invoice is created in accounting",
-            "who": "auto"
-          },
-          {
-            "text": "The customer gets tracking updates",
-            "who": "auto"
-          },
-          {
-            "text": "The team is alerted when stock runs low",
-            "who": "team"
-          }
-        ]
-      },
-      {
-        "id": "booking",
-        "label": "Appointment request",
-        "before": [
-          "A customer calls or sends a message",
-          "Someone checks the calendar",
-          "Back-and-forth to find a time that works",
-          "The booking is entered by hand",
-          "A reminder is sent — if someone remembers",
-          "No-shows go unnoticed"
-        ],
-        "after": [
-          {
-            "text": "The customer picks a time online",
-            "who": "auto"
-          },
-          {
-            "text": "The calendar is checked in real time",
-            "who": "auto"
-          },
-          {
-            "text": "The booking is confirmed instantly",
-            "who": "auto"
-          },
-          {
-            "text": "Details are saved to your system",
-            "who": "auto"
-          },
-          {
-            "text": "Reminders go out before the visit",
-            "who": "auto"
-          },
-          {
-            "text": "Staff see the day's schedule",
-            "who": "team"
-          }
-        ]
-      }
-    ]
-  },
-  "outcomes": {
-    "eyebrow": "Why it matters",
-    "title": "Outcomes, not features.",
-    "items": [
-      {
-        "title": "Save time",
-        "text": "Automate the repetitive operational work that eats your team's week."
-      },
-      {
-        "title": "Reduce manual operations",
-        "text": "Connect processes that currently need people to move data by hand."
-      },
-      {
-        "title": "Improve customer experience",
-        "text": "A shorter path from first visit to finished order."
-      },
-      {
-        "title": "Increase conversion",
-        "text": "Websites, stores and apps designed around getting the customer to act."
-      },
-      {
-        "title": "Move faster",
-        "text": "Build custom internal tools instead of waiting for generic ones to adapt."
-      },
-      {
-        "title": "Make AI useful",
-        "text": "Use AI inside the workflow, where it produces genuine value — not where it's fashionable."
-      }
-    ]
-  },
-  "process": {
-    "eyebrow": "How I work",
-    "title": "A clear process, from first conversation to real use.",
-    "intro": "You always know what's being built, why, and what comes next.",
-    "steps": [
-      {
-        "title": "Understand",
-        "text": "We start with the business problem, not the technology. I learn how things work today and what 'better' looks like."
-      },
-      {
-        "title": "Define",
-        "text": "Map the workflow, requirements and expected outcomes — and agree on scope before anything is built."
-      },
-      {
-        "title": "Design",
-        "text": "I design the experience, the architecture and the technical solution."
-      },
-      {
-        "title": "Build",
-        "text": "Production-quality engineering, with working versions you can see and react to along the way."
-      },
-      {
-        "title": "Integrate",
-        "text": "The solution is connected to the tools and platforms your business already uses."
-      },
-      {
-        "title": "Launch",
-        "text": "Tested, deployed and monitored — and your team is shown how to use it."
-      },
-      {
-        "title": "Improve",
-        "text": "Refined based on real usage and what the business needs next."
-      }
-    ],
-    "assurances": [
-      "Start small: prove value on one workflow first",
-      "See working progress early, not only at the end",
-      "Scope and estimate agreed before building starts"
-    ]
-  },
   "work": {
     "eyebrow": "Selected work",
     "title": "Real projects, explained as problems and solutions.",
@@ -528,327 +98,66 @@
     },
     "items": [
       {
-        "id": "whatsapp-automation",
-        "name": "WhatsApp Automation Bot",
-        "kind": "Personal project",
-        "problem": "Deliver useful daily updates to people on WhatsApp without anyone sending them by hand.",
-        "solution": "A Node.js service that pulls live weather data and daily quotes from external APIs, fills message templates and sends them on schedule through the Twilio WhatsApp API.",
+        "id": "loyalx",
+        "name": "LoyalX Business",
+        "kind": "Published iOS app",
+        "problem": "Built a digital loyalty platform with customer, reward and transaction data, relational models, database migrations and API services.",
+        "solution": "Built a digital loyalty platform with customer, reward and transaction data, relational models, database migrations and API services.",
         "capabilities": [
-          "Automation",
-          "API integrations"
+          "Featured"
         ],
-        "result": "Runs unattended: messages are fetched, composed and delivered automatically every day.",
+        "result": "Built a digital loyalty platform with customer, reward and transaction data, relational models, database migrations and API services.",
         "links": [
           {
-            "label": "View project on GitHub",
-            "href": "https://github.com/mohamadabuahmad/Automation_Whatsapp"
+            "label": "loyalx.co",
+            "href": "https://loyalx.co"
           }
         ]
       },
       {
-        "id": "car-info",
-        "name": "Car Info Lookup",
-        "kind": "Mobile apps · iOS & Android",
-        "problem": "Get a vehicle's make, model, year and details quickly, from nothing more than a licence plate.",
-        "solution": "Two native apps — Swift for iOS, Java for Android — that query vehicle data through an external API and present it in a consistent interface on both platforms.",
+        "id": "python-finance",
+        "name": "Python Financial Data Processing",
+        "kind": "Selected project",
+        "problem": "Built an application to ingest financial market data via APIs, analyze it and automate rule-based decisions.",
+        "solution": "Built an application to ingest financial market data via APIs, analyze it and automate rule-based decisions.",
         "capabilities": [
-          "Mobile",
-          "API integration"
+          "Selected project"
         ],
-        "result": "A working lookup flow on both platforms, suited to verification, parking and quick-reference use.",
-        "links": [
-          {
-            "label": "Android project",
-            "href": "https://github.com/mohamadabuahmad/Car-info-Android"
-          },
-          {
-            "label": "iOS project",
-            "href": "https://github.com/mohamadabuahmad/Car-info-iOS-"
-          }
-        ]
-      },
-      {
-        "id": "social-platform",
-        "name": "Networking — Social Platform",
-        "kind": "Web application",
-        "problem": "A platform where people can post, follow each other and message in real time.",
-        "solution": "A full-stack web application with secure sign-up and login, feeds, likes, comments, follow notifications and real-time direct messaging over WebSockets.",
-        "capabilities": [
-          "Web application",
-          "Real-time"
-        ],
-        "result": "Deployed on Vercel, with authentication, live notifications and messaging working end to end.",
-        "links": [
-          {
-            "label": "View project on GitHub",
-            "href": "https://github.com/mohamadabuahmad/Social-Media-Platform"
-          }
-        ]
-      },
-      {
-        "id": "go-nature",
-        "name": "Go Nature — Park Management",
-        "kind": "Academic team project",
-        "problem": "Park services needed one system for administrators and visitors instead of separate manual handling.",
-        "solution": "A client-server Java system on a shared database, with separate interfaces for administrators and visitors and real-time communication between them.",
-        "capabilities": [
-          "Internal system",
-          "Client-server"
-        ],
-        "result": "A working multi-user system, built with a five-person team.",
-        "links": [
-          {
-            "label": "View project on GitHub",
-            "href": "https://github.com/mohamadabuahmad/Go-Nature"
-          }
-        ]
-      }
-    ]
-  },
-  "explorer": {
-    "eyebrow": "Ideas",
-    "title": "Not sure what it's called? Start here.",
-    "intro": "Pick the one closest to what you need — I'll take it from there.",
-    "filtersLabel": "Filter ideas by type",
-    "filters": {
-      "all": "All",
-      "ai": "AI",
-      "automation": "Automation",
-      "web": "Websites",
-      "webapp": "Web apps",
-      "mobile": "Mobile"
-    },
-    "talk": "Talk about this",
-    "interested": "I'm interested in: {name}.",
-    "shown": {
-      "one": "1 idea shown",
-      "other": "{n} ideas shown"
-    },
-    "items": [
-      {
-        "name": "AI Assistant",
-        "text": "Answers questions for customers or staff, using your own information.",
-        "need": "ai"
-      },
-      {
-        "name": "Company Knowledge AI",
-        "text": "Ask your documents, policies and files anything — and get sourced answers.",
-        "need": "ai"
-      },
-      {
-        "name": "Recommendation Engine",
-        "text": "Suggests the right product or content to each customer.",
-        "need": "ai"
-      },
-      {
-        "name": "Document Automation",
-        "text": "Invoices, forms and contracts read and processed automatically.",
-        "need": "automation"
-      },
-      {
-        "name": "Business Automation",
-        "text": "Repetitive steps across your tools, handled automatically.",
-        "need": "automation"
-      },
-      {
-        "name": "CRM Integration",
-        "text": "Leads, customers and follow-ups kept in sync everywhere.",
-        "need": "automation"
-      },
-      {
-        "name": "E-Commerce System",
-        "text": "An online store with the features your business actually needs.",
-        "need": "web"
-      },
-      {
-        "name": "Internal Dashboard",
-        "text": "One live view of orders, bookings, stock or performance.",
-        "need": "webapp"
-      },
-      {
-        "name": "Reporting System",
-        "text": "Reports generated from your data automatically, instead of assembled by hand.",
-        "need": "webapp"
-      },
-      {
-        "name": "Booking Platform",
-        "text": "Customers book online; your calendar and team stay in sync.",
-        "need": "webapp"
-      },
-      {
-        "name": "Inventory System",
-        "text": "Track stock, orders and suppliers without spreadsheets.",
-        "need": "webapp"
-      },
-      {
-        "name": "Internal Task System",
-        "text": "Who does what and when — in one place, not scattered across chats.",
-        "need": "webapp"
-      },
-      {
-        "name": "Customer Portal",
-        "text": "A secure place for customers to see orders, files or status.",
-        "need": "webapp"
-      },
-      {
-        "name": "Marketplace",
-        "text": "Listings, buyers and sellers, payments and reviews in one platform.",
-        "need": "webapp"
-      },
-      {
-        "name": "Custom SaaS",
-        "text": "Your idea, built as a product other businesses pay for.",
-        "need": "webapp"
-      },
-      {
-        "name": "Mobile App",
-        "text": "An iOS and Android app connected to your business systems.",
-        "need": "mobile"
-      }
-    ]
-  },
-  "why": {
-    "eyebrow": "Why MohamadDev",
-    "title": "The person who understands your problem is the person who builds the solution.",
-    "items": [
-      {
-        "title": "Business-first development",
-        "text": "I start with the problem and the people affected by it, then choose the technology — never the other way round."
-      },
-      {
-        "title": "AI and software together",
-        "text": "AI isn't a disconnected experiment. It becomes part of a complete product your team actually uses."
-      },
-      {
-        "title": "End-to-end delivery",
-        "text": "Strategy, UX, engineering, integrations and launch handled together, without hand-offs between vendors."
-      },
-      {
-        "title": "Custom, not generic",
-        "text": "Technology adapted to your process, rather than your process bent around generic software."
-      },
-      {
-        "title": "Direct communication",
-        "text": "No account managers or layers. You talk to the person designing and writing the code."
-      }
-    ]
-  },
-  "tech": {
-    "eyebrow": "Under the hood",
-    "title": "Proven, well-supported technology.",
-    "intro": "Chosen per project, based on what fits. Here's what I work with.",
-    "groups": [
-      {
-        "label": "AI & automation",
-        "items": [
-          "LLM APIs",
-          "n8n",
-          "Twilio / WhatsApp API"
-        ]
-      },
-      {
-        "label": "Web",
-        "items": [
-          "React",
-          "Next.js",
-          "Node.js",
-          "Express"
-        ]
-      },
-      {
-        "label": "Mobile",
-        "items": [
-          "Flutter",
-          "Swift (iOS)",
-          "Java (Android)"
-        ]
-      },
-      {
-        "label": "Data & backend",
-        "items": [
-          "PostgreSQL",
-          "Supabase",
-          "Firebase",
-          "MongoDB",
-          "MySQL"
-        ]
-      },
-      {
-        "label": "Commerce & integration",
-        "items": [
-          "Shopify",
-          "REST APIs",
-          "Webhooks",
-          "WebSockets"
-        ]
-      },
-      {
-        "label": "Deployment",
-        "items": [
-          "Vercel",
-          "Docker"
-        ]
+        "result": "Built an application to ingest financial market data via APIs, analyze it and automate rule-based decisions.",
+        "links": []
       }
     ]
   },
   "faq": {
     "eyebrow": "Questions",
-    "title": "Things people usually ask first.",
+    "title": "Before you write",
     "items": [
       {
-        "q": "I know my problem but not what solution I need. Can you help?",
-        "a": "That's the most common starting point — and the best one. Describe what's slowing you down or what you want to achieve. I'll suggest the simplest solution that would work, which is sometimes smaller than you expect."
+        "q": "Do you take roles and freelance projects?",
+        "a": "Yes. Backend systems, data integration and automation — the work in the CV — for a full-time role or a defined project."
       },
       {
-        "q": "Can you integrate AI into our current systems?",
-        "a": "Usually, yes. If your systems offer an API, an export or database access, AI can often be connected to them — for example to read incoming requests, search your documents or draft replies. I check what your current tools allow before recommending anything."
+        "q": "Which systems does the experience cover?",
+        "a": "Order, customer, logistics and marketing workflows: API and webhook integrations, including Shopify and ERP-related workflows, plus relational data models and SQL."
       },
       {
-        "q": "Can you work on an existing project?",
-        "a": "Yes. Adding features, integrating new tools or modernising part of an existing website or app is often faster and cheaper than a rebuild. I review what you have first and tell you honestly which option makes sense."
-      },
-      {
-        "q": "Do you build both websites and applications?",
-        "a": "Yes — websites, online stores, web applications, and iOS and Android apps. When a project needs more than one, they can share the same backend so everything stays in sync."
-      },
-      {
-        "q": "Can you integrate Shopify, CRM systems and APIs?",
-        "a": "In most cases. Connecting tools through their APIs, webhooks or automation platforms is a core part of what I do. Some systems are more open than others, so I confirm what's possible early on."
-      },
-      {
-        "q": "How much does a project cost?",
-        "a": "It depends on scope, so I don't publish fixed prices. After a short conversation about what you need, you get a clear estimate before any work starts. Starting with a smaller first phase is often a good way to prove the value."
-      },
-      {
-        "q": "How long does development take?",
-        "a": "Focused work — a single automation or a landing page — is usually measured in weeks. Larger platforms and apps take longer. You get a realistic timeline together with the estimate."
-      },
-      {
-        "q": "Can you work with our internal team?",
-        "a": "Yes. I can work alongside your developers, designers or operations team, taking on a defined part of the project or the parts that need a specific skill."
-      },
-      {
-        "q": "Do you provide support after launch?",
-        "a": "Yes. Support, fixes and improvements after launch can be arranged around what your solution needs. Many projects continue with small improvements once real usage shows what matters most."
-      },
-      {
-        "q": "Can you build multilingual products?",
-        "a": "Yes, including right-to-left languages such as Arabic and Hebrew. This page itself is available in English, Arabic and Hebrew."
+        "q": "Where is the detail?",
+        "a": "The about page and the downloadable CV. Email and the form both reach me directly."
       }
     ]
   },
   "closing": {
     "eyebrow": "Start here",
-    "title": "Have a business problem that technology could solve?",
-    "text": "You don't need to know the framework, the architecture or even the exact solution. Start with the problem — I'll help you work out the rest.",
+    "title": "Tell me about the role or the project.",
+    "text": "No specification needed. Describe the work in your own words.",
     "nextTitle": "What happens next",
     "next": [
-      "I read every message personally and reply by email.",
-      "If it's a fit, we set up a short call about the problem.",
-      "You get a clear recommendation and an estimate — with no obligation."
+      "I read every message and reply by email.",
+      "For a role, the CV on this site is the detail.",
+      "For a project, we talk about the work before anything starts."
     ],
     "directTitle": "Prefer to reach out directly?",
-    "formTitle": "Tell me what you want to solve"
+    "formTitle": "Role or project"
   },
-  "sticky": "Tell Me What You Want to Solve"
+  "sticky": "Get in touch"
 }
