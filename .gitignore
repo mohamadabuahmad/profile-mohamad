@@ -15,3 +15,6 @@ npm-debug.log*
 # local env overrides (never commit)
 .env.local
 .env.*.local
+
+# local env (never commit)
+.env
