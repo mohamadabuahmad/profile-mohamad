@@ -14,22 +14,23 @@ const useDocumentLocale = (locale) => {
 };
 
 // Every page renders inside this: locale, metadata and the skip link.
-const PageShell = ({ locale = 'en', meta = 'home', children }) => {
+// `pathFor` gives this page's path in any language (the portfolio by default).
+const PageShell = ({ locale = 'en', meta = 'home', pathFor = homePath, children }) => {
   const t = CONTENT[locale];
-  const value = useMemo(() => ({ locale, t }), [locale, t]);
+  const value = useMemo(() => ({ locale, t, pathFor }), [locale, t, pathFor]);
   const m = t.meta[meta];
-  const indexable = meta === 'home';
+  const indexable = meta !== 'notfound';
 
   useDocumentLocale(locale);
   useSeo({
     title: m.title,
     description: m.description,
-    url: `${SITE.url}${indexable ? homePath(locale) : ''}`,
-    image: `${SITE.url}${t.meta.home.image}`,
+    url: `${SITE.url}${indexable ? pathFor(locale) : ''}`,
+    image: `${SITE.url}${(m.image ? m : t.meta.home).image}`,
     locale: LOCALES[locale].ogLocale,
     robots: indexable ? undefined : 'noindex, follow',
     alternates: indexable
-      ? LOCALE_ORDER.map((code) => ({ hrefLang: code, href: `${SITE.url}${homePath(code)}` }))
+      ? LOCALE_ORDER.map((code) => ({ hrefLang: code, href: `${SITE.url}${pathFor(code)}` }))
       : [],
   });
 

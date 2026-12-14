@@ -1087,6 +1087,395 @@ select {
   font-size: 13px;
 }
 
+/* ---------- Services page (/services) ----------
+ * A single column landing page in the same system: a slim bar, a hero with one
+ * worked example beside it, then numbered steps, plain lists and the form. */
+
+.svc {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 640px) {
+  .svc {
+    padding-inline: 32px;
+  }
+}
+
+.svc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 20px;
+  border-block-end: 1px solid var(--line);
+}
+
+.svc-bar__name {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.svc-bar__name:hover {
+  color: var(--accent);
+}
+
+.svc-bar__tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.svc-main {
+  padding-block: 64px 40px;
+}
+
+@media (min-width: 1024px) {
+  .svc-main {
+    padding-block: 96px 48px;
+  }
+}
+
+.svc-hero {
+  display: grid;
+  gap: 48px;
+  padding-block-end: 96px;
+}
+
+@media (min-width: 1024px) {
+  .svc-hero {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+    gap: 64px;
+    padding-block-end: 128px;
+  }
+}
+
+.svc-eyebrow,
+.svc-example__label,
+.svc-step__num {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+:lang(en) .svc-eyebrow,
+:lang(en) .svc-example__label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.svc-hero__title {
+  max-width: 18ch;
+  margin-block-start: 16px;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+:lang(ar) .svc-hero__title,
+:lang(he) .svc-hero__title {
+  max-width: 20ch;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.svc-hero__lede {
+  max-width: 58ch;
+  margin-block-start: 24px;
+  color: var(--text-2);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.svc-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-block-start: 32px;
+}
+
+.svc-hero__actions .button {
+  min-height: 44px;
+  padding-inline: 20px;
+}
+
+/* The worked example: before and after, as two short numbered lists. */
+.svc-example {
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.svc-example__title {
+  margin-block: 8px 20px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.svc-example__cols {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .svc-example__cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.svc-example__col-title {
+  margin-block-end: 8px;
+  color: var(--text-3);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.svc-example__col--after .svc-example__col-title {
+  color: var(--accent);
+}
+
+.svc-example ol {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.svc-example li {
+  position: relative;
+  padding-inline-start: 28px;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.5;
+  counter-increment: step;
+}
+
+.svc-example li::before {
+  content: counter(step);
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 1px;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--text-3);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.svc-example__col--after li {
+  color: var(--text);
+}
+
+.svc-example__col--after li::before {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.svc-example__note {
+  margin-block-start: 20px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+/* Sections */
+.svc-section {
+  padding-block: 64px;
+  border-block-start: 1px solid var(--line);
+  scroll-margin-block-start: 24px;
+}
+
+@media (min-width: 1024px) {
+  .svc-section {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 64px;
+    padding-block: 88px;
+  }
+
+  .svc-section > :not(.svc-section__title):not(.svc-section__lede) {
+    grid-column: 2;
+  }
+
+  .svc-section__lede {
+    grid-column: 1;
+  }
+}
+
+.svc-section__title {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:lang(ar) .svc-section__title,
+:lang(he) .svc-section__title {
+  letter-spacing: 0;
+}
+
+.svc-section__lede {
+  max-width: 40ch;
+  margin-block: 12px 32px;
+  color: var(--text-2);
+}
+
+@media (min-width: 1024px) {
+  .svc-section__title,
+  .svc-section__lede {
+    align-self: start;
+  }
+
+  .svc-section__lede {
+    margin-block-end: 0;
+  }
+
+  /* Title and lede share the first column; the content spans its rows. */
+  .svc-section > :not(.svc-section__title):not(.svc-section__lede) {
+    grid-row: 1 / span 2;
+  }
+}
+
+/* Process: numbered rows */
+.svc-steps {
+  display: grid;
+  padding: 0;
+  list-style: none;
+}
+
+.svc-step {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 16px;
+  padding-block: 24px;
+  border-block-start: 1px solid var(--line);
+}
+
+.svc-step:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.svc-step__num {
+  grid-row: 1 / span 2;
+  padding-block-start: 2px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.svc-step__title,
+.svc-list__title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.svc-step__text,
+.svc-list__text {
+  margin-block-start: 6px;
+  color: var(--text-2);
+}
+
+/* What I build: a plain list in two columns on wide screens */
+.svc-list {
+  display: grid;
+  gap: 32px 40px;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .svc-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.svc-list__item {
+  padding-block-start: 16px;
+  border-block-start: 2px solid var(--text);
+}
+
+.svc-list__title {
+  font-size: 17px;
+}
+
+/* Principles and FAQ: definition lists */
+.svc-principles,
+.svc-faq {
+  display: grid;
+  margin: 0;
+}
+
+.svc-principles > div,
+.svc-faq > div {
+  padding-block: 20px;
+  border-block-start: 1px solid var(--line);
+}
+
+.svc-principles > div:first-child,
+.svc-faq > div:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+@media (min-width: 640px) {
+  .svc-principles > div {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 24px;
+  }
+}
+
+.svc-principles dt,
+.svc-faq dt {
+  font-weight: 600;
+}
+
+.svc-principles dd,
+.svc-faq dd {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.svc-faq dd {
+  max-width: 62ch;
+  margin-block-start: 6px;
+}
+
+.svc-who {
+  display: grid;
+  gap: 16px;
+  max-width: 62ch;
+  color: var(--text-2);
+}
+
+.svc-who p:last-child {
+  margin-block-start: 8px;
+}
+
+#contact .panel {
+  margin-block-start: 0;
+}
+
 /* ---------- Motion: one short fade on load, nothing on scroll ----------
  * Only the content column fades. The name and title paint at once: they are the
  * first thing a visitor reads, and the browser's first paint (FCP) needs them visible. */

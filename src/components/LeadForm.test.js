@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, within, fireEvent, waitFor } from '@testing-library/react';
 import emailjs from 'emailjs-com';
 import ReactGA from 'react-ga4';
-import LeadForm, { validate, buildEmail } from './LeadForm';
+import LeadForm, { validate, buildEmail, SERVICE_TOPIC_IDS } from './LeadForm';
 import { SiteProvider } from '../app/SiteContext';
 import CONTENT from '../content';
 
@@ -117,4 +117,10 @@ test('validate() and buildEmail()', () => {
   expect(mail.company).toBe('Acme');
   expect(mail.language).toBe('עברית');
   expect(mail.budget).toBe('');
+  expect(mail.message).toContain('mohamaddev.com/he');
+  expect(validate({ ...base, topic: 'analysis' })).toHaveProperty('topic');
+  expect(validate({ ...base, topic: 'analysis' }, SERVICE_TOPIC_IDS)).toEqual({});
+  const ai = buildEmail({ ...base, topic: 'build' }, 'ar', 'services');
+  expect(ai.service).toBe('AI: build a specific tool');
+  expect(ai.message).toContain('mohamaddev.com/ar/services');
 });

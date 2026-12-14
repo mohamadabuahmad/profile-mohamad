@@ -4,9 +4,9 @@ import { LOCALES, LOCALE_ORDER } from '../i18n/locales';
 import { trackEvent } from '../analytics';
 import { useSite } from '../app/SiteContext';
 
-// EN · ع · ע — each language's home page.
+// EN · ع · ע — this page in each language.
 const LanguageSwitcher = () => {
-  const { locale, t, home } = useSite();
+  const { locale, t, here } = useSite();
 
   return (
     <nav className="lang" aria-label={t.nav.language}>
@@ -14,7 +14,7 @@ const LanguageSwitcher = () => {
         {LOCALE_ORDER.map((code) => (
           <li key={code}>
             <Link
-              to={home(code)}
+              to={here(code)}
               lang={code}
               hrefLang={code}
               aria-current={code === locale ? 'true' : undefined}

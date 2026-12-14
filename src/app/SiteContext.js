@@ -12,6 +12,8 @@ export const useSite = () => {
     ...value,
     dir: LOCALES[value.locale].dir,
     home: (locale = value.locale) => homePath(locale),
+    // The current page in another language (the portfolio or the services page).
+    here: (locale = value.locale) => (value.pathFor || homePath)(locale),
   };
 };
 

@@ -1,5 +1,6 @@
-// The three languages the site is published in. The site is one page per language:
-// /, /ar and /he. Sections are anchors on that page.
+// The three languages the site is published in. Each language has the portfolio
+// (/, /ar, /he; sections are anchors on that page) and a services landing page
+// (/services, /ar/services, /he/services) that the portfolio does not link to.
 
 export const LOCALES = {
   en: { dir: 'ltr', name: 'English', short: 'EN', prefix: '', ogLocale: 'en_US' },
@@ -15,9 +16,11 @@ export const SECTIONS = ['about', 'experience', 'projects', 'skills', 'contact']
 
 // Pages of the previous multi-page site and the section that replaced each.
 // vercel.json has the same map as permanent redirects.
-export const LEGACY = { about: 'about', work: 'projects', services: 'contact', contact: 'contact' };
+export const LEGACY = { about: 'about', work: 'projects', contact: 'contact' };
 
 export const homePath = (locale = DEFAULT_LOCALE) => (LOCALES[locale] || LOCALES.en).prefix || '/';
+
+export const servicesPath = (locale = DEFAULT_LOCALE) => `${(LOCALES[locale] || LOCALES.en).prefix}/services`;
 
 export const SITE = {
   url: 'https://www.mohamaddev.com',

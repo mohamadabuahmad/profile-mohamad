@@ -64,7 +64,13 @@ describe('content files', () => {
   });
 
   test('the CV PDF, portrait and social images exist', () => {
-    [cvData.en.pdf, '/me-96.webp', '/me-192.avif', '/me.jpg', en.meta.home.image, ar.meta.home.image, he.meta.home.image].forEach((p) =>
+    [
+      cvData.en.pdf,
+      '/me-96.webp',
+      '/me-192.avif',
+      '/me.jpg',
+      ...[en, ar, he].flatMap((t) => [t.meta.home.image, t.meta.services.image]),
+    ].forEach((p) =>
       expect(fs.existsSync(`public${p}`)).toBe(true)
     );
   });
@@ -171,6 +177,47 @@ describe('the page', () => {
   });
 });
 
+describe('the services page', () => {
+  test.each([
+    ['/services', 'en'],
+    ['/ar/services', 'ar'],
+    ['/he/services', 'he'],
+  ])('%s renders in its language with its own canonical and alternates', async (path, locale) => {
+    const t = CONTENT[locale];
+    const heading = await visit(path, locale);
+    expect(heading).toHaveTextContent(t.services.title);
+    expect(document.title).toBe(t.meta.services.title);
+    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute('href', `https://www.mohamaddev.com${path}`);
+    expect(document.querySelector('link[hreflang="he"]')).toHaveAttribute('href', 'https://www.mohamaddev.com/he/services');
+    t.services.process.steps.forEach((s) => expect(screen.getByRole('heading', { name: s.title })).toBeInTheDocument());
+    t.services.faq.items.forEach((f) => expect(screen.getByText(f.q)).toBeInTheDocument());
+  });
+
+  test('the language switcher stays on the services page', async () => {
+    await visit('/services');
+    const nav = screen.getByRole('navigation', { name: en.nav.language });
+    expect(within(nav).getByRole('link', { name: 'العربية' })).toHaveAttribute('href', '/ar/services');
+    expect(within(nav).getByRole('link', { name: 'עברית' })).toHaveAttribute('href', '/he/services');
+  });
+
+  test('the form offers the company topics', async () => {
+    await visit('/services');
+    const form = screen.getByRole('form', { name: en.services.contact.formTitle });
+    ['analysis', 'build', 'other'].forEach((id) => expect(within(form).getByRole('radio', { name: en.form.topics[id] })).toBeInTheDocument());
+    expect(within(form).queryByRole('radio', { name: en.form.topics.role })).not.toBeInTheDocument();
+  });
+
+  test('the portfolio does not link to it', async () => {
+    await visit('/');
+    expect(document.querySelector('a[href*="services"]')).toBeNull();
+  });
+
+  test('/my-services lands on it', async () => {
+    await visit('/my-services');
+    expect(window.location.pathname).toBe('/services');
+  });
+});
+
 describe('routing', () => {
   test('unknown URLs render a 404 that is not indexed', async () => {
     const heading = await visit('/no-such-page');
@@ -189,7 +236,6 @@ describe('routing', () => {
   test.each([
     ['/work', '/', '#projects', 'en'],
     ['/about', '/', '#about', 'en'],
-    ['/services', '/', '#contact', 'en'],
     ['/ar/contact', '/ar', '#contact', 'ar'],
     ['/he/work', '/he', '#projects', 'he'],
     ['/apps', '/', '#projects', 'en'],

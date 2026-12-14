@@ -9,6 +9,12 @@
     "notfound": {
       "title": "Page not found — Mohamad Abu Ahmad",
       "description": "This page doesn't exist."
+    },
+    "services": {
+      "title": "Custom AI for your company — Mohamad Abu Ahmad",
+      "description": "I analyse how your company works, find where AI can save your team real time, and build custom AI tools into the systems you already use. In Hebrew, Arabic and English.",
+      "image": "/og-services.png",
+      "imageAlt": "Custom AI for your company — Mohamad Abu Ahmad"
     }
   },
   "statement": "I build backend systems and data integrations — APIs, relational data models and automation for order, customer and logistics workflows.",
@@ -105,7 +111,9 @@
     "topics": {
       "role": "A role",
       "project": "A project",
-      "other": "Something else"
+      "other": "Something else",
+      "analysis": "Analyse our work and show where AI helps",
+      "build": "Build a specific AI tool"
     },
     "messageLabel": "Message",
     "messageHint": "A few lines about the role or the work is enough.",
@@ -119,5 +127,146 @@
     },
     "successBody": "I read every message personally and reply by email{to}.",
     "mailSubject": "Hello from mohamaddev.com"
+  },
+  "services": {
+    "eyebrow": "AI for companies",
+    "title": "I bring AI into your company, built around how your team already works.",
+    "lede": "I start with your workflows, your data and the systems you use every day. Then I find the work AI can take off your team’s hands, and build it into those systems, so people spend their time on the work that needs them.",
+    "cta": "Talk about your company",
+    "example": {
+      "label": "Example",
+      "title": "A customer emails: “Where is my order?”",
+      "before": {
+        "title": "Today",
+        "steps": [
+          "Someone reads the email",
+          "Looks up the order in the store system",
+          "Checks the carrier’s website",
+          "Writes a reply by hand"
+        ]
+      },
+      "after": {
+        "title": "With a custom assistant",
+        "steps": [
+          "The email is read and the order is identified",
+          "Order and shipping status come from your systems",
+          "A reply is drafted in the customer’s language",
+          "A person checks it and sends"
+        ]
+      },
+      "note": "An illustration of the kind of process the analysis looks for, not a client case."
+    },
+    "process": {
+      "title": "How it works",
+      "lede": "Four steps. You decide after each one whether to go on.",
+      "steps": [
+        {
+          "title": "Analyse",
+          "text": "I talk with the people who do the work and look at the data behind it: where the time goes, what gets copied by hand, which decisions repeat, and what lives in your databases, documents and tools."
+        },
+        {
+          "title": "Plan",
+          "text": "You get a short written plan: what is worth doing with AI and what is not, which data it needs, how we will know it works, and what it takes to build."
+        },
+        {
+          "title": "Build",
+          "text": "I build the tool into the systems you already use, such as your store, ERP, database, email or internal APIs, with tests, logging and a person approving anything that leaves the company."
+        },
+        {
+          "title": "Hand over and improve",
+          "text": "Your team uses it on real work. We compare it with the old way, I fix what does not hold up, and I document it so it does not depend on me."
+        }
+      ]
+    },
+    "build": {
+      "title": "What I can build",
+      "lede": "The analysis decides what fits your company. These are the kinds of tools it usually leads to.",
+      "items": [
+        {
+          "title": "An assistant that knows your company",
+          "text": "Answers your team’s questions from your own documents, procedures and product data, and shows where each answer came from."
+        },
+        {
+          "title": "Document and email processing",
+          "text": "Reads orders, invoices, forms and emails, pulls out the details and puts them into your system for someone to check."
+        },
+        {
+          "title": "Customer replies from your own data",
+          "text": "Drafts answers from your catalog, policies and order status, in Hebrew, Arabic or English."
+        },
+        {
+          "title": "Reports you can ask for in plain words",
+          "text": "Ask a question about sales, customers or stock and get the numbers and a short summary from your real data."
+        },
+        {
+          "title": "Automated workflows with AI steps",
+          "text": "Sorting, routing, summarising and follow-ups across the tools you use, with a person approving wherever it matters."
+        }
+      ]
+    },
+    "principles": {
+      "title": "How I build it",
+      "items": [
+        {
+          "title": "Your process first, the AI second",
+          "text": "The tool is shaped by how your team works, not the other way round."
+        },
+        {
+          "title": "AI for judgement, code for precision",
+          "text": "Prices, stock, dates and order numbers are handled by ordinary code. AI does the reading, sorting and writing."
+        },
+        {
+          "title": "A person approves what goes out",
+          "text": "Nothing is sent to a customer or changed in your systems without the approval step you choose."
+        },
+        {
+          "title": "Your data stays under your control",
+          "text": "Access is limited to what each task needs, and the accounts and keys stay in your name."
+        },
+        {
+          "title": "Hebrew and Arabic from day one",
+          "text": "Right-to-left interfaces and all three languages are part of the build, not an afterthought."
+        }
+      ]
+    },
+    "who": {
+      "title": "Who you’ll work with",
+      "body": [
+        "I’m Mohamad Abu Ahmad, a software engineer with a B.Sc. in Software Engineering from ORT Braude College. My work is SQL, data integration and backend systems.",
+        "Day to day I connect store, ERP and shipping data, and keep that data correct with duplicate prevention, audit logs and automated tests. That is the foundation an AI tool needs before it can be trusted with real work. I speak Arabic natively and work in Hebrew and English."
+      ],
+      "link": "See my portfolio"
+    },
+    "faq": {
+      "title": "Questions",
+      "items": [
+        {
+          "q": "What do you need from us to start?",
+          "a": "Time with the people who do the work, and read access to the tools and data involved. Nothing changes in your systems during the analysis."
+        },
+        {
+          "q": "Do we have to replace our current systems?",
+          "a": "No. The point is to work inside the systems you already use."
+        },
+        {
+          "q": "Which AI models do you use?",
+          "a": "The one that fits the task and your requirements, for example models from Anthropic or OpenAI. The tool is built so the model can be changed later."
+        },
+        {
+          "q": "Can it work in Hebrew and Arabic?",
+          "a": "Yes. I work in all three languages and build right-to-left interfaces as a matter of course."
+        },
+        {
+          "q": "How much does it cost?",
+          "a": "It depends on the scope. The plan after the analysis states the cost before any building starts."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Tell me what takes your team the most time.",
+      "lede": "A few lines about your company and the work you’d like to improve are enough. I’ll reply by email to set up a call.",
+      "formTitle": "Send a message",
+      "messageHint": "For example: which work repeats, which tools you use, and roughly how many people do it."
+    }
   }
 }

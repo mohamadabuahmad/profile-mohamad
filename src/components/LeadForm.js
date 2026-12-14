@@ -1,20 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { trackEvent } from '../analytics';
-import { LOCALES, SITE, homePath } from '../i18n/locales';
+import { LOCALES, SITE, homePath, servicesPath } from '../i18n/locales';
 import { fill, plural } from '../i18n/format';
 import { useSite } from '../app/SiteContext';
 
 export const TOPIC_IDS = ['role', 'project', 'other'];
+// The services page asks companies a different question.
+export const SERVICE_TOPIC_IDS = ['analysis', 'build', 'other'];
 const EMPTY = { name: '', company: '', email: '', topic: '', message: '', website: '' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const FIELD_ORDER = ['name', 'email', 'topic', 'message'];
 
 // Returns error keys; the visible messages come from the active locale.
-export const validate = (v) => {
+export const validate = (v, topics = TOPIC_IDS) => {
   const errors = {};
   if (v.name.trim().length < 2) errors.name = true;
   if (!EMAIL_RE.test(v.email.trim())) errors.email = true;
-  if (!TOPIC_IDS.includes(v.topic)) errors.topic = true;
+  if (!topics.includes(v.topic)) errors.topic = true;
   if (v.message.trim().length < 10) errors.message = true;
   return errors;
 };
@@ -22,10 +24,17 @@ export const validate = (v) => {
 // The email is for Mohamad, so it is always written in English, whatever language the
 // visitor used — with that language noted. The keys match the existing EmailJS template;
 // `phone` and `budget` are no longer asked for and are sent empty.
-const TOPIC_LABELS = { role: 'A role', project: 'A project', other: 'Something else' };
+const TOPIC_LABELS = {
+  role: 'A role',
+  project: 'A project',
+  other: 'Something else',
+  analysis: 'AI: analyse our work',
+  build: 'AI: build a specific tool',
+};
 
-export const buildEmail = (v, locale = 'en') => {
+export const buildEmail = (v, locale = 'en', source = 'home') => {
   const topic = TOPIC_LABELS[v.topic] || '';
+  const path = source === 'services' ? servicesPath(locale) : homePath(locale);
   return {
     name: v.name.trim(),
     email: v.email.trim(),
@@ -36,7 +45,7 @@ export const buildEmail = (v, locale = 'en') => {
     budget: '',
     language: LOCALES[locale].name,
     message: [
-      `New message — mohamaddev.com${homePath(locale) === '/' ? '' : homePath(locale)}`,
+      `New message — mohamaddev.com${path === '/' ? '' : path}`,
       '',
       `About: ${topic}`,
       `Company: ${v.company.trim() || '—'}`,
@@ -58,7 +67,7 @@ const send = async (params) => {
   );
 };
 
-const LeadForm = ({ headingId }) => {
+const LeadForm = ({ headingId, topics = TOPIC_IDS, source = 'home', messageHint }) => {
   const { t, locale } = useSite();
   const f = t.form;
   const [values, setValues] = useState(EMPTY);
@@ -73,7 +82,7 @@ const LeadForm = ({ headingId }) => {
     if (status === 'success' || status === 'error') resultRef.current?.focus();
   }, [status]);
 
-  const errors = validate(values);
+  const errors = validate(values, topics);
   const show = (name) => touched[name] && errors[name];
   const error = (name) =>
     show(name) && (
@@ -89,7 +98,7 @@ const LeadForm = ({ headingId }) => {
   const onFocusCapture = () => {
     if (started.current) return;
     started.current = true;
-    trackEvent('Contact', 'form_start', locale);
+    trackEvent('Contact', 'form_start', `${source}:${locale}`);
   };
 
   const onSubmit = async (e) => {
@@ -109,10 +118,10 @@ const LeadForm = ({ headingId }) => {
       return;
     }
     setStatus('sending');
-    trackEvent('Contact', 'form_submit', `${locale}:${values.topic}`);
+    trackEvent('Contact', 'form_submit', `${source}:${locale}:${values.topic}`);
     try {
-      await send(buildEmail(values, locale));
-      trackEvent('Contact', 'form_success', `${locale}:${values.topic}`);
+      await send(buildEmail(values, locale, source));
+      trackEvent('Contact', 'form_success', `${source}:${locale}:${values.topic}`);
       setStatus('success');
     } catch (err) {
       trackEvent('Contact', 'form_error', `${locale}:${err?.status || 'unknown'}`);
@@ -195,7 +204,7 @@ const LeadForm = ({ headingId }) => {
       <fieldset className="field" aria-describedby={show('topic') ? 'topic-error' : undefined}>
         <legend>{f.topicLegend}</legend>
         <div className="choices">
-          {TOPIC_IDS.map((id, i) => (
+          {topics.map((id, i) => (
             <label key={id} className="choice">
               <input
                 type="radio"
@@ -230,7 +239,7 @@ const LeadForm = ({ headingId }) => {
           required
         />
         <p id="message-hint" className="field__hint">
-          {f.messageHint}
+          {messageHint || f.messageHint}
         </p>
         {error('message')}
       </div>

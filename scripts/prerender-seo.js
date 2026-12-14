@@ -2,7 +2,8 @@
  *
  * The site is a client-side React app. So that crawlers and link previews that don't run
  * JavaScript (LinkedIn, WhatsApp, Slack, Google's first pass) see the right language, this
- * writes one static HTML file per language — /, /ar, /he — with its own <html lang/dir>,
+ * writes one static HTML file per page and language — /, /ar, /he and /services, /ar/services,
+ * /he/services — with its own <html lang/dir>,
  * title, description, canonical, hreflang alternates, social tags and JSON-LD, plus a
  * 404.html that is not indexed. Vercel serves these files directly.
  */
@@ -28,7 +29,13 @@ const manifest = require(path.join(build, 'asset-manifest.json')).files;
 const content = Object.fromEntries(ORDER.map((l) => [l, require(path.join(root, `src/content/${l}.json`))]));
 const cv = require(path.join(root, 'src/data/cv.js'));
 
-const urlFor = (locale) => (LOCALES[locale].prefix ? `${SITE_URL}${LOCALES[locale].prefix}` : `${SITE_URL}/`);
+// page: 'home' (the portfolio) or 'services' (the services landing page).
+const pathFor = (locale, page = 'home') => {
+  const { prefix } = LOCALES[locale];
+  if (page === 'services') return `${prefix}/services`;
+  return prefix || '/';
+};
+const urlFor = (locale, page = 'home') => `${SITE_URL}${pathFor(locale, page)}`;
 
 const person = (locale) => {
   const facts = cv[locale];
@@ -52,8 +59,40 @@ const person = (locale) => {
   };
 };
 
-const graphFor = (locale) => {
-  const meta = content[locale].meta.home;
+const graphFor = (locale, page) => {
+  const meta = content[locale].meta[page];
+  const url = urlFor(locale, page);
+  const pageNode =
+    page === 'services'
+      ? {
+          '@type': 'WebPage',
+          '@id': `${url}#page`,
+          url,
+          name: meta.title,
+          description: meta.description,
+          inLanguage: locale,
+          isPartOf: { '@id': `${SITE_URL}/#website` },
+          mainEntity: {
+            '@type': 'Service',
+            name: meta.title.split(' — ')[0],
+            description: meta.description,
+            serviceType: 'Custom AI development',
+            provider: { '@id': `${SITE_URL}/#person` },
+            areaServed: { '@type': 'Country', name: 'Israel' },
+            availableLanguage: ORDER,
+          },
+        }
+      : {
+          '@type': 'ProfilePage',
+          '@id': `${url}#page`,
+          url,
+          name: meta.title,
+          description: meta.description,
+          inLanguage: locale,
+          isPartOf: { '@id': `${SITE_URL}/#website` },
+          mainEntity: { '@id': `${SITE_URL}/#person` },
+          dateModified: new Date().toISOString().slice(0, 10),
+        };
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -66,17 +105,7 @@ const graphFor = (locale) => {
         inLanguage: ORDER,
         publisher: { '@id': `${SITE_URL}/#person` },
       },
-      {
-        '@type': 'ProfilePage',
-        '@id': `${urlFor(locale)}#page`,
-        url: urlFor(locale),
-        name: meta.title,
-        description: meta.description,
-        inLanguage: locale,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-        mainEntity: { '@id': `${SITE_URL}/#person` },
-        dateModified: new Date().toISOString().slice(0, 10),
-      },
+      pageNode,
     ],
   };
 };
@@ -95,12 +124,13 @@ const fontPreloadsFor = (locale) =>
       .map(([, href]) => `<link rel="preload" as="font" type="font/woff2" href="${href}" crossorigin/>`)
   );
 
-const render = (locale, { notFound = false } = {}) => {
+const render = (locale, { page = 'home', notFound = false } = {}) => {
   const t = content[locale];
-  const meta = notFound ? t.meta.notfound : t.meta.home;
+  const meta = notFound ? t.meta.notfound : t.meta[page];
   const { dir } = LOCALES[locale];
-  const url = urlFor(locale);
-  const image = `${SITE_URL}${t.meta.home.image}`;
+  const url = urlFor(locale, page);
+  const image = `${SITE_URL}${(meta.image ? meta : t.meta.home).image}`;
+  const imageAlt = (meta.imageAlt ? meta : t.meta.home).imageAlt;
   let html = shell;
 
   const replace = (pattern, value, label) => {
@@ -127,14 +157,14 @@ const render = (locale, { notFound = false } = {}) => {
     : [
         ...fontPreloads,
         `<link rel="canonical" href="${esc(url)}"/>`,
-        ...ORDER.map((l) => `<link rel="alternate" hreflang="${l}" href="${urlFor(l)}"/>`),
-        `<link rel="alternate" hreflang="x-default" href="${urlFor('en')}"/>`,
+        ...ORDER.map((l) => `<link rel="alternate" hreflang="${l}" href="${urlFor(l, page)}"/>`),
+        `<link rel="alternate" hreflang="x-default" href="${urlFor('en', page)}"/>`,
         `<meta property="og:locale" content="${LOCALES[locale].ogLocale}"/>`,
         ...ORDER.filter((l) => l !== locale).map((l) => `<meta property="og:locale:alternate" content="${LOCALES[l].ogLocale}"/>`),
         '<meta property="og:image:width" content="1200"/>',
         '<meta property="og:image:height" content="630"/>',
-        `<meta property="og:image:alt" content="${esc(t.meta.home.imageAlt)}"/>`,
-        `<script type="application/ld+json">${JSON.stringify(graphFor(locale)).replace(/</g, '\\u003c')}</script>`,
+        `<meta property="og:image:alt" content="${esc(imageAlt)}"/>`,
+        `<script type="application/ld+json">${JSON.stringify(graphFor(locale, page)).replace(/</g, '\\u003c')}</script>`,
       ];
   html = html.replace('</head>', `${head.join('')}</head>`);
 
@@ -142,12 +172,12 @@ const render = (locale, { notFound = false } = {}) => {
     fs.writeFileSync(path.join(build, '404.html'), html);
     return '404.html';
   }
-  const outDir = path.join(build, LOCALES[locale].prefix);
+  const outDir = path.join(build, pathFor(locale, page));
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'index.html'), html);
-  return LOCALES[locale].prefix || '/';
+  return pathFor(locale, page);
 };
 
-const written = ORDER.map((locale) => render(locale));
+const written = ['home', 'services'].flatMap((page) => ORDER.map((locale) => render(locale, { page })));
 written.push(render('en', { notFound: true }));
 console.log(`prerender-seo: wrote ${written.join(', ')}`);
