@@ -12,7 +12,7 @@
     },
     "services": {
       "title": "Custom AI for your company — Mohamad Abu Ahmad",
-      "description": "I analyse how your company works, find where AI can save your team real time, and build custom AI tools into the systems you already use. In Hebrew, Arabic and English.",
+      "description": "Custom AI for companies: I analyse how your team works, build RAG assistants that answer from your own documents, and add AI tools to the systems you already use. In Hebrew, Arabic and English.",
       "image": "/og-services.png",
       "imageAlt": "Custom AI for your company — Mohamad Abu Ahmad"
     }
@@ -130,8 +130,8 @@
   },
   "services": {
     "eyebrow": "AI for companies",
-    "title": "I bring AI into your company, built around how your team already works.",
-    "lede": "I start with your workflows, your data and the systems you use every day. Then I find the work AI can take off your team’s hands, and build it into those systems, so people spend their time on the work that needs them.",
+    "title": "Custom AI for your company: less manual work, faster answers, better decisions.",
+    "lede": "I analyse how your company works, find the tasks AI does well, and build custom AI tools into the systems you already use. Your team spends less time on repetitive work, customers get answers sooner, and the knowledge in your documents becomes something anyone can ask.",
     "cta": "Talk about your company",
     "example": {
       "label": "Example",
@@ -156,6 +156,66 @@
       },
       "note": "An illustration of the kind of process the analysis looks for, not a client case."
     },
+    "benefits": {
+      "title": "Why every business should use AI now",
+      "lede": "AI is no longer only for large tech companies. Any business that answers customers, handles documents or works with data can use it today.",
+      "items": [
+        {
+          "title": "Time back for your team",
+          "text": "Copying data, answering the same questions and sorting emails take seconds. People move to the work that needs their judgement."
+        },
+        {
+          "title": "Faster answers for customers",
+          "text": "Customers get accurate replies in minutes, at any hour and in their own language, instead of waiting for someone to be free."
+        },
+        {
+          "title": "Fewer manual mistakes",
+          "text": "Details are read and entered the same way every time, and checked against your data before anything is saved."
+        },
+        {
+          "title": "Company knowledge, open to everyone",
+          "text": "Procedures, price lists and know-how stop living in one person’s head or a forgotten folder. Anyone on the team can ask and get the answer with its source."
+        },
+        {
+          "title": "Decisions from your real data",
+          "text": "Ask about sales, stock or customers in plain words and get the numbers and a short summary, without waiting for a report."
+        },
+        {
+          "title": "Grow without growing the workload",
+          "text": "When orders and enquiries increase, the same team can handle more, because the repetitive part scales on its own."
+        }
+      ]
+    },
+    "departments": {
+      "title": "Where AI fits in your business",
+      "lede": "Every department has work that repeats. These are common places to start.",
+      "items": [
+        {
+          "title": "Customer service",
+          "text": "Draft replies from your policies and order data, answer common questions on your website and WhatsApp, and pass complex cases to a person."
+        },
+        {
+          "title": "Sales",
+          "text": "Qualify incoming leads, summarise each conversation, and prepare tailored quotes and follow-ups."
+        },
+        {
+          "title": "Operations",
+          "text": "Read orders, delivery notes and supplier emails, and update your stock and order systems."
+        },
+        {
+          "title": "Finance",
+          "text": "Pull the details from invoices and receipts, match them to orders, and flag what doesn’t add up."
+        },
+        {
+          "title": "HR and onboarding",
+          "text": "A new employee asks the internal assistant instead of searching through files or interrupting colleagues."
+        },
+        {
+          "title": "Management",
+          "text": "A weekly summary of what happened across sales, service and operations, with the numbers behind it."
+        }
+      ]
+    },
     "process": {
       "title": "How it works",
       "lede": "Four steps. You decide after each one whether to go on.",
@@ -179,11 +239,11 @@
       ]
     },
     "build": {
-      "title": "What I can build",
+      "title": "What I build for you",
       "lede": "The analysis decides what fits your company. These are the kinds of tools it usually leads to.",
       "items": [
         {
-          "title": "An assistant that knows your company",
+          "title": "A company assistant on your documents (RAG)",
           "text": "Answers your team’s questions from your own documents, procedures and product data, and shows where each answer came from."
         },
         {
@@ -201,8 +261,63 @@
         {
           "title": "Automated workflows with AI steps",
           "text": "Sorting, routing, summarising and follow-ups across the tools you use, with a person approving wherever it matters."
+        },
+        {
+          "title": "AI on your website",
+          "text": "A chat on your site that answers visitors from your catalog and policies, and passes leads to your team."
         }
       ]
+    },
+    "rag": {
+      "title": "RAG: AI that answers from your company’s own knowledge",
+      "lede": "A general chatbot knows the internet, not your business. RAG connects the AI to your documents and data, so its answers are about your company and show where they came from.",
+      "body": [
+        "RAG stands for Retrieval-Augmented Generation. Before the AI writes an answer, the system searches your own sources, such as procedures, contracts, product catalogs, past support tickets and databases, and gives the AI only the passages that matter. The AI answers from those passages, not from memory.",
+        "It is the most practical way to bring AI into a company: there is no model to train, your data is not used to train anyone else’s model, and when a document changes, the answers change with it."
+      ],
+      "stepsTitle": "How it works",
+      "steps": [
+        {
+          "title": "Collect",
+          "text": "We choose the sources the assistant may use: files, shared drives, your website, a database or your help desk."
+        },
+        {
+          "title": "Index",
+          "text": "The content is split into passages and stored in a search index that understands meaning, not only exact words, in Hebrew, Arabic and English."
+        },
+        {
+          "title": "Retrieve",
+          "text": "When someone asks a question, the system finds the passages closest to it, limited to what that person is allowed to see."
+        },
+        {
+          "title": "Answer",
+          "text": "The AI writes the answer from those passages and links to the sources, so anyone can check it."
+        }
+      ],
+      "benefitsTitle": "What RAG gives your company",
+      "benefits": [
+        {
+          "title": "Answers about your business",
+          "text": "Your prices, products, procedures and customers, not generic information from the internet."
+        },
+        {
+          "title": "Every answer can be checked",
+          "text": "Sources appear next to the answer. If the information is not in your documents, the assistant says so instead of guessing."
+        },
+        {
+          "title": "Always up to date",
+          "text": "Add or edit a document and the assistant uses it right away. No retraining."
+        },
+        {
+          "title": "Permissions respected",
+          "text": "Each person gets answers only from the documents they are allowed to see."
+        },
+        {
+          "title": "Your data stays yours",
+          "text": "Documents stay in storage you control, and the AI runs through business APIs that do not train on your data by default."
+        }
+      ],
+      "ctaText": "Does your team keep searching through the same documents? That is a good place to start."
     },
     "principles": {
       "title": "How I build it",
@@ -247,6 +362,18 @@
         {
           "q": "Do we have to replace our current systems?",
           "a": "No. The point is to work inside the systems you already use."
+        },
+        {
+          "q": "Will AI replace our employees?",
+          "a": "The aim is to take the repetitive part of the work off people, not to replace them. Your team stays in charge and approves what matters."
+        },
+        {
+          "q": "What is the difference between RAG and ChatGPT?",
+          "a": "ChatGPT answers from general knowledge. A RAG assistant answers from your company’s documents and data, shows its sources, and sees only what you connect to it."
+        },
+        {
+          "q": "Is my business too small for AI?",
+          "a": "No. Small teams often gain the most, because every hour saved is a bigger share of their week. We start with the one task that takes the most time."
         },
         {
           "q": "Which AI models do you use?",

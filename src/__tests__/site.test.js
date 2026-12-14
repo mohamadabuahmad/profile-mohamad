@@ -191,6 +191,10 @@ describe('the services page', () => {
     expect(document.querySelector('link[hreflang="he"]')).toHaveAttribute('href', 'https://www.mohamaddev.com/he/services');
     t.services.process.steps.forEach((s) => expect(screen.getByRole('heading', { name: s.title })).toBeInTheDocument());
     t.services.faq.items.forEach((f) => expect(screen.getByText(f.q)).toBeInTheDocument());
+    expect(screen.getByRole('heading', { level: 2, name: t.services.rag.title })).toBeInTheDocument();
+    t.services.rag.steps.forEach((s) => expect(screen.getByRole('heading', { level: 4, name: s.title })).toBeInTheDocument());
+    t.services.benefits.items.forEach((b) => expect(screen.getByRole('heading', { name: b.title })).toBeInTheDocument());
+    t.services.departments.items.forEach((d) => expect(screen.getByText(d.title)).toBeInTheDocument());
   });
 
   test('the language switcher stays on the services page', async () => {

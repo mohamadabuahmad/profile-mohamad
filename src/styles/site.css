@@ -1472,6 +1472,35 @@ select {
   margin-block-start: 8px;
 }
 
+/* RAG: prose, then sub-sections, in one column */
+.svc-stack {
+  display: grid;
+  gap: 48px;
+}
+
+.svc-prose {
+  display: grid;
+  gap: 16px;
+  max-width: 62ch;
+  color: var(--text-2);
+}
+
+.svc-sub {
+  margin-block-end: 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.svc-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--line);
+  font-weight: 500;
+}
+
 #contact .panel {
   margin-block-start: 0;
 }
