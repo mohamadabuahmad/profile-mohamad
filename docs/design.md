@@ -53,6 +53,8 @@ A separate landing page for companies that want custom AI: it is shared by link 
 is not linked from the portfolio. Same tokens and fonts; one column with a slim top bar
 (name → portfolio, language, theme). The hero sits beside one worked example (a
 before/after of a customer email), labelled as an illustration, not a client case.
-Then: process (4 numbered steps), what I can build, how I build it, who you'll work
+Then: why AI pays off for any business (6 benefits), where it fits by department, what
+I build, a plain explanation of RAG (what it is, 4 steps, what it gives a company, and a
+second call to action), process (4 numbered steps), how I build it, who you'll work
 with, questions, and the contact form with company-specific topics. Copy lives in
 `src/content/<locale>.json` under `services`; it states no clients, prices or results.
