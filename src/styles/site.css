@@ -780,6 +780,19 @@ select {
   margin-block: 56px 16px;
 }
 
+/* Project kinds ("Flutter app · iOS, Android & web") can be longer than a date. */
+.project-group .row__aside {
+  white-space: normal;
+}
+
+.row__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-block-start: 14px;
+  font-size: 14px;
+}
+
 /* Skills */
 
 .skills {

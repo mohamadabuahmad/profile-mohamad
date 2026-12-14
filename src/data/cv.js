@@ -2,54 +2,181 @@
 // projects, education and languages.
 //
 // Keep `en`, `ar` and `he` in parallel (same fields, same order).
-// English follows Mohamad's CV wording. Arabic and Hebrew are translations
-// of those same facts for this three-language site.
+// Experience, skills, education and the LoyalX / Python finance entries follow
+// Mohamad's CV (public/Mohamad-Abu-Ahmad-CV.pdf, December 2026). The other
+// projects come from each project's own README. Arabic and Hebrew are
+// translations of those same facts.
 //
-// The downloadable file is separate. When the PDF should change, replace
-// public/Mohamad-Abu-Ahmad-CV.pdf
-// and leave `pdf` below pointing at it.
-//
-// Do not add employers, dates, metrics, tools or project claims that are
-// not in the CV. The phone number is intentionally not in this file.
+// Do not add employers, dates, metrics, tools or project claims that the CV
+// or the project's README does not state. The phone number is intentionally
+// not in this file.
 
 const pdf = '/Mohamad-Abu-Ahmad-CV.pdf';
+const gh = (repo) => `https://github.com/mohamadabuahmad/${repo}`;
+
+// Project groups below the featured project, in page order. Their headings
+// live in src/content/<locale>.json under projects.groups.
+const GROUPS = ['apps', 'products', 'earlier'];
+
+// Language-independent project fields. `links[].type` picks the link text
+// from projects.linkLabels in the content files.
+const PROJECTS = [
+  {
+    id: 'loyalx',
+    group: 'featured',
+    name: 'LoyalX Business',
+    url: 'https://loyalx.co',
+    links: [{ type: 'site', href: 'https://loyalx.co' }],
+    shots: [{ src: '/work/loyalx', width: 1600, height: 1006 }],
+  },
+  {
+    id: 'farhetna',
+    group: 'apps',
+    name: 'Farhetna',
+    links: [{ type: 'demo', href: 'https://farhetna-seven.vercel.app' }],
+    stack: ['Flutter', 'Dart', 'Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Supabase'],
+  },
+  {
+    id: 'servix-build',
+    group: 'apps',
+    name: 'Servix Build',
+    links: [{ type: 'demo', href: 'https://servix-build.vercel.app' }],
+    stack: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL', 'Row-level security', 'Phone OTP'],
+  },
+  {
+    id: 'barber',
+    group: 'apps',
+    name: 'Barbershop Booking',
+    links: [],
+    stack: ['Flutter', 'Dart', 'he / ar / en', 'Unit & widget tests'],
+  },
+  {
+    id: 'car-info',
+    group: 'apps',
+    name: 'Car Info Lookup',
+    links: [
+      { type: 'ios', href: gh('Car-info-iOS-') },
+      { type: 'android', href: gh('Car-info-Android') },
+    ],
+    stack: ['Swift', 'Kotlin', 'REST APIs'],
+  },
+  {
+    id: 'bulkcode',
+    group: 'products',
+    name: 'BulkCode: Discount Codes',
+    links: [],
+    stack: ['TypeScript', 'React Router', 'Shopify Admin GraphQL', 'Polaris', 'PostgreSQL', 'Prisma'],
+  },
+  {
+    id: 'reel-director',
+    group: 'products',
+    name: 'AI Reel Director',
+    links: [],
+    stack: ['Python', 'FFmpeg', 'Claude API', 'PostgreSQL', 'Stripe'],
+  },
+  {
+    id: 'monasabetna',
+    group: 'products',
+    name: 'Monasabetna',
+    links: [{ type: 'site', href: 'https://monasabetna.com' }],
+    stack: ['HTML', 'CSS', 'JavaScript', 'ar / he / en', 'Cloudflare Pages'],
+  },
+  {
+    id: 'better',
+    group: 'products',
+    name: 'better',
+    links: [],
+    stack: ['Next.js', 'React', 'TypeScript', 'Anthropic SDK', 'Vitest', 'Playwright'],
+  },
+  {
+    id: 'restaurant',
+    group: 'products',
+    name: 'Osteria Lumina',
+    links: [{ type: 'demo', href: 'https://servix-resturants.vercel.app' }],
+    stack: ['React', 'Vite', 'Node.js', 'Express', 'MongoDB', 'JWT'],
+  },
+  {
+    id: 'python-finance',
+    group: 'earlier',
+    name: 'Python Financial Data Processing',
+    links: [],
+    stack: ['Python', 'APIs'],
+  },
+  {
+    id: 'networking',
+    group: 'earlier',
+    name: 'Networking',
+    links: [{ type: 'code', href: gh('Social-Media-Platform') }],
+    stack: ['React', 'Next.js', 'Node.js', 'Express', 'MongoDB', 'WebSockets', 'JWT'],
+  },
+  {
+    id: 'go-nature',
+    group: 'earlier',
+    name: 'Go Nature',
+    links: [{ type: 'code', href: gh('Go-Nature') }],
+    stack: ['Java', 'JavaFX', 'JDBC', 'MySQL'],
+  },
+  {
+    id: 'old-boat',
+    group: 'earlier',
+    name: 'Old Boat AR/VR',
+    links: [{ type: 'code', href: gh('oldboatAR_VR') }],
+    stack: ['Unity', 'AR/VR', 'Android', 'iOS'],
+  },
+  {
+    id: 'whatsapp-bot',
+    group: 'earlier',
+    name: 'WhatsApp weather bot',
+    links: [{ type: 'code', href: gh('Automation_Whatsapp') }],
+    stack: ['Python', 'Twilio', 'OpenWeatherMap API', 'RapidAPI'],
+  },
+  {
+    id: 'telegram-bot',
+    group: 'earlier',
+    name: 'Unzip Telegram bot',
+    links: [{ type: 'code', href: gh('unzip_telegram_bot') }],
+    stack: ['Python', 'python-telegram-bot'],
+  },
+];
+
+// Merge one language's text ({ id: { kind, summary, ... } }) into PROJECTS.
+const withText = (text) =>
+  PROJECTS.map(({ shots = [], ...p }) => {
+    const { shotAlts = [], ...tx } = text[p.id] || {};
+    if (!tx.summary) throw new Error(`cv.js: missing text for project "${p.id}"`);
+    return {
+      ...p,
+      featured: p.group === 'featured',
+      ...tx,
+      shots: shots.map((s, i) => ({ ...s, alt: shotAlts[i] })),
+    };
+  });
 
 const en = {
   name: 'Mohamad Abu Ahmad',
-  headline: 'Software Engineer | Data Engineering & Backend Systems',
+  headline: 'Software Engineer | SQL, Data Integration & Backend Engineering',
   location: 'Northern District, Israel',
   email: 'mohamdadm25@gmail.com',
   pdf,
   summary:
-    'Software Engineer with a B.Sc. in Software Engineering and experience in database-driven backend systems, operational data integration and automation. Skilled in SQL, Python, relational data modeling and API integrations, with hands-on experience supporting order, customer, logistics and marketing workflows.',
-  labels: {
-    experience: 'Experience',
-    education: 'Education',
-    skills: 'Technical skills',
-    projects: 'Selected work',
-    languages: 'Languages',
-    focus: 'The work',
-    featured: 'Featured',
-    download: 'Download CV',
-    viewSite: 'loyalx.co',
-  },
+    'Software Engineer with a B.Sc. in Software Engineering and hands-on experience in SQL, PostgreSQL, MySQL, Python and relational data modeling. Develops database-driven services and data integrations across orders, customers, logistics and marketing, with an emphasis on data quality, reliable processing and business reporting.',
   experience: [
     {
-      role: 'Full Stack & Mobile Developer — Backend, Data Integration & Automation',
+      role: 'Full Stack & Mobile Developer — Data Integration & Backend Systems',
       org: 'Sequoia Dietary Supplements Ltd.',
       period: 'June 2026 – Present',
       current: true,
       // Which bullets the site shows (by index). The CV keeps all of them.
-      highlights: [0, 1, 3, 5],
+      highlights: [0, 2, 3, 4],
       // Taken from the bullets below — no tools that the CV doesn't mention.
-      tags: ['Shopify', 'REST APIs', 'Webhooks', 'SQL', 'Relational data modeling', 'Migrations', 'Automated testing'],
+      tags: ['SQL', 'Relational data models', 'Shopify', 'APIs', 'Webhooks', 'ERP workflows', 'Audit logging', 'Automated database tests'],
       bullets: [
-        'Develop API and webhook integrations connecting Shopify, ERP-related workflows and external services to synchronize order, customer and fulfillment data.',
-        'Design relational data models and SQL-based workflows for campaign eligibility, reward inventory, redemption tracking and audit logs across sales channels.',
-        'Build logistics integration services with carrier adapters, standardized shipment statuses, input validation and secure tracking lookups.',
-        'Implement data integrity safeguards, duplicate prevention, transactional business rules and automated unit and database integration tests.',
-        'Extract and segment customer and purchase-history data to support marketing and operational decisions.',
-        'Maintain version-controlled database migrations, separate development and production environments, and deployment workflows; collaborate with business stakeholders.',
+        'Use SQL and relational data models to implement business logic for orders, customers, campaign eligibility, reward inventory and redemption records.',
+        'Extract, filter and aggregate customer and purchase-history data for segmentation, marketing and operational reporting.',
+        'Build API and webhook integrations connecting Shopify, ERP-related workflows and external services to synchronize order and fulfillment data.',
+        'Transform external carrier data into standardized shipment statuses using integration adapters and validation rules.',
+        'Implement duplicate prevention, transactional consistency, audit logging and automated database tests to protect data quality across sales channels.',
+        'Collaborate with business teams to translate operational requirements into reusable data services and internal reporting tools.',
       ],
     },
     {
@@ -63,100 +190,117 @@ const en = {
       role: 'Full Stack Developer',
       org: 'R.H Company',
       period: '2020 – 2021',
-      tags: ['Node.js', 'Express', 'REST APIs', 'MySQL', 'Git', 'Docker'],
+      tags: ['Node.js', 'Express', 'MySQL', 'SQL', 'REST APIs'],
       bullets: [
-        'Developed Node.js and Express backend services, REST APIs and MySQL database-driven applications, including SQL queries and data management.',
-        'Implemented authentication and backend business logic; collaborated using Git, Docker and Agile development workflows.',
+        'Developed MySQL-backed applications, SQL queries and relational data access logic using Node.js and Express.',
+        'Built REST APIs, implemented data validation and integrated backend services with application workflows.',
       ],
     },
   ],
   skills: [
-    { label: 'Programming', items: ['SQL', 'Python', 'TypeScript', 'JavaScript', 'Java'] },
-    { label: 'Databases', items: ['PostgreSQL', 'MySQL', 'Supabase', 'Prisma', 'relational data modeling'] },
     {
-      label: 'Data & backend',
-      items: ['Data ingestion, integration, transformation, validation', 'REST APIs', 'webhooks', 'Node.js', 'Express', 'FastAPI'],
+      label: 'SQL & databases',
+      items: ['PostgreSQL', 'MySQL', 'SQL queries', 'joins', 'aggregations', 'filtering', 'relational schemas', 'primary and foreign keys', 'data integrity', 'Supabase'],
     },
     {
-      label: 'Infrastructure & quality',
-      items: ['Git', 'GitHub', 'CI/CD', 'Docker', 'Cloudflare Workers', 'Vercel', 'AWS fundamentals', 'automated testing'],
+      label: 'Data engineering',
+      items: ['API-based ingestion', 'data transformation', 'synchronization', 'validation', 'customer segmentation', 'transactional consistency', 'automated data tests'],
+    },
+    {
+      label: 'Programming & tools',
+      items: ['Python', 'TypeScript', 'Node.js', 'REST APIs', 'webhooks', 'Git', 'GitHub'],
+    },
+    // Not a CV line: the tools the projects below were built with.
+    {
+      label: 'Apps (from my projects)',
+      items: ['Flutter', 'Dart', 'React', 'Next.js', 'Prisma', 'Swift', 'Kotlin'],
     },
   ],
-  projects: [
-    {
-      id: 'loyalx',
-      featured: true,
-      name: 'LoyalX Business',
+  projects: withText({
+    loyalx: {
       kind: 'Published iOS app',
-      url: 'https://loyalx.co',
       summary:
-        'Built a digital loyalty platform with customer, reward and transaction data, relational models, database migrations and API services.',
+        'Built a digital loyalty platform with relational models for customers, rewards and transactions, SQL-backed business logic and API services.',
       // Problem statement is LoyalX's own public description (loyalx.co).
       problem:
         'Paper punch cards get left at home. LoyalX turns a local business’s punch card into a digital stamp or points card that customers keep in Apple Wallet or Google Wallet; staff add a stamp with one scan, from any phone.',
       built: [
-        'Customer, reward and transaction data in a relational model',
-        'Database migrations for that schema',
+        'Relational models for customers, rewards and transactions',
+        'SQL-backed business logic',
         'The API services behind the app',
         'Published as an iOS app',
       ],
-      // Only what the CV states. Replace with the real tools when available.
-      stack: ['iOS', 'Relational database', 'Migrations', 'API services'],
-      shots: [
-        {
-          src: '/work/loyalx',
-          alt: 'The LoyalX website at loyalx.co: a digital stamp card next to the staff scanning screen',
-          width: 1600,
-          height: 1006,
-        },
-      ],
+      stack: ['iOS', 'SQL', 'Relational data models', 'API services'],
+      shotAlts: ['The LoyalX website at loyalx.co: a digital stamp card next to the staff scanning screen'],
     },
-    {
-      id: 'python-finance',
-      featured: false,
-      name: 'Python Financial Data Processing',
-      kind: 'Selected project',
-      url: '',
+    farhetna: {
+      kind: 'Flutter app',
       summary:
-        'Built an application to ingest financial market data via APIs, analyze it and automate rule-based decisions.',
-      stack: ['Python', 'APIs'],
-      shots: [],
+        'A wedding marketplace built around multi-vendor date matching: pick the providers you want and see the dates when all of them are free. A Flutter app for couples and vendors, Arabic-first with Hebrew and English, on a Next.js API over PostgreSQL.',
     },
-  ],
-  // Short index for the services page. Each `text` is a CV bullet, not a new claim.
-  // `id` matches the contact form's existing option values.
-  focus: [
-    {
-      id: 'ai',
-      label: 'Backend services',
-      text: 'Developed Node.js and Express backend services, REST APIs and MySQL database-driven applications, including SQL queries and data management.',
-      cta: 'Discuss backend services',
+    'servix-build': {
+      kind: 'Flutter app · iOS, Android & web',
+      summary:
+        'A B2B marketplace for construction materials in Israel: a contractor posts an order for a site, nearby suppliers bid, and delivery is confirmed with a photo. One Flutter codebase for the mobile apps and the web dashboard, on Supabase with row-level security on all 21 tables.',
     },
-    {
-      id: 'automation',
-      label: 'Integrations',
-      text: 'Develop API and webhook integrations connecting Shopify, ERP-related workflows and external services to synchronize order, customer and fulfillment data.',
-      cta: 'Discuss integrations',
+    barber: {
+      kind: 'Flutter app',
+      summary:
+        'Appointment booking for a barbershop: clients pick a service and a time slot; the barber manages the calendar, services, working hours and time off. Hebrew-first and right-to-left, with Arabic and English; times are handled in Israel time and stored as UTC.',
     },
-    {
-      id: 'web',
-      label: 'Relational data',
-      text: 'Design relational data models and SQL-based workflows for campaign eligibility, reward inventory, redemption tracking and audit logs across sales channels.',
-      cta: 'Discuss data models',
+    'car-info': {
+      kind: 'Native iOS & Android apps',
+      summary: 'Look up a vehicle’s details from its licence plate number. Built twice: as a native iOS app in Swift and as an Android app.',
     },
-    {
-      id: 'webapp',
-      label: 'Data integrity',
-      text: 'Implement data integrity safeguards, duplicate prevention, transactional business rules and automated unit and database integration tests.',
-      cta: 'Discuss data integrity',
+    bulkcode: {
+      kind: 'Shopify app',
+      summary:
+        'A Shopify app that generates, imports, manages and exports thousands of unique discount codes. Long jobs run on a PostgreSQL-backed worker; verified on a real development store, including 10,000-code generation, crash recovery and reinstall.',
     },
-    {
-      id: 'mobile',
-      label: 'Logistics data',
-      text: 'Build logistics integration services with carrier adapters, standardized shipment statuses, input validation and secure tracking lookups.',
-      cta: 'Discuss logistics data',
+    'reel-director': {
+      kind: 'Mac app & hosted service',
+      summary:
+        'Turns phone clips and a song into a finished 1080×1920 Reel. Claude decides which moments to use and in what order; deterministic code makes every cut, crop and FFmpeg call, and a no-AI editor is always there as the fallback.',
     },
-  ],
+    monasabetna: {
+      kind: 'Website · monasabetna.com',
+      summary:
+        'An Arabic-first studio site for digital invitations, wedding websites and celebration pages, with full Hebrew and English editions. Plain HTML, CSS and JavaScript with no build step; the catalogs are data, so a new design is one new object.',
+    },
+    better: {
+      kind: 'Web app · private MVP',
+      summary:
+        'A Hebrew site that explains dietary supplements in plain language: scan a label, search an ingredient or ask a question. Every content claim must cite an allowed source, and tests enforce it; the AI sits behind an adapter with a mock mode.',
+    },
+    restaurant: {
+      kind: 'Restaurant website',
+      summary: 'A restaurant site whose menu the owner edits from an admin dashboard. React front end, Express API with JWT sign-in, MongoDB.',
+    },
+    'python-finance': {
+      kind: 'Python application',
+      summary: 'Built an application to ingest financial market data via APIs, analyze data and automate rule-based decisions.',
+    },
+    networking: {
+      kind: 'Social network',
+      summary: 'A full-stack social network: sign-up, posts, likes, comments and follows, with real-time messages and notifications over WebSockets.',
+    },
+    'go-nature': {
+      kind: 'Academic project',
+      summary: 'A desktop app for booking and managing park visits, built as academic coursework. JavaFX clients work on live data in a MySQL database.',
+    },
+    'old-boat': {
+      kind: 'Unity app',
+      summary: 'An AR/VR app built in Unity for Android and iOS, delivered with a project book and a System Usability Scale evaluation.',
+    },
+    'whatsapp-bot': {
+      kind: 'Python bot',
+      summary: 'Sends a daily WhatsApp message to several people with a rain alert from OpenWeatherMap and a quote, through Twilio.',
+    },
+    'telegram-bot': {
+      kind: 'Python bot',
+      summary: 'Send it a .zip or .rar file in Telegram and it replies with the extracted files.',
+    },
+  }),
   education: [
     {
       credential: 'B.Sc. Software Engineering',
@@ -178,38 +322,27 @@ const en = {
 
 const ar = {
   name: 'محمد أبو أحمد',
-  headline: 'مهندس برمجيات | هندسة البيانات والأنظمة الخلفية',
+  headline: 'مهندس برمجيات | SQL ودمج البيانات وهندسة الأنظمة الخلفية',
   location: 'لواء الشمال، إسرائيل',
   email: en.email,
   pdf,
   summary:
-    'مهندس برمجيات حاصل على بكالوريوس في هندسة البرمجيات، وخبرة في الأنظمة الخلفية المعتمدة على قواعد البيانات، ودمج البيانات التشغيلية والأتمتة. متمكن من SQL وPython ونمذجة البيانات العلائقية وتكامل واجهات البرمجة، مع خبرة عملية في دعم سير عمل الطلبات والعملاء والخدمات اللوجستية والتسويق.',
-  labels: {
-    experience: 'الخبرة',
-    education: 'التعليم',
-    skills: 'المهارات التقنية',
-    projects: 'أعمال مختارة',
-    languages: 'اللغات',
-    focus: 'العمل',
-    featured: 'عمل بارز',
-    download: 'تنزيل السيرة الذاتية',
-    viewSite: 'loyalx.co',
-  },
+    'مهندس برمجيات حاصل على بكالوريوس في هندسة البرمجيات، وخبرة عملية في SQL وPostgreSQL وMySQL وPython ونمذجة البيانات العلائقية. يطوّر خدمات معتمدة على قواعد البيانات وتكاملات بيانات للطلبات والعملاء والخدمات اللوجستية والتسويق، مع تركيز على جودة البيانات والمعالجة الموثوقة وتقارير الأعمال.',
   experience: [
     {
-      role: 'مطوّر تطبيقات متكاملة وجوال — الواجهة الخلفية ودمج البيانات والأتمتة',
+      role: 'مطوّر تطبيقات متكاملة وجوال — دمج البيانات والأنظمة الخلفية',
       org: 'Sequoia Dietary Supplements Ltd.',
       period: 'يونيو 2026 – حتى الآن',
       current: true,
       highlights: en.experience[0].highlights,
       tags: en.experience[0].tags,
       bullets: [
-        'تطوير تكاملات API وwebhooks تربط Shopify وسير العمل المرتبط بـ ERP والخدمات الخارجية لمزامنة بيانات الطلبات والعملاء والتنفيذ.',
-        'تصميم نماذج بيانات علائقية وسير عمل قائم على SQL لأهلية الحملات ومخزون المكافآت وتتبع الاستبدال وسجلات التدقيق عبر قنوات البيع.',
-        'بناء خدمات تكامل لوجستي مع محوّلات لشركات الشحن وحالات شحن موحّدة والتحقق من المدخلات وعمليات بحث آمنة عن التتبع.',
-        'تطبيق ضمانات لسلامة البيانات ومنع التكرار وقواعد عمل ضمن معاملات، واختبارات وحدات وتكامل لقواعد البيانات بشكل آلي.',
-        'استخراج بيانات العملاء وسجل المشتريات وتقسيمها لدعم قرارات التسويق والتشغيل.',
-        'صيانة ترحيلات قواعد البيانات الخاضعة للتحكم بالإصدار، وفصل بيئات التطوير والإنتاج، وسير النشر؛ والتعاون مع أصحاب المصلحة في العمل.',
+        'استخدام SQL ونماذج البيانات العلائقية لتنفيذ منطق العمل للطلبات والعملاء وأهلية الحملات ومخزون المكافآت وسجلات الاستبدال.',
+        'استخراج بيانات العملاء وسجل المشتريات وتصفيتها وتجميعها للتقسيم والتسويق والتقارير التشغيلية.',
+        'بناء تكاملات API وwebhooks تربط Shopify وسير العمل المرتبط بـ ERP والخدمات الخارجية لمزامنة بيانات الطلبات والتنفيذ.',
+        'تحويل بيانات شركات الشحن الخارجية إلى حالات شحن موحّدة باستخدام محوّلات تكامل وقواعد تحقق.',
+        'تطبيق منع التكرار واتساق المعاملات وسجلات التدقيق واختبارات آلية لقواعد البيانات لحماية جودة البيانات عبر قنوات البيع.',
+        'التعاون مع فرق العمل لتحويل المتطلبات التشغيلية إلى خدمات بيانات قابلة لإعادة الاستخدام وأدوات تقارير داخلية.',
       ],
     },
     {
@@ -225,71 +358,100 @@ const ar = {
       period: '2020 – 2021',
       tags: en.experience[2].tags,
       bullets: [
-        'تطوير خدمات خلفية بـ Node.js وExpress وواجهات REST وتطبيقات تعتمد على MySQL، بما في ذلك استعلامات SQL وإدارة البيانات.',
-        'تنفيذ المصادقة ومنطق العمل في الواجهة الخلفية؛ والتعاون باستخدام Git وDocker وسير عمل Agile.',
+        'تطوير تطبيقات تعتمد على MySQL واستعلامات SQL ومنطق الوصول إلى البيانات العلائقية باستخدام Node.js وExpress.',
+        'بناء واجهات REST وتنفيذ التحقق من البيانات ودمج الخدمات الخلفية مع سير عمل التطبيقات.',
       ],
     },
   ],
   skills: [
-    { label: 'البرمجة', items: en.skills[0].items },
-    { label: 'قواعد البيانات', items: en.skills[1].items },
-    { label: 'البيانات والواجهة الخلفية', items: en.skills[2].items },
-    { label: 'البنية التحتية والجودة', items: en.skills[3].items },
+    { label: 'SQL وقواعد البيانات', items: en.skills[0].items },
+    { label: 'هندسة البيانات', items: en.skills[1].items },
+    { label: 'البرمجة والأدوات', items: en.skills[2].items },
+    { label: 'التطبيقات (من مشاريعي)', items: en.skills[3].items },
   ],
-  projects: [
-    {
-      ...en.projects[0],
+  projects: withText({
+    loyalx: {
       kind: 'تطبيق iOS منشور',
-      summary:
-        'بناء منصة ولاء رقمية تتضمن بيانات العملاء والمكافآت والمعاملات، ونماذج علائقية، وترحيلات لقواعد البيانات، وخدمات API.',
+      summary: 'بناء منصة ولاء رقمية بنماذج علائقية للعملاء والمكافآت والمعاملات، ومنطق عمل قائم على SQL، وخدمات API.',
       problem:
         'بطاقات الختم الورقية تُنسى في البيت. يحوّل LoyalX بطاقة الختم الخاصة بالمصلحة المحلية إلى بطاقة أختام أو نقاط رقمية يحتفظ بها الزبائن في Apple Wallet أو Google Wallet، ويضيف الموظفون الختم بمسحة واحدة من أي هاتف.',
       built: [
-        'بيانات العملاء والمكافآت والمعاملات في نموذج علائقي',
-        'ترحيلات قاعدة البيانات لهذا المخطط',
+        'نماذج علائقية للعملاء والمكافآت والمعاملات',
+        'منطق عمل قائم على SQL',
         'خدمات API التي يعمل عليها التطبيق',
         'منشور كتطبيق iOS',
       ],
-      stack: ['iOS', 'قاعدة بيانات علائقية', 'ترحيلات', 'خدمات API'],
+      stack: ['iOS', 'SQL', 'نماذج بيانات علائقية', 'خدمات API'],
+      shotAlts: ['موقع LoyalX على loyalx.co: بطاقة أختام رقمية بجانب شاشة المسح لدى الموظفين'],
     },
-    {
-      ...en.projects[1],
-      kind: 'مشروع مختار',
+    farhetna: {
+      kind: 'تطبيق Flutter',
+      summary:
+        'سوق لحجز خدمات الأعراس مبني على مطابقة المواعيد بين عدة مزوّدين: اختر المزوّدين الذين تريدهم وشاهد التواريخ المتاحة لهم جميعًا. تطبيق Flutter للأزواج والمزوّدين، بالعربية أولًا مع العبرية والإنجليزية، فوق واجهة Next.js وقاعدة PostgreSQL.',
+    },
+    'servix-build': {
+      kind: 'تطبيق Flutter · iOS وAndroid والويب',
+      summary:
+        'سوق B2B لمواد البناء في إسرائيل: يطلب المقاول مواد لموقع العمل، ويقدّم الموردون القريبون عروض أسعار، ويُؤكَّد التسليم بصورة. قاعدة Flutter واحدة لتطبيقات الجوال ولوحة الويب، على Supabase مع أمان على مستوى الصفوف في جميع الجداول الـ21.',
+    },
+    barber: {
+      kind: 'تطبيق Flutter',
+      summary:
+        'حجز مواعيد لصالون حلاقة: يختار الزبون الخدمة والموعد، ويدير الحلاق التقويم والخدمات وساعات العمل والإجازات. بالعبرية أولًا ومن اليمين إلى اليسار، مع العربية والإنجليزية؛ الأوقات بتوقيت إسرائيل وتُخزَّن بتوقيت UTC.',
+    },
+    'car-info': {
+      kind: 'تطبيقات iOS وAndroid أصلية',
+      summary: 'عرض بيانات السيارة من رقم لوحة الترخيص. بُني مرتين: تطبيق iOS أصلي بلغة Swift وتطبيق Android.',
+    },
+    bulkcode: {
+      kind: 'تطبيق Shopify',
+      summary:
+        'تطبيق Shopify ينشئ آلاف أكواد الخصم الفريدة ويستوردها ويديرها ويصدّرها. المهام الطويلة تعمل على عامل خلفي مبني على PostgreSQL؛ جرى التحقق منه على متجر تطوير حقيقي، بما في ذلك إنشاء 10,000 كود والتعافي من الأعطال وإعادة التثبيت.',
+    },
+    'reel-director': {
+      kind: 'تطبيق Mac وخدمة مستضافة',
+      summary:
+        'يحوّل مقاطع الهاتف وأغنية إلى Reel جاهز بمقاس \u20661080×1920\u2069. يقرّر Claude أي اللحظات تُستخدم وبأي ترتيب، ويتولّى كود حتمي كل قصّ واقتصاص واستدعاء FFmpeg، ويبقى محرّر بلا ذكاء اصطناعي متاحًا كبديل دائم.',
+    },
+    monasabetna: {
+      kind: 'موقع · monasabetna.com',
+      summary:
+        'موقع استوديو بالعربية أولًا للدعوات الرقمية ومواقع الأعراس وصفحات المناسبات، مع نسخ كاملة بالعبرية والإنجليزية. HTML وCSS وJavaScript بلا خطوة بناء؛ الكتالوجات بيانات، فالتصميم الجديد هو كائن جديد واحد.',
+    },
+    better: {
+      kind: 'تطبيق ويب · نسخة أولية خاصة',
+      summary:
+        'موقع بالعبرية يشرح المكمّلات الغذائية بلغة بسيطة: امسح الملصق، أو ابحث عن مكوّن، أو اطرح سؤالًا. كل معلومة في المحتوى يجب أن تستند إلى مصدر معتمد والاختبارات تفرض ذلك؛ والذكاء الاصطناعي خلف محوّل مع وضع تجريبي.',
+    },
+    restaurant: {
+      kind: 'موقع مطعم',
+      summary: 'موقع مطعم يعدّل صاحبه قائمة الطعام من لوحة إدارة. واجهة React، وواجهة Express مع تسجيل دخول JWT، وMongoDB.',
+    },
+    'python-finance': {
+      kind: 'تطبيق Python',
       summary: 'بناء تطبيق لاستيعاب بيانات الأسواق المالية عبر واجهات API وتحليلها وأتمتة قرارات قائمة على قواعد.',
     },
-  ],
-  focus: [
-    {
-      id: 'ai',
-      label: 'خدمات خلفية',
-      text: 'تطوير خدمات خلفية بـ Node.js وExpress وواجهات REST وتطبيقات تعتمد على MySQL، بما في ذلك استعلامات SQL وإدارة البيانات.',
-      cta: 'مناقشة الخدمات الخلفية',
+    networking: {
+      kind: 'شبكة اجتماعية',
+      summary: 'شبكة اجتماعية متكاملة: تسجيل ومنشورات وإعجابات وتعليقات ومتابعة، مع رسائل وإشعارات فورية عبر WebSockets.',
     },
-    {
-      id: 'automation',
-      label: 'التكاملات',
-      text: 'تطوير تكاملات API وwebhooks تربط Shopify وسير العمل المرتبط بـ ERP والخدمات الخارجية لمزامنة بيانات الطلبات والعملاء والتنفيذ.',
-      cta: 'مناقشة التكاملات',
+    'go-nature': {
+      kind: 'مشروع أكاديمي',
+      summary: 'تطبيق سطح مكتب لحجز زيارات الحدائق وإدارتها، بُني ضمن مقرر أكاديمي. واجهات JavaFX تعمل على بيانات حيّة في قاعدة MySQL.',
     },
-    {
-      id: 'web',
-      label: 'البيانات العلائقية',
-      text: 'تصميم نماذج بيانات علائقية وسير عمل قائم على SQL لأهلية الحملات ومخزون المكافآت وتتبع الاستبدال وسجلات التدقيق عبر قنوات البيع.',
-      cta: 'مناقشة نماذج البيانات',
+    'old-boat': {
+      kind: 'تطبيق Unity',
+      summary: 'تطبيق واقع معزّز وافتراضي بُني بـ Unity لـ Android وiOS، مع كتاب مشروع وتقييم بمقياس قابلية الاستخدام SUS.',
     },
-    {
-      id: 'webapp',
-      label: 'سلامة البيانات',
-      text: 'تطبيق ضمانات لسلامة البيانات ومنع التكرار وقواعد عمل ضمن معاملات، واختبارات وحدات وتكامل لقواعد البيانات بشكل آلي.',
-      cta: 'مناقشة سلامة البيانات',
+    'whatsapp-bot': {
+      kind: 'بوت Python',
+      summary: 'يرسل يوميًا رسالة واتساب لعدة أشخاص فيها تنبيه مطر من OpenWeatherMap واقتباس، عبر Twilio.',
     },
-    {
-      id: 'mobile',
-      label: 'البيانات اللوجستية',
-      text: 'بناء خدمات تكامل لوجستي مع محوّلات لشركات الشحن وحالات شحن موحّدة والتحقق من المدخلات وعمليات بحث آمنة عن التتبع.',
-      cta: 'مناقشة البيانات اللوجستية',
+    'telegram-bot': {
+      kind: 'بوت Python',
+      summary: 'أرسل له ملف ‎.zip أو ‎.rar في تيليغرام فيردّ بالملفات بعد فكّ ضغطها.',
     },
-  ],
+  }),
   education: [
     {
       credential: 'بكالوريوس هندسة برمجيات',
@@ -311,38 +473,27 @@ const ar = {
 
 const he = {
   name: 'מוחמד אבו אחמד',
-  headline: 'מהנדס תוכנה | הנדסת נתונים ומערכות צד שרת',
+  headline: 'מהנדס תוכנה | SQL, שילוב נתונים והנדסת צד שרת',
   location: 'מחוז הצפון, ישראל',
   email: en.email,
   pdf,
   summary:
-    'מהנדס תוכנה עם תואר B.Sc. בהנדסת תוכנה וניסיון במערכות צד שרת מונחות מסדי נתונים, שילוב נתונים תפעוליים ואוטומציה. מיומן ב-SQL, ב-Python, במידול נתונים רלציוני ובאינטגרציות API, עם ניסיון מעשי בתמיכה בתהליכי הזמנות, לקוחות, לוגיסטיקה ושיווק.',
-  labels: {
-    experience: 'ניסיון',
-    education: 'השכלה',
-    skills: 'כישורים טכניים',
-    projects: 'עבודות נבחרות',
-    languages: 'שפות',
-    focus: 'העבודה',
-    featured: 'פרויקט מרכזי',
-    download: 'הורדת קורות חיים',
-    viewSite: 'loyalx.co',
-  },
+    'מהנדס תוכנה עם תואר ראשון (B.Sc.) בהנדסת תוכנה וניסיון מעשי ב-SQL, ב-PostgreSQL, ב-MySQL, ב-Python ובמידול נתונים רלציוני. מפתח שירותים מונחי מסדי נתונים ואינטגרציות נתונים בתחומי הזמנות, לקוחות, לוגיסטיקה ושיווק, עם דגש על איכות נתונים, עיבוד אמין ודיווח עסקי.',
   experience: [
     {
-      role: 'מפתח פול־סטאק ומובייל — צד שרת, שילוב נתונים ואוטומציה',
+      role: 'מפתח פול־סטאק ומובייל — שילוב נתונים ומערכות צד שרת',
       org: 'Sequoia Dietary Supplements Ltd.',
       period: 'יוני 2026 – היום',
       current: true,
       highlights: en.experience[0].highlights,
       tags: en.experience[0].tags,
       bullets: [
-        'פיתוח אינטגרציות API ו-webhooks שמחברות את Shopify, תהליכים הקשורים ל-ERP ושירותים חיצוניים כדי לסנכרן נתוני הזמנות, לקוחות ואספקה.',
-        'תכנון מודלים רלציוניים ותהליכי SQL לזכאות לקמפיינים, מלאי תגמולים, מעקב מימושים ויומני ביקורת בערוצי המכירה.',
-        'בניית שירותי אינטגרציה לוגיסטיים עם מתאמים לחברות שילוח, סטטוסי משלוח אחידים, אימות קלט וחיפושי מעקב מאובטחים.',
-        'יישום הגנות על שלמות הנתונים, מניעת כפילויות, כללים עסקיים בטרנזקציות, ובדיקות יחידה ואינטגרציה אוטומטיות למסד הנתונים.',
-        'חילוץ ופילוח של נתוני לקוחות והיסטוריית רכישות כדי לתמוך בהחלטות שיווק ותפעול.',
-        'תחזוקת מיגרציות מסד נתונים תחת בקרת גרסאות, הפרדה בין סביבות פיתוח וייצור, ותהליכי פריסה; עבודה מול בעלי עניין עסקיים.',
+        'שימוש ב-SQL ובמודלים רלציוניים למימוש לוגיקה עסקית של הזמנות, לקוחות, זכאות לקמפיינים, מלאי תגמולים ורשומות מימוש.',
+        'חילוץ, סינון וצבירה של נתוני לקוחות והיסטוריית רכישות לפילוח, לשיווק ולדיווח תפעולי.',
+        'בניית אינטגרציות API ו-webhooks שמחברות את Shopify, תהליכים הקשורים ל-ERP ושירותים חיצוניים כדי לסנכרן נתוני הזמנות ואספקה.',
+        'המרת נתונים מחברות שילוח חיצוניות לסטטוסי משלוח אחידים בעזרת מתאמי אינטגרציה וכללי אימות.',
+        'מימוש מניעת כפילויות, עקביות טרנזקציונית, יומני ביקורת ובדיקות אוטומטיות למסד הנתונים כדי לשמור על איכות הנתונים בכל ערוצי המכירה.',
+        'עבודה עם צוותים עסקיים כדי להפוך דרישות תפעוליות לשירותי נתונים רב־פעמיים ולכלי דיווח פנימיים.',
       ],
     },
     {
@@ -358,74 +509,103 @@ const he = {
       period: '2020 – 2021',
       tags: en.experience[2].tags,
       bullets: [
-        'פיתוח שירותי צד שרת ב-Node.js וב-Express, ממשקי REST ויישומים מונחי MySQL, כולל שאילתות SQL וניהול נתונים.',
-        'מימוש אימות ולוגיקה עסקית בצד השרת; עבודה עם Git, Docker ותהליכי Agile.',
+        'פיתוח יישומים מבוססי MySQL, שאילתות SQL ולוגיקת גישה לנתונים רלציוניים ב-Node.js וב-Express.',
+        'בניית ממשקי REST, מימוש אימות נתונים ושילוב שירותי צד שרת בתהליכי היישום.',
       ],
     },
   ],
   skills: [
-    { label: 'תכנות', items: en.skills[0].items },
-    { label: 'מסדי נתונים', items: en.skills[1].items },
-    { label: 'נתונים וצד שרת', items: en.skills[2].items },
-    { label: 'תשתיות ואיכות', items: en.skills[3].items },
+    { label: 'SQL ומסדי נתונים', items: en.skills[0].items },
+    { label: 'הנדסת נתונים', items: en.skills[1].items },
+    { label: 'תכנות וכלים', items: en.skills[2].items },
+    { label: 'אפליקציות (מהפרויקטים שלי)', items: en.skills[3].items },
   ],
-  projects: [
-    {
-      ...en.projects[0],
+  projects: withText({
+    loyalx: {
       kind: 'אפליקציית iOS שפורסמה',
-      summary:
-        'בניית פלטפורמת נאמנות דיגיטלית עם נתוני לקוחות, תגמולים ועסקאות, מודלים רלציוניים, מיגרציות למסד הנתונים ושירותי API.',
+      summary: 'בניית פלטפורמת נאמנות דיגיטלית עם מודלים רלציוניים ללקוחות, תגמולים ועסקאות, לוגיקה עסקית מבוססת SQL ושירותי API.',
       problem:
         'כרטיסיות ניקוב מנייר נשארות בבית. LoyalX הופכת את כרטיסיית הניקוב של עסק מקומי לכרטיס חותמות או נקודות דיגיטלי שהלקוחות שומרים ב-Apple Wallet או ב-Google Wallet, והצוות מוסיף חותמת בסריקה אחת מכל טלפון.',
       built: [
-        'נתוני לקוחות, תגמולים ועסקאות במודל רלציוני',
-        'מיגרציות למסד הנתונים של המודל הזה',
+        'מודלים רלציוניים ללקוחות, תגמולים ועסקאות',
+        'לוגיקה עסקית מבוססת SQL',
         'שירותי ה-API שמאחורי האפליקציה',
         'פורסמה כאפליקציית iOS',
       ],
-      stack: ['iOS', 'מסד נתונים רלציוני', 'מיגרציות', 'שירותי API'],
+      stack: ['iOS', 'SQL', 'מודלים רלציוניים', 'שירותי API'],
+      shotAlts: ['האתר של LoyalX בכתובת loyalx.co: כרטיס חותמות דיגיטלי לצד מסך הסריקה של הצוות'],
     },
-    {
-      ...en.projects[1],
-      kind: 'פרויקט נבחר',
+    farhetna: {
+      kind: 'אפליקציית Flutter',
+      summary:
+        'שוק לספקי חתונות שבנוי סביב התאמת תאריכים בין כמה ספקים: בוחרים את הספקים הרצויים ורואים את התאריכים שבהם כולם פנויים. אפליקציית Flutter לזוגות ולספקים, בערבית קודם כול עם עברית ואנגלית, מעל API ב-Next.js ו-PostgreSQL.',
+    },
+    'servix-build': {
+      kind: 'אפליקציית Flutter · iOS, Android ו-web',
+      summary:
+        'שוק B2B לחומרי בניין בישראל: קבלן מזמין חומרים לאתר, ספקים קרובים מגישים הצעות מחיר, והאספקה מאושרת בתמונה. בסיס קוד Flutter אחד לאפליקציות ולממשק הניהול בדפדפן, על Supabase עם הרשאות ברמת השורה בכל 21 הטבלאות.',
+    },
+    barber: {
+      kind: 'אפליקציית Flutter',
+      summary:
+        'הזמנת תורים למספרה: הלקוח בוחר שירות ושעה, והספר מנהל את היומן, השירותים, שעות העבודה והחופשות. עברית קודם כול ומימין לשמאל, עם ערבית ואנגלית; הזמנים לפי שעון ישראל ונשמרים ב-UTC.',
+    },
+    'car-info': {
+      kind: 'אפליקציות iOS ו-Android נייטיב',
+      summary: 'הצגת פרטי רכב לפי מספר הרישוי. נבנתה פעמיים: אפליקציית iOS נייטיב ב-Swift ואפליקציית Android.',
+    },
+    bulkcode: {
+      kind: 'אפליקציית Shopify',
+      summary:
+        'אפליקציית Shopify שמייצרת, מייבאת, מנהלת ומייצאת אלפי קודי הנחה ייחודיים. משימות ארוכות רצות על worker מבוסס PostgreSQL; נבדקה בחנות פיתוח אמיתית, כולל יצירת 10,000 קודים, התאוששות מקריסה והתקנה מחדש.',
+    },
+    'reel-director': {
+      kind: 'אפליקציית Mac ושירות מתארח',
+      summary:
+        'הופך סרטונים מהטלפון ושיר ל-Reel מוכן בגודל \u20661080×1920\u2069. Claude מחליט באילו רגעים להשתמש ובאיזה סדר; קוד דטרמיניסטי מבצע כל חיתוך, חיתוך מסגרת וקריאת FFmpeg, ועורך בלי AI זמין תמיד כגיבוי.',
+    },
+    monasabetna: {
+      kind: 'אתר · monasabetna.com',
+      summary:
+        'אתר סטודיו בערבית קודם כול להזמנות דיגיטליות, אתרי חתונה ודפי אירועים, עם מהדורות מלאות בעברית ובאנגלית. HTML, CSS ו-JavaScript בלי שלב build; הקטלוגים הם נתונים, כך שעיצוב חדש הוא אובייקט חדש אחד.',
+    },
+    better: {
+      kind: 'אפליקציית web · MVP פרטי',
+      summary:
+        'אתר בעברית שמסביר תוספי תזונה בשפה פשוטה: סורקים תווית, מחפשים רכיב או שואלים שאלה. כל טענה בתוכן חייבת לצטט מקור מאושר והבדיקות אוכפות זאת; ה-AI יושב מאחורי מתאם עם מצב הדמיה.',
+    },
+    restaurant: {
+      kind: 'אתר מסעדה',
+      summary: 'אתר מסעדה שבעליה עורכים את התפריט מלוח ניהול. צד לקוח ב-React, API ב-Express עם התחברות JWT, ו-MongoDB.',
+    },
+    'python-finance': {
+      kind: 'יישום Python',
       summary: 'בניית יישום לקליטת נתוני שוק פיננסיים דרך API, ניתוחם ואוטומציה של החלטות מבוססות כללים.',
     },
-  ],
-  focus: [
-    {
-      id: 'ai',
-      label: 'שירותי צד שרת',
-      text: 'פיתוח שירותי צד שרת ב-Node.js וב-Express, ממשקי REST ויישומים מונחי MySQL, כולל שאילתות SQL וניהול נתונים.',
-      cta: 'שיחה על צד שרת',
+    networking: {
+      kind: 'רשת חברתית',
+      summary: 'רשת חברתית פול־סטאק: הרשמה, פוסטים, לייקים, תגובות ומעקב, עם הודעות והתראות בזמן אמת דרך WebSockets.',
     },
-    {
-      id: 'automation',
-      label: 'אינטגרציות',
-      text: 'פיתוח אינטגרציות API ו-webhooks שמחברות את Shopify, תהליכים הקשורים ל-ERP ושירותים חיצוניים כדי לסנכרן נתוני הזמנות, לקוחות ואספקה.',
-      cta: 'שיחה על אינטגרציות',
+    'go-nature': {
+      kind: 'פרויקט אקדמי',
+      summary: 'אפליקציית דסקטופ להזמנה ולניהול של ביקורים בפארקים, שנבנתה במסגרת קורס אקדמי. לקוחות JavaFX עובדים על נתונים חיים במסד MySQL.',
     },
-    {
-      id: 'web',
-      label: 'נתונים רלציוניים',
-      text: 'תכנון מודלים רלציוניים ותהליכי SQL לזכאות לקמפיינים, מלאי תגמולים, מעקב מימושים ויומני ביקורת בערוצי המכירה.',
-      cta: 'שיחה על מודלי נתונים',
+    'old-boat': {
+      kind: 'אפליקציית Unity',
+      summary: 'אפליקציית AR/VR שנבנתה ב-Unity ל-Android ול-iOS, עם ספר פרויקט והערכת שמישות בסולם SUS.',
     },
-    {
-      id: 'webapp',
-      label: 'שלמות נתונים',
-      text: 'יישום הגנות על שלמות הנתונים, מניעת כפילויות, כללים עסקיים בטרנזקציות, ובדיקות יחידה ואינטגרציה אוטומטיות למסד הנתונים.',
-      cta: 'שיחה על שלמות נתונים',
+    'whatsapp-bot': {
+      kind: 'בוט Python',
+      summary: 'שולח כל יום הודעת וואטסאפ לכמה אנשים עם התראת גשם מ-OpenWeatherMap וציטוט, דרך Twilio.',
     },
-    {
-      id: 'mobile',
-      label: 'נתונים לוגיסטיים',
-      text: 'בניית שירותי אינטגרציה לוגיסטיים עם מתאמים לחברות שילוח, סטטוסי משלוח אחידים, אימות קלט וחיפושי מעקב מאובטחים.',
-      cta: 'שיחה על נתונים לוגיסטיים',
+    'telegram-bot': {
+      kind: 'בוט Python',
+      summary: 'שולחים לו קובץ ‎.zip או ‎.rar בטלגרם והוא מחזיר את הקבצים אחרי חילוץ.',
     },
-  ],
+  }),
   education: [
     {
-      credential: 'B.Sc. בהנדסת תוכנה',
+      credential: 'תואר ראשון (B.Sc.) בהנדסת תוכנה',
       org: 'המכללה האקדמית להנדסה אורט בראודה',
       period: '2021–2026',
     },
@@ -446,4 +626,4 @@ const ALL = { en, ar, he };
 
 const getCv = (locale) => ALL[locale] || en;
 
-module.exports = { en, ar, he, getCv };
+module.exports = { en, ar, he, getCv, GROUPS };

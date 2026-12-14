@@ -137,6 +137,22 @@ describe('the page', () => {
     expect(within(article).getByRole('link', { name: new RegExp(en.projects.visit) })).toHaveAttribute('href', loyalx.url);
   });
 
+  test.each(['en', 'ar', 'he'])('every other project is listed under its group, with its links (%s)', async (locale) => {
+    const t = CONTENT[locale];
+    await visit(locale === 'en' ? '/' : `/${locale}`, locale);
+    cvData[locale].projects
+      .filter((p) => !p.featured)
+      .forEach((project) => {
+        const group = screen.getByRole('region', { name: t.projects.groups[project.group] });
+        const item = within(group).getByRole('heading', { name: project.name }).closest('li');
+        expect(within(item).getByText(project.summary)).toBeInTheDocument();
+        project.links.forEach((l) => {
+          expect(t.projects.linkLabels[l.type]).toBeTruthy();
+          expect(within(item).getByRole('link', { name: new RegExp(t.projects.linkLabels[l.type]) })).toHaveAttribute('href', l.href);
+        });
+      });
+  });
+
   test('the language switcher links to each language', async () => {
     await visit('/');
     const nav = screen.getByRole('navigation', { name: en.nav.language });

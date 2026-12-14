@@ -7,7 +7,7 @@ import Icon from './Icon';
 import LanguageSwitcher from './LanguageSwitcher';
 import ThemeToggle from './ThemeToggle';
 
-// "Software Engineer | Data Engineering & Backend Systems" → role and specialism on two lines.
+// "Software Engineer | SQL, Data Integration & Backend Engineering" → role and specialism on two lines.
 const splitHeadline = (headline) => {
   const [role, ...rest] = headline.split(/\s*\|\s*/);
   return [role, rest.join(' · ')];

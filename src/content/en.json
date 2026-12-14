@@ -1,10 +1,10 @@
 {
   "meta": {
     "home": {
-      "title": "Mohamad Abu Ahmad — Software Engineer, Data Engineering & Backend Systems",
-      "description": "Software engineer in Israel building backend systems and data integrations: APIs, relational data models and automation for order, customer and logistics workflows.",
+      "title": "Mohamad Abu Ahmad — Software Engineer, SQL, Data Integration & Backend Engineering",
+      "description": "Software engineer in Israel working in SQL, data integration and backend engineering, plus Flutter apps, Shopify apps and web products I build myself.",
       "image": "/og.png",
-      "imageAlt": "Mohamad Abu Ahmad — Software Engineer, Data Engineering & Backend Systems"
+      "imageAlt": "Mohamad Abu Ahmad — Software Engineer, SQL, Data Integration & Backend Engineering"
     },
     "notfound": {
       "title": "Page not found — Mohamad Abu Ahmad",
@@ -40,7 +40,7 @@
       "I'm a software engineer with a B.Sc. in Software Engineering from ORT Braude College of Engineering. I work on database-driven backend systems, operational data integration and automation.",
       "At Sequoia Dietary Supplements I connect Shopify, ERP-related workflows and external services, and design the relational data models behind campaigns, rewards and shipment tracking.",
       "A lot of the job is keeping data correct: integrity safeguards, duplicate prevention, versioned migrations and automated tests. I work mostly in SQL, Python and TypeScript.",
-      "I also built LoyalX Business, a digital loyalty platform published as an iOS app."
+      "Outside work I build my own products: LoyalX Business, a digital loyalty platform published as an iOS app, Flutter apps for weddings, construction ordering and barbershop booking, and a Shopify app for bulk discount codes."
     ],
     "facts": {
       "based": "Based in",
@@ -55,13 +55,24 @@
     "featured": "Featured project",
     "problem": "The problem",
     "built": "What I built",
-    "stack": "Scope",
+    "stack": "Stack",
     "visit": "Visit loyalx.co",
-    "other": "Other projects"
+    "groups": {
+      "apps": "Mobile apps",
+      "products": "Web apps & products",
+      "earlier": "Earlier projects"
+    },
+    "linkLabels": {
+      "site": "Website",
+      "demo": "Live demo",
+      "code": "Code on GitHub",
+      "ios": "iOS code",
+      "android": "Android code"
+    }
   },
   "contact": {
     "title": "Let's talk",
-    "lede": "I'm open to backend and data engineering roles, and to defined freelance projects in the same work. Email and the form both come straight to me.",
+    "lede": "I'm open to data integration and backend roles, and to defined freelance projects: backend services, integrations and Flutter apps. Email and the form both come straight to me.",
     "formTitle": "Send a message"
   },
   "footer": {

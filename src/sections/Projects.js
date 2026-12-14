@@ -1,7 +1,7 @@
 import React from 'react';
 import { useSite } from '../app/SiteContext';
 import { trackEvent } from '../analytics';
-import { getCv } from '../data/cv';
+import { getCv, GROUPS } from '../data/cv';
 import Icon from '../components/Icon';
 import Section, { Tags } from './Section';
 
@@ -35,7 +35,6 @@ const Projects = () => {
   const cv = getCv(locale);
   const p = t.projects;
   const featured = cv.projects.find((x) => x.featured) || cv.projects[0];
-  const rest = cv.projects.filter((x) => x !== featured);
 
   return (
     <Section id="projects">
@@ -86,25 +85,44 @@ const Projects = () => {
         )}
       </article>
 
-      {rest.length > 0 && (
-        <>
-          <h3 className="sublabel">{p.other}</h3>
-          <ul className="rows">
-            {rest.map((project) => (
-              <li key={project.id} className="row">
-                <p className="row__aside">{project.kind}</p>
-                <div className="row__body">
-                  <h4 className="row__title">
-                    {project.url ? <External href={project.url} label={project.id}>{project.name}</External> : <bdi>{project.name}</bdi>}
-                  </h4>
-                  <p className="row__text">{project.summary}</p>
-                  <Tags items={project.stack} label={p.stack} />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      {GROUPS.map((group) => {
+        const items = cv.projects.filter((x) => x.group === group);
+        if (!items.length) return null;
+        return (
+          <section key={group} className="project-group" aria-labelledby={`projects-${group}`}>
+            <h3 id={`projects-${group}`} className="sublabel">
+              {p.groups[group]}
+            </h3>
+            <ul className="rows">
+              {items.map((project) => (
+                <li key={project.id} className="row">
+                  <p className="row__aside">{project.kind}</p>
+                  <div className="row__body">
+                    <h4 className="row__title">
+                      <bdi>{project.name}</bdi>
+                    </h4>
+                    <p className="row__text">{project.summary}</p>
+                    <Tags items={project.stack} label={p.stack} />
+                    {project.links.length > 0 && (
+                      <p className="row__links">
+                        {project.links.map((l) => (
+                          <External key={l.href} href={l.href} label={`${project.id}:${l.type}`}>
+                            {p.linkLabels[l.type]}
+                            <span className="sr-only">
+                              {' '}
+                              ({project.name}) {t.links.newTab}
+                            </span>
+                          </External>
+                        ))}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
     </Section>
   );
 };
