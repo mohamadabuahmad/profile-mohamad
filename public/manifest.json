@@ -1,32 +1,14 @@
 {
-  "short_name": "MohamadDev",
+  "short_name": "Mohamad Abu Ahmad",
   "name": "Mohamad Abu Ahmad — Software Engineer",
   "description": "Software engineer working on data engineering and backend systems.",
   "icons": [
-    {
-      "src": "favicon.svg",
-      "type": "image/svg+xml",
-      "sizes": "any"
-    },
-    {
-      "src": "icon-192.png",
-      "type": "image/png",
-      "sizes": "192x192"
-    },
-    {
-      "src": "icon-512.png",
-      "type": "image/png",
-      "sizes": "512x512"
-    },
-    {
-      "src": "apple-touch-icon.png",
-      "type": "image/png",
-      "sizes": "180x180",
-      "purpose": "maskable"
-    }
+    { "src": "favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512" }
   ],
-  "start_url": ".",
-  "display": "standalone",
-  "theme_color": "#f3f0e8",
-  "background_color": "#f3f0e8"
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#fafaf9",
+  "background_color": "#fafaf9"
 }

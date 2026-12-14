@@ -3,7 +3,113 @@
   "framework": "create-react-app",
   "buildCommand": "npm run build",
   "outputDirectory": "build",
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/#projects",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/ar/about",
+      "destination": "/ar#about",
+      "permanent": true
+    },
+    {
+      "source": "/ar/work",
+      "destination": "/ar#projects",
+      "permanent": true
+    },
+    {
+      "source": "/ar/services",
+      "destination": "/ar#contact",
+      "permanent": true
+    },
+    {
+      "source": "/ar/contact",
+      "destination": "/ar#contact",
+      "permanent": true
+    },
+    {
+      "source": "/he/about",
+      "destination": "/he#about",
+      "permanent": true
+    },
+    {
+      "source": "/he/work",
+      "destination": "/he#projects",
+      "permanent": true
+    },
+    {
+      "source": "/he/services",
+      "destination": "/he#contact",
+      "permanent": true
+    },
+    {
+      "source": "/he/contact",
+      "destination": "/he#contact",
+      "permanent": true
+    },
+    {
+      "source": "/apps",
+      "destination": "/#projects",
+      "permanent": true
+    },
+    {
+      "source": "/my-services",
+      "destination": "/#contact",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/static/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(avif|webp|jpg|png|svg|ico)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
   ]
 }
