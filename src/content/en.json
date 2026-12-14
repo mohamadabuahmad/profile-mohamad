@@ -1,616 +1,399 @@
 {
   "meta": {
     "home": {
-      "title": "MohamadDev — AI, Automation & Software for Businesses",
-      "description": "I design and build AI solutions, business automation, integrations, websites, web platforms and mobile apps around real business problems.",
-      "image": "/og-services.png"
-    },
-    "work": {
-      "title": "Work — Real Products, Shipped | MohamadDev",
-      "description": "Selected projects: native mobile apps, a real-time web platform, automation services and internal systems — explained as problem, solution and result.",
-      "image": "/og-services.png"
-    },
-    "about": {
-      "title": "About Mohamad Abu Ahmad — Software Engineer | MohamadDev",
-      "description": "Software engineer building AI, automation, web and mobile solutions for businesses. Full-stack experience, B.Sc. in Software Engineering, direct communication.",
-      "image": "/og-services.png"
-    },
-    "contact": {
-      "title": "Start a Project — Contact MohamadDev",
-      "description": "Tell me the business problem you want to solve. You get a clear recommendation and an estimate before any work starts.",
-      "image": "/og-services.png"
+      "title": "Mohamad Abu Ahmad — Software Engineer, SQL, Data Integration & Backend Engineering",
+      "description": "Software engineer in Israel working in SQL, data integration and backend engineering. I also build Flutter apps on the App Store and Google Play, and Shopify stores.",
+      "image": "/og.png",
+      "imageAlt": "Mohamad Abu Ahmad — Software Engineer, SQL, Data Integration & Backend Engineering"
     },
     "notfound": {
-      "title": "Page Not Found | MohamadDev",
+      "title": "Page not found — Mohamad Abu Ahmad",
       "description": "This page doesn't exist."
+    },
+    "services": {
+      "title": "Custom AI for your company — Mohamad Abu Ahmad",
+      "description": "Custom AI for companies: I analyse how your team works, build RAG assistants that answer from your own documents, and add AI tools to the systems you already use. In Hebrew, Arabic and English.",
+      "image": "/og-services.png",
+      "imageAlt": "Custom AI for your company — Mohamad Abu Ahmad"
     }
   },
+  "statement": "I build backend systems and data integrations — APIs, relational data models and automation for order, customer and logistics workflows.",
   "nav": {
-    "home": "MohamadDev — home",
-    "primary": "Main",
     "skip": "Skip to content",
-    "menu": "Open menu",
-    "close": "Close menu",
-    "theme": "Switch light or dark appearance",
+    "sections": "Sections",
     "language": "Language",
-    "cta": "Start a project",
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme",
+    "photoAlt": "Portrait of Mohamad Abu Ahmad",
     "links": {
-      "home": "Home",
-      "services": "Services",
-      "work": "Work",
       "about": "About",
-      "contact": "Contact"
-    }
-  },
-  "footer": {
-    "tagline": "AI solutions, automation, websites, web platforms and mobile apps — built around real business problems.",
-    "columns": {
-      "site": "Site",
-      "solutions": "Solutions",
-      "contact": "Contact"
-    },
-    "solutions": [
-      "AI solutions",
-      "Automation & integrations",
-      "Websites & e-commerce",
-      "Web applications",
-      "Mobile applications"
-    ],
-    "cta": "Start a project",
-    "rights": "All rights reserved.",
-    "social": {
-      "linkedin": "LinkedIn profile",
-      "github": "GitHub profile",
-      "instagram": "Instagram profile"
-    }
-  },
-  "cta": {
-    "title": "Have a business problem that technology could solve?",
-    "text": "You don't need to know the stack or the exact solution. Start with the problem — I'll help you work out the rest.",
-    "primary": "Tell Me What You Want to Solve",
-    "secondary": "See the services"
-  },
-  "home": {
-    "hero": {
-      "eyebrow": "AI · Automation · Software",
-      "title": "Technology built around your business.",
-      "lede": "I design and build AI solutions, automations, websites, web platforms and mobile apps — around the way your business actually works.",
-      "primary": "Tell Me What You Want to Solve",
-      "secondary": "Explore My Work",
-      "points": [
-        "One engineer, first call to launch",
-        "AI, web and mobile under one roof",
-        "Built in English, Arabic and Hebrew"
-      ],
-      "visualLabel": "Animated diagram: a business connected to AI, automation, web and mobile systems"
-    },
-    "capabilities": {
-      "eyebrow": "What I build",
-      "title": "Five ways technology can move your business forward.",
-      "intro": "Most projects start as one of these — and often end up combining two.",
-      "cta": "See how each one works",
-      "items": [
-        {
-          "id": "ai",
-          "name": "AI solutions",
-          "text": "Assistants that know your documents, products and processes — and do useful work with them."
-        },
-        {
-          "id": "automation",
-          "name": "Automation & integrations",
-          "text": "The copying, checking and chasing between your tools, handled without a person."
-        },
-        {
-          "id": "web",
-          "name": "Websites & e-commerce",
-          "text": "Sites and stores that make the offer clear and the next step easy."
-        },
-        {
-          "id": "webapp",
-          "name": "Web applications",
-          "text": "Dashboards, portals and booking or inventory systems shaped around your workflow."
-        },
-        {
-          "id": "mobile",
-          "name": "Mobile applications",
-          "text": "iOS and Android apps connected to the systems your business already runs on."
-        }
-      ]
-    },
-    "problems": {
-      "eyebrow": "Sound familiar?",
-      "title": "Most businesses don't need more software. They need the right software.",
-      "items": [
-        "Too much of the work is still manual.",
-        "The tools don't talk to each other.",
-        "We want AI, but don't know where it helps.",
-        "Generic software doesn't fit how we work."
-      ],
-      "answer": "I start with how your business runs today, then build the smallest thing that makes a real difference — and connect it to what you already use.",
-      "cta": "Where I can help"
-    },
-    "automation": {
-      "eyebrow": "Automation, in one picture",
-      "title": "The work that shouldn't need a person.",
-      "text": "A lead arrives. Today someone reads it, copies the details, updates the CRM, writes a reply and remembers to follow up. Automated, that whole chain runs itself — and your team steps in only where judgment matters.",
-      "beforeLabel": "Today",
-      "afterLabel": "Automated",
-      "before": [
-        "Someone reads the message",
-        "Details copied by hand",
-        "CRM updated manually",
-        "Follow-up, if remembered"
-      ],
-      "after": [
-        "Request understood by AI",
-        "CRM updated automatically",
-        "Reply drafted and sent",
-        "Right person notified"
-      ],
-      "cta": "See the full before and after"
-    },
-    "work": {
-      "eyebrow": "Selected work",
-      "title": "Real products, shipped.",
-      "text": "Native mobile apps, a real-time web platform, an automation service and a multi-user internal system.",
-      "cta": "See all work"
-    },
-    "process": {
-      "eyebrow": "How it works",
-      "title": "A clear path from problem to working software.",
-      "steps": [
-        {
-          "title": "Understand",
-          "text": "We start with the business problem and how things run today — not with technology."
-        },
-        {
-          "title": "Design & build",
-          "text": "Scope agreed up front, then production-quality engineering with working versions along the way."
-        },
-        {
-          "title": "Integrate & improve",
-          "text": "Connected to the tools you already use, then refined based on real usage."
-        }
-      ],
-      "cta": "See the full process"
-    },
-    "why": {
-      "eyebrow": "Why work with me",
-      "title": "The person who understands the problem is the person who builds the solution.",
-      "items": [
-        {
-          "title": "Business first",
-          "text": "The problem and the people affected by it come before any technology choice."
-        },
-        {
-          "title": "End to end",
-          "text": "Strategy, design, engineering, integrations and launch — without hand-offs between vendors."
-        },
-        {
-          "title": "AI where it pays",
-          "text": "AI built into the product your team uses daily, not a disconnected experiment."
-        },
-        {
-          "title": "Direct communication",
-          "text": "No account managers. You talk to the person designing and writing the code."
-        }
-      ]
-    },
-    "tech": {
-      "eyebrow": "Under the hood",
-      "title": "Proven technology, chosen per project.",
-      "items": [
-        "React",
-        "Next.js",
-        "Node.js",
-        "Flutter",
-        "Swift",
-        "Java",
-        "PostgreSQL",
-        "Supabase",
-        "Firebase",
-        "MongoDB",
-        "Shopify",
-        "LLM APIs",
-        "n8n",
-        "Twilio",
-        "REST APIs",
-        "WebSockets",
-        "Vercel",
-        "Docker"
-      ]
-    }
-  },
-  "work": {
-    "hero": {
-      "eyebrow": "Selected work",
-      "title": "Real products, explained as problems and solutions.",
-      "lede": "No invented clients, no invented numbers. These are projects I designed and built, what each one had to solve, and what it does today.",
-      "note": "Screenshots are from the real applications."
-    },
-    "labels": {
-      "challenge": "Challenge",
-      "solution": "Solution",
       "experience": "Experience",
-      "technology": "Technology",
-      "result": "Result",
-      "capabilities": "Capabilities",
-      "newTab": "(opens in a new tab)",
-      "viewCode": "View the code on GitHub",
-      "more": "See the project",
-      "shots": "Screenshots, scrollable"
-    },
-    "items": [
-      {
-        "id": "car-info",
-        "name": "Car Info Lookup",
-        "kind": "Mobile · iOS & Android",
-        "year": "Native apps",
-        "challenge": "Checking a vehicle should take seconds. Garages, buyers and parking staff had to look up plate numbers through slow, awkward channels.",
-        "solution": "Two native apps — Swift for iOS, Java for Android — that take a licence plate, query an external vehicle data API and return make, model, year, colour, engine and inspection dates in one screen.",
-        "experience": "One field, one button, one clear result. The interface is in Hebrew, and the app behaves the same on both platforms.",
-        "result": "A working lookup flow on iOS and Android, suited to verification, parking and quick reference.",
-        "technology": [
-          "Swift",
-          "Java",
-          "REST API"
-        ],
-        "capabilities": [
-          "Mobile",
-          "API integration"
-        ],
-        "links": [
-          {
-            "label": "Android project",
-            "href": "https://github.com/mohamadabuahmad/Car-info-Android"
-          },
-          {
-            "label": "iOS project",
-            "href": "https://github.com/mohamadabuahmad/Car-info-iOS-"
-          }
-        ],
-        "shots": [
-          {
-            "src": "/work/car-info-splash",
-            "alt": "Car Info app opening screen with the garage name and logo",
-            "device": "phone"
-          },
-          {
-            "src": "/work/car-info-search",
-            "alt": "Car Info search screen with a plate number field and a search button",
-            "device": "phone"
-          },
-          {
-            "src": "/work/car-info-result",
-            "alt": "Car Info result screen listing model, manufacturer, year, colour, engine number and inspection dates",
-            "device": "phone"
-          }
-        ]
-      },
-      {
-        "id": "social-platform",
-        "name": "Networking — Social Platform",
-        "kind": "Web application · Full stack",
-        "year": "Real-time",
-        "challenge": "Build a complete social platform: accounts, a feed people can interact with, and messaging that arrives instantly rather than on refresh.",
-        "solution": "A full-stack web application with secure sign-up and login, password recovery, a post feed with likes and comments, follow notifications, and direct messaging over WebSockets.",
-        "experience": "Sign up, find people, post, follow and chat — with live notifications and a dark mode, on desktop and phone.",
-        "result": "Deployed on Vercel with authentication, live notifications and messaging working end to end.",
-        "technology": [
-          "React",
-          "Next.js",
-          "Node.js",
-          "MongoDB",
-          "WebSockets",
-          "JWT"
-        ],
-        "capabilities": [
-          "Web application",
-          "Real-time"
-        ],
-        "links": [
-          {
-            "label": "View the code on GitHub",
-            "href": "https://github.com/mohamadabuahmad/Social-Media-Platform"
-          }
-        ],
-        "shots": [
-          {
-            "src": "/work/social-login",
-            "alt": "Social platform login screen with email and password fields",
-            "device": "phone"
-          },
-          {
-            "src": "/work/social-register",
-            "alt": "Social platform registration form with username, name, email and password fields",
-            "device": "phone"
-          }
-        ]
-      },
-      {
-        "id": "whatsapp-automation",
-        "name": "WhatsApp Automation Bot",
-        "kind": "Automation · Integrations",
-        "year": "Runs unattended",
-        "challenge": "Useful daily updates are only useful if they actually arrive — and nobody wants to send them by hand every morning.",
-        "solution": "A Node.js service that pulls live weather data and a daily quote from external APIs, fills message templates and delivers them on schedule through the Twilio WhatsApp API.",
-        "experience": "The message simply arrives on WhatsApp every day, formatted for the conditions of that morning.",
-        "result": "Runs unattended: fetched, composed and delivered automatically, with no one in the loop.",
-        "technology": [
-          "Node.js",
-          "Twilio API",
-          "OpenWeatherMap",
-          "RapidAPI"
-        ],
-        "capabilities": [
-          "Automation",
-          "API integrations"
-        ],
-        "links": [
-          {
-            "label": "View the code on GitHub",
-            "href": "https://github.com/mohamadabuahmad/Automation_Whatsapp"
-          }
-        ],
-        "shots": []
-      },
-      {
-        "id": "go-nature",
-        "name": "Go Nature — Park Management",
-        "kind": "Internal system · Academic team project",
-        "year": "Five-person team",
-        "challenge": "Park services were handled separately for staff and visitors, with no shared system behind bookings and day-to-day operations.",
-        "solution": "A client-server Java system on a shared database, with separate interfaces for administrators and visitors and real-time communication between them.",
-        "experience": "Staff manage orders and availability from a control application; visitors book and check in through their own flow.",
-        "result": "A working multi-user system, built and delivered with a team of five.",
-        "technology": [
-          "Java",
-          "JDBC",
-          "MySQL",
-          "Client-server"
-        ],
-        "capabilities": [
-          "Internal system",
-          "Client-server"
-        ],
-        "links": [
-          {
-            "label": "View the code on GitHub",
-            "href": "https://github.com/mohamadabuahmad/Go-Nature"
-          }
-        ],
-        "shots": [
-          {
-            "src": "/work/go-nature-roles",
-            "alt": "Go Nature start screen asking whether the user is a worker or an inviter",
-            "device": "browser"
-          },
-          {
-            "src": "/work/go-nature-server",
-            "alt": "Go Nature server control window showing connected clients and a live console log",
-            "device": "browser"
-          }
-        ]
-      }
-    ]
+      "projects": "Projects",
+      "skills": "Skills",
+      "contact": "Contact"
+    }
+  },
+  "links": {
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "cv": "Download CV",
+    "cvMeta": "PDF",
+    "newTab": "(opens in a new tab)"
   },
   "about": {
-    "hero": {
-      "eyebrow": "About",
-      "title": "I build the software, AI and automation a business actually needs.",
-      "lede": "I'm Mohamad Abu Ahmad, a software engineer. I work directly with business owners: understanding how the work runs today, designing the right solution, building it properly and staying with it after launch.",
-      "photoAlt": "Mohamad Abu Ahmad"
+    "body": [
+      "I'm a software engineer with a B.Sc. in Software Engineering from ORT Braude College of Engineering. I work on database-driven backend systems, operational data integration and automation.",
+      "At Sequoia Dietary Supplements I connect Shopify, ERP-related workflows and external services, and design the relational data models behind campaigns, rewards and shipment tracking.",
+      "A lot of the job is keeping data correct: integrity safeguards, duplicate prevention, versioned migrations and automated tests. I work mostly in SQL, Python and TypeScript.",
+      "I also build apps and sites end to end: LoyalX Business, a digital loyalty platform published as an iOS app; the Sequoia Lipo shopping app in Flutter, on the App Store and Google Play; and Shopify and web stores such as Mayar Beauty and Monasabetna."
+    ],
+    "facts": {
+      "based": "Based in",
+      "education": "Education",
+      "languages": "Languages"
+    }
+  },
+  "experience": {
+    "cvLink": "Full history in the CV"
+  },
+  "projects": {
+    "featured": "Featured project",
+    "problem": "The problem",
+    "built": "What I built",
+    "stack": "Stack",
+    "visit": "Visit loyalx.co",
+    "groups": {
+      "apps": "Mobile apps",
+      "web": "Websites & stores",
+      "earlier": "Earlier projects"
     },
-    "principles": {
-      "eyebrow": "How I think",
-      "title": "Four things that shape every project.",
-      "items": [
-        {
-          "title": "Start with the problem",
-          "text": "Technology is the last decision, not the first. What's slow, manual or unclear today decides what gets built."
-        },
-        {
-          "title": "Build the smallest useful thing",
-          "text": "One workflow, proven in real use, beats a year-long plan that never ships."
-        },
-        {
-          "title": "Connect, don't replace",
-          "text": "Most businesses already run on tools that work. The value is usually in joining them up."
-        },
-        {
-          "title": "Own the result",
-          "text": "Design, engineering, integration and launch are one job, and I stay responsible for all of it."
-        }
-      ]
-    },
-    "timeline": {
-      "eyebrow": "Background",
-      "title": "Experience and education.",
-      "items": [
-        {
-          "tag": "Experience",
-          "role": "Full Stack Developer",
-          "org": "R.H Company",
-          "period": "2020 — 2023",
-          "text": "Back-end architecture with Node.js and Express, MySQL and MongoDB databases, integration work with front-end teams in React, and deployment with Docker."
-        },
-        {
-          "tag": "Education",
-          "role": "B.Sc. in Software Engineering",
-          "org": "ORT Braude College",
-          "period": "2021 — 2026",
-          "text": "Software engineering principles, algorithms, system design and team-built software projects."
-        },
-        {
-          "tag": "Education",
-          "role": "Diploma in Practical Software Engineering",
-          "org": "ORT Braude",
-          "period": "2018 — 2020",
-          "text": "Practical software development foundations and hands-on engineering work."
-        }
-      ]
-    },
-    "capabilities": {
-      "eyebrow": "What I work with",
-      "title": "Technology, grouped by what it's for.",
-      "groups": [
-        {
-          "label": "AI & automation",
-          "items": [
-            "LLM APIs",
-            "n8n",
-            "Twilio / WhatsApp API"
-          ]
-        },
-        {
-          "label": "Web",
-          "items": [
-            "React",
-            "Next.js",
-            "Node.js",
-            "Express"
-          ]
-        },
-        {
-          "label": "Mobile",
-          "items": [
-            "Flutter",
-            "Swift (iOS)",
-            "Java (Android)"
-          ]
-        },
-        {
-          "label": "Data & backend",
-          "items": [
-            "PostgreSQL",
-            "Supabase",
-            "Firebase",
-            "MongoDB",
-            "MySQL"
-          ]
-        },
-        {
-          "label": "Commerce & integration",
-          "items": [
-            "Shopify",
-            "REST APIs",
-            "Webhooks",
-            "WebSockets"
-          ]
-        },
-        {
-          "label": "Deployment",
-          "items": [
-            "Vercel",
-            "Docker"
-          ]
-        }
-      ]
-    },
-    "languages": {
-      "eyebrow": "Working languages",
-      "title": "Projects in English, Arabic and Hebrew.",
-      "text": "This site is published in all three, and the products follow the same standard — including right-to-left interfaces built as a first-class experience, not a translation layer.",
-      "cta": "See the work"
-    },
-    "cv": "Download my CV"
+    "linkLabels": {
+      "site": "Website",
+      "code": "Code on GitHub",
+      "ios": "iOS code",
+      "android": "Android code",
+      "appStore": "App Store",
+      "googlePlay": "Google Play"
+    }
   },
   "contact": {
-    "hero": {
-      "eyebrow": "Start here",
-      "title": "Tell me what you want to solve.",
-      "lede": "You don't need a specification or a technical brief. Describe the problem in your own words and I'll come back with the simplest way to solve it."
-    },
-    "next": {
-      "title": "What happens next",
-      "items": [
-        "I read every message personally and reply by email.",
-        "If it's a fit, we set up a short call about the problem.",
-        "You get a clear recommendation and an estimate — with no obligation."
-      ]
-    },
-    "direct": {
-      "title": "Prefer to reach out directly?",
-      "email": "Email",
-      "phone": "Phone"
-    },
-    "formTitle": "Project details",
-    "faq": {
-      "title": "Before you write",
-      "items": [
-        {
-          "q": "Not sure what you need?",
-          "a": "That's the most common starting point. Describe what's slowing you down; working out the right solution is part of the job."
-        },
-        {
-          "q": "Already have a team or a product?",
-          "a": "Fine. I can take a defined part of a project, or add AI and integrations to something that already exists."
-        },
-        {
-          "q": "How fast do you reply?",
-          "a": "By email, personally. If the project isn't a fit I'll say so instead of leaving you waiting."
-        }
-      ]
-    }
+    "title": "Let's talk",
+    "lede": "I'm open to data integration and backend roles, and to defined freelance projects: backend services, integrations and Flutter apps. Email and the form both come straight to me.",
+    "formTitle": "Send a message"
+  },
+  "footer": {
+    "top": "Back to top"
   },
   "notfound": {
     "code": "404",
     "title": "This page doesn't exist.",
-    "text": "The link may be old, or the address may have a typo. Here's where to go instead.",
-    "links": {
-      "home": "Go to the homepage",
-      "services": "See the services",
-      "work": "See the work",
-      "contact": "Start a project"
-    }
+    "text": "The link may be old, or the address may have a typo.",
+    "home": "Go to the homepage"
   },
   "form": {
     "name": "Name",
     "company": "Business / company",
     "email": "Email",
-    "phone": "Phone",
     "optional": "optional",
-    "needsLegend": "What do you need help with?",
-    "needs": {
-      "ai": "AI Solution",
-      "automation": "Automation / Integration",
-      "web": "Website / E-Commerce",
-      "webapp": "Web Application",
-      "mobile": "Mobile Application",
-      "unsure": "Not Sure Yet"
-    },
-    "budgetLabel": "Budget range",
-    "budgetNone": "Prefer not to say",
-    "budgets": {
-      "unsure": "Not sure yet",
-      "lt2k": "Under $2,000",
-      "2k-5k": "$2,000 – $5,000",
-      "5k-15k": "$5,000 – $15,000",
-      "15k+": "$15,000+"
-    },
-    "messageLabel": "Tell me what you're trying to solve",
-    "messageHint": "What happens today, what's frustrating about it, and what \"better\" would look like.",
-    "submit": "Discuss My Project",
     "sending": "Sending…",
-    "fine": "Your details are only used to reply to your message.",
-    "errors": {
-      "name": "Please enter your name.",
-      "email": "Please enter a valid email so I can reply.",
-      "phone": "That phone number looks incomplete.",
-      "needs": "Choose at least one — 'Not Sure Yet' is fine.",
-      "message": "A sentence or two about the problem is enough."
-    },
     "summary": {
       "one": "Please check 1 field before sending.",
       "other": "Please check {n} fields before sending."
     },
     "successTitle": "Thanks — your message is in.",
     "successTitleNamed": "Thanks, {first} — your message is in.",
-    "successBody": "I'll read it personally and reply by email{to}. If it's a fit, the next step is a short call about the problem.",
     "successTo": " to {email}",
     "another": "Send another message",
     "failure": "Your message couldn't be sent. Nothing you typed was lost — please try again, or {link}.",
     "failureLink": "email me directly",
-    "mailSubject": "Project inquiry"
+    "topicLegend": "What is it about?",
+    "topics": {
+      "role": "A role",
+      "project": "A project",
+      "other": "Something else",
+      "analysis": "Analyse our work and show where AI helps",
+      "build": "Build a specific AI tool"
+    },
+    "messageLabel": "Message",
+    "messageHint": "A few lines about the role or the work is enough.",
+    "submit": "Send message",
+    "fine": "Your details are only used to reply to you.",
+    "errors": {
+      "name": "Please enter your name.",
+      "email": "Please enter a valid email so I can reply.",
+      "topic": "Choose one — 'Something else' is fine.",
+      "message": "A sentence or two is enough."
+    },
+    "successBody": "I read every message personally and reply by email{to}.",
+    "mailSubject": "Hello from mohamaddev.com"
+  },
+  "services": {
+    "eyebrow": "AI for companies",
+    "title": "Custom AI for your company: less manual work, faster answers, better decisions.",
+    "lede": "I analyse how your company works, find the tasks AI does well, and build custom AI tools into the systems you already use. Your team spends less time on repetitive work, customers get answers sooner, and the knowledge in your documents becomes something anyone can ask.",
+    "cta": "Talk about your company",
+    "example": {
+      "label": "Example",
+      "title": "A customer emails: “Where is my order?”",
+      "before": {
+        "title": "Today",
+        "steps": [
+          "Someone reads the email",
+          "Looks up the order in the store system",
+          "Checks the carrier’s website",
+          "Writes a reply by hand"
+        ]
+      },
+      "after": {
+        "title": "With a custom assistant",
+        "steps": [
+          "The email is read and the order is identified",
+          "Order and shipping status come from your systems",
+          "A reply is drafted in the customer’s language",
+          "A person checks it and sends"
+        ]
+      },
+      "note": "An illustration of the kind of process the analysis looks for, not a client case."
+    },
+    "benefits": {
+      "title": "Why every business should use AI now",
+      "lede": "AI is no longer only for large tech companies. Any business that answers customers, handles documents or works with data can use it today.",
+      "items": [
+        {
+          "title": "Time back for your team",
+          "text": "Copying data, answering the same questions and sorting emails take seconds. People move to the work that needs their judgement."
+        },
+        {
+          "title": "Faster answers for customers",
+          "text": "Customers get accurate replies in minutes, at any hour and in their own language, instead of waiting for someone to be free."
+        },
+        {
+          "title": "Fewer manual mistakes",
+          "text": "Details are read and entered the same way every time, and checked against your data before anything is saved."
+        },
+        {
+          "title": "Company knowledge, open to everyone",
+          "text": "Procedures, price lists and know-how stop living in one person’s head or a forgotten folder. Anyone on the team can ask and get the answer with its source."
+        },
+        {
+          "title": "Decisions from your real data",
+          "text": "Ask about sales, stock or customers in plain words and get the numbers and a short summary, without waiting for a report."
+        },
+        {
+          "title": "Grow without growing the workload",
+          "text": "When orders and enquiries increase, the same team can handle more, because the repetitive part scales on its own."
+        }
+      ]
+    },
+    "departments": {
+      "title": "Where AI fits in your business",
+      "lede": "Every department has work that repeats. These are common places to start.",
+      "items": [
+        {
+          "title": "Customer service",
+          "text": "Draft replies from your policies and order data, answer common questions on your website and WhatsApp, and pass complex cases to a person."
+        },
+        {
+          "title": "Sales",
+          "text": "Qualify incoming leads, summarise each conversation, and prepare tailored quotes and follow-ups."
+        },
+        {
+          "title": "Operations",
+          "text": "Read orders, delivery notes and supplier emails, and update your stock and order systems."
+        },
+        {
+          "title": "Finance",
+          "text": "Pull the details from invoices and receipts, match them to orders, and flag what doesn’t add up."
+        },
+        {
+          "title": "HR and onboarding",
+          "text": "A new employee asks the internal assistant instead of searching through files or interrupting colleagues."
+        },
+        {
+          "title": "Management",
+          "text": "A weekly summary of what happened across sales, service and operations, with the numbers behind it."
+        }
+      ]
+    },
+    "process": {
+      "title": "How it works",
+      "lede": "Four steps. You decide after each one whether to go on.",
+      "steps": [
+        {
+          "title": "Analyse",
+          "text": "I talk with the people who do the work and look at the data behind it: where the time goes, what gets copied by hand, which decisions repeat, and what lives in your databases, documents and tools."
+        },
+        {
+          "title": "Plan",
+          "text": "You get a short written plan: what is worth doing with AI and what is not, which data it needs, how we will know it works, and what it takes to build."
+        },
+        {
+          "title": "Build",
+          "text": "I build the tool into the systems you already use, such as your store, ERP, database, email or internal APIs, with tests, logging and a person approving anything that leaves the company."
+        },
+        {
+          "title": "Hand over and improve",
+          "text": "Your team uses it on real work. We compare it with the old way, I fix what does not hold up, and I document it so it does not depend on me."
+        }
+      ]
+    },
+    "build": {
+      "title": "What I build for you",
+      "lede": "The analysis decides what fits your company. These are the kinds of tools it usually leads to.",
+      "items": [
+        {
+          "title": "A company assistant on your documents (RAG)",
+          "text": "Answers your team’s questions from your own documents, procedures and product data, and shows where each answer came from."
+        },
+        {
+          "title": "Document and email processing",
+          "text": "Reads orders, invoices, forms and emails, pulls out the details and puts them into your system for someone to check."
+        },
+        {
+          "title": "Customer replies from your own data",
+          "text": "Drafts answers from your catalog, policies and order status, in Hebrew, Arabic or English."
+        },
+        {
+          "title": "Reports you can ask for in plain words",
+          "text": "Ask a question about sales, customers or stock and get the numbers and a short summary from your real data."
+        },
+        {
+          "title": "Automated workflows with AI steps",
+          "text": "Sorting, routing, summarising and follow-ups across the tools you use, with a person approving wherever it matters."
+        },
+        {
+          "title": "AI on your website",
+          "text": "A chat on your site that answers visitors from your catalog and policies, and passes leads to your team."
+        }
+      ]
+    },
+    "rag": {
+      "title": "RAG: AI that answers from your company’s own knowledge",
+      "lede": "A general chatbot knows the internet, not your business. RAG connects the AI to your documents and data, so its answers are about your company and show where they came from.",
+      "body": [
+        "RAG stands for Retrieval-Augmented Generation. Before the AI writes an answer, the system searches your own sources, such as procedures, contracts, product catalogs, past support tickets and databases, and gives the AI only the passages that matter. The AI answers from those passages, not from memory.",
+        "It is the most practical way to bring AI into a company: there is no model to train, your data is not used to train anyone else’s model, and when a document changes, the answers change with it."
+      ],
+      "stepsTitle": "How it works",
+      "steps": [
+        {
+          "title": "Collect",
+          "text": "We choose the sources the assistant may use: files, shared drives, your website, a database or your help desk."
+        },
+        {
+          "title": "Index",
+          "text": "The content is split into passages and stored in a search index that understands meaning, not only exact words, in Hebrew, Arabic and English."
+        },
+        {
+          "title": "Retrieve",
+          "text": "When someone asks a question, the system finds the passages closest to it, limited to what that person is allowed to see."
+        },
+        {
+          "title": "Answer",
+          "text": "The AI writes the answer from those passages and links to the sources, so anyone can check it."
+        }
+      ],
+      "benefitsTitle": "What RAG gives your company",
+      "benefits": [
+        {
+          "title": "Answers about your business",
+          "text": "Your prices, products, procedures and customers, not generic information from the internet."
+        },
+        {
+          "title": "Every answer can be checked",
+          "text": "Sources appear next to the answer. If the information is not in your documents, the assistant says so instead of guessing."
+        },
+        {
+          "title": "Always up to date",
+          "text": "Add or edit a document and the assistant uses it right away. No retraining."
+        },
+        {
+          "title": "Permissions respected",
+          "text": "Each person gets answers only from the documents they are allowed to see."
+        },
+        {
+          "title": "Your data stays yours",
+          "text": "Documents stay in storage you control, and the AI runs through business APIs that do not train on your data by default."
+        }
+      ],
+      "ctaText": "Does your team keep searching through the same documents? That is a good place to start."
+    },
+    "principles": {
+      "title": "How I build it",
+      "items": [
+        {
+          "title": "Your process first, the AI second",
+          "text": "The tool is shaped by how your team works, not the other way round."
+        },
+        {
+          "title": "AI for judgement, code for precision",
+          "text": "Prices, stock, dates and order numbers are handled by ordinary code. AI does the reading, sorting and writing."
+        },
+        {
+          "title": "A person approves what goes out",
+          "text": "Nothing is sent to a customer or changed in your systems without the approval step you choose."
+        },
+        {
+          "title": "Your data stays under your control",
+          "text": "Access is limited to what each task needs, and the accounts and keys stay in your name."
+        },
+        {
+          "title": "Hebrew and Arabic from day one",
+          "text": "Right-to-left interfaces and all three languages are part of the build, not an afterthought."
+        }
+      ]
+    },
+    "who": {
+      "title": "Who you’ll work with",
+      "body": [
+        "I’m Mohamad Abu Ahmad, a software engineer with a B.Sc. in Software Engineering from ORT Braude College. My work is SQL, data integration and backend systems.",
+        "Day to day I connect store, ERP and shipping data, and keep that data correct with duplicate prevention, audit logs and automated tests. That is the foundation an AI tool needs before it can be trusted with real work. I speak Arabic natively and work in Hebrew and English."
+      ],
+      "link": "See my portfolio"
+    },
+    "faq": {
+      "title": "Questions",
+      "items": [
+        {
+          "q": "What do you need from us to start?",
+          "a": "Time with the people who do the work, and read access to the tools and data involved. Nothing changes in your systems during the analysis."
+        },
+        {
+          "q": "Do we have to replace our current systems?",
+          "a": "No. The point is to work inside the systems you already use."
+        },
+        {
+          "q": "Will AI replace our employees?",
+          "a": "The aim is to take the repetitive part of the work off people, not to replace them. Your team stays in charge and approves what matters."
+        },
+        {
+          "q": "What is the difference between RAG and ChatGPT?",
+          "a": "ChatGPT answers from general knowledge. A RAG assistant answers from your company’s documents and data, shows its sources, and sees only what you connect to it."
+        },
+        {
+          "q": "Is my business too small for AI?",
+          "a": "No. Small teams often gain the most, because every hour saved is a bigger share of their week. We start with the one task that takes the most time."
+        },
+        {
+          "q": "Which AI models do you use?",
+          "a": "The one that fits the task and your requirements, for example models from Anthropic or OpenAI. The tool is built so the model can be changed later."
+        },
+        {
+          "q": "Can it work in Hebrew and Arabic?",
+          "a": "Yes. I work in all three languages and build right-to-left interfaces as a matter of course."
+        },
+        {
+          "q": "How much does it cost?",
+          "a": "It depends on the scope. The plan after the analysis states the cost before any building starts."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Tell me what takes your team the most time.",
+      "lede": "A few lines about your company and the work you’d like to improve are enough. I’ll reply by email to set up a call.",
+      "formTitle": "Send a message",
+      "messageHint": "For example: which work repeats, which tools you use, and roughly how many people do it."
+    }
   }
 }
