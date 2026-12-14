@@ -46,3 +46,13 @@ scrolling off.
 
 CV facts come from `src/data/cv.js` only. UI copy is in `src/content/{en,ar,he}.json`.
 Screenshots: `public/work/<name>-{800,1600}.{avif,webp}`.
+
+## Services page (`/services`)
+
+A separate landing page for companies that want custom AI: it is shared by link and
+is not linked from the portfolio. Same tokens and fonts; one column with a slim top bar
+(name → portfolio, language, theme). The hero sits beside one worked example (a
+before/after of a customer email), labelled as an illustration, not a client case.
+Then: process (4 numbered steps), what I can build, how I build it, who you'll work
+with, questions, and the contact form with company-specific topics. Copy lives in
+`src/content/<locale>.json` under `services`; it states no clients, prices or results.

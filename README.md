@@ -1,7 +1,7 @@
 # mohamaddev.com
 
 Personal site of Mohamad Abu Ahmad — Software Engineer, SQL, Data Integration & Backend Engineering.
-One page in English, Arabic and Hebrew (`/`, `/ar`, `/he`).
+One page in English, Arabic and Hebrew (`/`, `/ar`, `/he`), plus a services landing page for companies (`/services`, `/ar/services`, `/he/services`) that the portfolio does not link to.
 
 - CV facts: `src/data/cv.js` (the single source; the PDF is `public/Mohamad-Abu-Ahmad-CV.pdf`)
 - UI copy: `src/content/{en,ar,he}.json`
